@@ -7,7 +7,7 @@
   },
   "dependencies": {
     "agents": "^0.34.0",
-    "ai": "^7.0.179",
+    "ai": "^7.0.181",
     "postal-mime": "^4.2.1",
     "workers-ai-provider": "^4.0.1"
   }
