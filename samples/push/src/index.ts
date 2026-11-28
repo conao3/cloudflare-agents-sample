@@ -1,5 +1,5 @@
 import { Agent, callable, routeAgentRequest } from "agents"
-import webpush from "web-push"
+import { sendNotification, WebPushError } from "web-push"
 import type { Delivery, PushState, PushSubscriptionJson, Reminder, SendResult } from "./types.ts"
 
 type SubscriptionRow = { endpoint: string; p256dh: string; auth: string }
@@ -21,7 +21,7 @@ const required = (value: string | undefined, name: string): string => {
 }
 
 const errorText = (error: unknown): string => {
-  if (error instanceof webpush.WebPushError) return `${error.statusCode} ${error.body}`.trim()
+  if (error instanceof WebPushError) return `${error.statusCode} ${error.body}`.trim()
   return error instanceof Error ? error.message : String(error)
 }
 
@@ -137,14 +137,14 @@ export class PushAgent extends Agent<Env, PushState> {
       subscriptions.map(async (sub): Promise<Delivery> => {
         const service = new URL(sub.endpoint).host
         try {
-          const response = await webpush.sendNotification(
+          const response = await sendNotification(
             { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
             payload,
             { vapidDetails: vapid, TTL: 60 },
           )
           return { service, status: response.statusCode, ok: true, error: null }
         } catch (error) {
-          const status = error instanceof webpush.WebPushError ? error.statusCode : 0
+          const status = error instanceof WebPushError ? error.statusCode : 0
           if (status === 404 || status === 410) {
             void this.sql`delete from subscriptions where endpoint = ${sub.endpoint}`
           }
