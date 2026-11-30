@@ -12,7 +12,7 @@
     "deploy": "vp run build && scripts/workers.sh deploy"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
-    "vite-plus": "1.7.0"
+    "@types/node": "^26.6.11",
+    "vite-plus": "1.8.0"
   }
 }
