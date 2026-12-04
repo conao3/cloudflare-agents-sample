@@ -1,0 +1,18 @@
+# Cloudflare Agents samples
+
+> Interactive dashboard of Cloudflare Agents SDK samples and combinations running on Cloudflare Workers, Durable Objects, MCP, and Workflows.
+
+## When to use
+
+Use the dashboard to try an Agents SDK feature in the browser, compare implementation patterns, or find the source code for a sample.
+
+## Sample categories
+
+- 29 individual samples cover agent state, scheduling, storage, AI chat, voice, retrieval, MCP, Workflows, messaging, and other building blocks. WebMCP runs in the dashboard page. Code Mode and Cross-domain run locally.
+- 3 combinations show how building blocks work together. Research assistant combines chat, browser automation, approval, and scheduling. Support inbox combines email, Vectorize, and Workers AI. Tool hub (MCP) exposes Browser Run and Vectorize through MCP.
+
+## Links
+
+- [Dashboard](https://cloudflare-agents-sample.conao3.com/)
+- [Sitemap](https://cloudflare-agents-sample.conao3.com/sitemap.xml)
+- [Source repository](https://github.com/conao3/cloudflare-agents-sample)
