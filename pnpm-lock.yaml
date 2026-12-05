@@ -22,8 +22,8 @@ importers:
   apps/dashboard:
     dependencies:
       '@ai-sdk/react':
-        specifier: ^4.0.189
-        version: 4.0.189(react@19.3.1)(zod@4.6.7)
+        specifier: ^4.0.192
+        version: 4.0.192(react@19.3.1)(zod@4.6.7)
       '@cfas/ai-gateway':
         specifier: workspace:*
         version: link:../../samples/ai-gateway
@@ -95,19 +95,19 @@ importers:
         version: link:../../samples/workflow
       '@cloudflare/ai-chat':
         specifier: ^0.12.3
-        version: 0.12.3(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(react@19.3.1)
+        version: 0.12.3(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(react@19.3.1)
       '@cloudflare/think':
         specifier: ^0.24.0
-        version: 0.24.0(9b283a0c567c6288771dd94386e0d113)
+        version: 0.24.0(b220bfb0c98fc9b959c887025b37fec1)
       '@modelcontextprotocol/sdk':
         specifier: 1.32.2
         version: 1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7)
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       ai:
-        specifier: ^7.0.184
-        version: 7.0.184(zod@4.6.7)
+        specifier: ^7.0.187
+        version: 7.0.187(zod@4.6.7)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -128,8 +128,8 @@ importers:
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
-        specifier: ^6.3.0
-        version: 6.3.0(@rolldown/plugin-babel@0.2.4(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(rolldown@1.3.3))(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))
+        specifier: ^6.3.1
+        version: 6.3.1(@rolldown/plugin-babel@0.2.4(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(rolldown@1.3.3))(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -138,31 +138,31 @@ importers:
     dependencies:
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       ai:
-        specifier: ^7.0.184
-        version: 7.0.184(zod@4.6.7)
+        specifier: ^7.0.187
+        version: 7.0.187(zod@4.6.7)
       postal-mime:
         specifier: ^4.2.1
         version: 4.2.1
       workers-ai-provider:
         specifier: ^4.0.1
-        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.39)(ai@7.0.184(zod@4.6.7))
+        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.40)(ai@7.0.187(zod@4.6.7))
 
   combos/research:
     dependencies:
       '@cloudflare/ai-chat':
         specifier: ^0.12.3
-        version: 0.12.3(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(react@19.3.1)
+        version: 0.12.3(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(react@19.3.1)
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       ai:
-        specifier: ^7.0.184
-        version: 7.0.184(zod@4.6.7)
+        specifier: ^7.0.187
+        version: 7.0.187(zod@4.6.7)
       workers-ai-provider:
         specifier: ^4.0.1
-        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.39)(ai@7.0.184(zod@4.6.7))
+        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.40)(ai@7.0.187(zod@4.6.7))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -174,13 +174,13 @@ importers:
         version: 2.4.0
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       ai:
-        specifier: ^7.0.184
-        version: 7.0.184(zod@4.6.7)
+        specifier: ^7.0.187
+        version: 7.0.187(zod@4.6.7)
       workers-ai-provider:
         specifier: ^4.0.1
-        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.39)(ai@7.0.184(zod@4.6.7))
+        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.40)(ai@7.0.187(zod@4.6.7))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -189,7 +189,7 @@ importers:
     dependencies:
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -198,31 +198,31 @@ importers:
     dependencies:
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       ai:
-        specifier: ^7.0.184
-        version: 7.0.184(zod@4.6.7)
+        specifier: ^7.0.187
+        version: 7.0.187(zod@4.6.7)
       workers-ai-provider:
         specifier: ^4.0.1
-        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.39)(ai@7.0.184(zod@4.6.7))
+        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.40)(ai@7.0.187(zod@4.6.7))
 
   samples/capnweb:
     dependencies:
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
 
   samples/channels:
     dependencies:
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       ai:
-        specifier: ^7.0.184
-        version: 7.0.184(zod@4.6.7)
+        specifier: ^7.0.187
+        version: 7.0.187(zod@4.6.7)
       workers-ai-provider:
         specifier: ^4.0.1
-        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.39)(ai@7.0.184(zod@4.6.7))
+        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.40)(ai@7.0.187(zod@4.6.7))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -231,16 +231,16 @@ importers:
     dependencies:
       '@cloudflare/ai-chat':
         specifier: ^0.12.3
-        version: 0.12.3(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(react@19.3.1)
+        version: 0.12.3(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(react@19.3.1)
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       ai:
-        specifier: ^7.0.184
-        version: 7.0.184(zod@4.6.7)
+        specifier: ^7.0.187
+        version: 7.0.187(zod@4.6.7)
       workers-ai-provider:
         specifier: ^4.0.1
-        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.39)(ai@7.0.184(zod@4.6.7))
+        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.40)(ai@7.0.187(zod@4.6.7))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -249,19 +249,19 @@ importers:
     dependencies:
       '@cloudflare/ai-chat':
         specifier: ^0.12.3
-        version: 0.12.3(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(react@19.3.1)
+        version: 0.12.3(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(react@19.3.1)
       '@cloudflare/codemode':
         specifier: ^0.5.6
-        version: 0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7)
+        version: 0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7)
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       ai:
-        specifier: ^7.0.184
-        version: 7.0.184(zod@4.6.7)
+        specifier: ^7.0.187
+        version: 7.0.187(zod@4.6.7)
       workers-ai-provider:
         specifier: ^4.0.1
-        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.39)(ai@7.0.184(zod@4.6.7))
+        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.40)(ai@7.0.187(zod@4.6.7))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -270,28 +270,28 @@ importers:
     dependencies:
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
 
   samples/dynamic-tools:
     dependencies:
       '@cloudflare/ai-chat':
         specifier: ^0.12.3
-        version: 0.12.3(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(react@19.3.1)
+        version: 0.12.3(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(react@19.3.1)
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       ai:
-        specifier: ^7.0.184
-        version: 7.0.184(zod@4.6.7)
+        specifier: ^7.0.187
+        version: 7.0.187(zod@4.6.7)
       workers-ai-provider:
         specifier: ^4.0.1
-        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.39)(ai@7.0.184(zod@4.6.7))
+        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.40)(ai@7.0.187(zod@4.6.7))
 
   samples/email:
     dependencies:
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       postal-mime:
         specifier: ^4.2.1
         version: 4.2.1
@@ -300,7 +300,7 @@ importers:
     dependencies:
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -309,7 +309,7 @@ importers:
     dependencies:
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
 
   samples/mcp-elicitation:
     dependencies:
@@ -318,7 +318,7 @@ importers:
         version: 2.4.0
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -333,7 +333,7 @@ importers:
         version: 2.4.0
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -345,7 +345,7 @@ importers:
         version: 1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7)
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -357,7 +357,7 @@ importers:
         version: 2.4.0
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -366,13 +366,13 @@ importers:
     dependencies:
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
 
   samples/push:
     dependencies:
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       web-push:
         specifier: ^4.0.0
         version: 4.0.0
@@ -385,7 +385,7 @@ importers:
     dependencies:
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -394,46 +394,46 @@ importers:
     dependencies:
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       ai:
-        specifier: ^7.0.184
-        version: 7.0.184(zod@4.6.7)
+        specifier: ^7.0.187
+        version: 7.0.187(zod@4.6.7)
       workers-ai-provider:
         specifier: ^4.0.1
-        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.39)(ai@7.0.184(zod@4.6.7))
+        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.40)(ai@7.0.187(zod@4.6.7))
 
   samples/scheduler:
     dependencies:
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
 
   samples/state-counter:
     dependencies:
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
 
   samples/storage:
     dependencies:
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
 
   samples/structured-input:
     dependencies:
       '@cloudflare/ai-chat':
         specifier: ^0.12.3
-        version: 0.12.3(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(react@19.3.1)
+        version: 0.12.3(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(react@19.3.1)
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       ai:
-        specifier: ^7.0.184
-        version: 7.0.184(zod@4.6.7)
+        specifier: ^7.0.187
+        version: 7.0.187(zod@4.6.7)
       workers-ai-provider:
         specifier: ^4.0.1
-        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.39)(ai@7.0.184(zod@4.6.7))
+        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.40)(ai@7.0.187(zod@4.6.7))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -442,16 +442,16 @@ importers:
     dependencies:
       '@cloudflare/computer':
         specifier: ^0.11.4
-        version: 0.11.4(@types/node@26.6.11)(ai@7.0.184(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(typescript@5.9.3)(yaml@2.9.1)(zod@4.6.7)
+        version: 0.11.4(@types/node@26.6.11)(ai@7.0.187(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(typescript@5.9.3)(yaml@2.9.1)(zod@4.6.7)
       '@cloudflare/think':
         specifier: ^0.24.0
-        version: 0.24.0(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@cloudflare/computer@0.11.4(@types/node@26.6.11)(ai@7.0.184(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(typescript@5.9.3)(yaml@2.9.1)(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(react@19.3.1)(zod@4.6.7)
+        version: 0.24.0(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@cloudflare/computer@0.11.4(@types/node@26.6.11)(ai@7.0.187(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(typescript@5.9.3)(yaml@2.9.1)(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(react@19.3.1)(zod@4.6.7)
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       ai:
-        specifier: ^7.0.184
-        version: 7.0.184(zod@4.6.7)
+        specifier: ^7.0.187
+        version: 7.0.187(zod@4.6.7)
       just-bash:
         specifier: ^3.6.1
         version: 3.6.1
@@ -463,16 +463,16 @@ importers:
     dependencies:
       '@cloudflare/computer':
         specifier: ^0.11.4
-        version: 0.11.4(@types/node@26.6.11)(ai@7.0.184(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(typescript@5.9.3)(yaml@2.9.1)(zod@4.6.7)
+        version: 0.11.4(@types/node@26.6.11)(ai@7.0.187(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(typescript@5.9.3)(yaml@2.9.1)(zod@4.6.7)
       '@cloudflare/think':
         specifier: ^0.24.0
-        version: 0.24.0(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@cloudflare/computer@0.11.4(@types/node@26.6.11)(ai@7.0.184(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(typescript@5.9.3)(yaml@2.9.1)(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(react@19.3.1)(zod@4.6.7)
+        version: 0.24.0(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@cloudflare/computer@0.11.4(@types/node@26.6.11)(ai@7.0.187(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(typescript@5.9.3)(yaml@2.9.1)(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(react@19.3.1)(zod@4.6.7)
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       ai:
-        specifier: ^7.0.184
-        version: 7.0.184(zod@4.6.7)
+        specifier: ^7.0.187
+        version: 7.0.187(zod@4.6.7)
       just-bash:
         specifier: ^3.6.1
         version: 3.6.1
@@ -484,13 +484,13 @@ importers:
     dependencies:
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       ai:
-        specifier: ^7.0.184
-        version: 7.0.184(zod@4.6.7)
+        specifier: ^7.0.187
+        version: 7.0.187(zod@4.6.7)
       workers-ai-provider:
         specifier: ^4.0.1
-        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.39)(ai@7.0.184(zod@4.6.7))
+        version: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.40)(ai@7.0.187(zod@4.6.7))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -499,7 +499,7 @@ importers:
     dependencies:
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -510,14 +510,14 @@ importers:
         specifier: 2.4.0
         version: 2.4.0
       '@x402/core':
-        specifier: ^2.32.0
-        version: 2.32.0
+        specifier: ^2.33.0
+        version: 2.33.0
       '@x402/evm':
-        specifier: ^2.32.0
-        version: 2.32.0(typescript@5.9.3)
+        specifier: ^2.33.0
+        version: 2.33.0(typescript@5.9.3)
       agents:
         specifier: ^0.34.1
-        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -533,14 +533,14 @@ packages:
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/gateway@4.0.157':
-    resolution: {integrity: sha512-2JL4w9I8pSoIONA9LJDdga+L57ousY2PxJrf+Qx2w4AEjYGynYjUTXNDLFvtmgYx9nfKx+8hQug8Z0YBeP+3yg==}
+  '@ai-sdk/gateway@4.0.160':
+    resolution: {integrity: sha512-CE5n2rOyNNcxX3Ao2NndCDXGnb7jhikeM581XPkzlIh1U6iOayZAibbcTDNRPdI5cWa5Ei4QNjN4ZuJWmt+IGA==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/mcp@2.0.106':
-    resolution: {integrity: sha512-/3ZwWBdLPqWAhAZPAL4h82+mYlOG+ryR7BI74t7t13ndyKIySVEbjltO3/SP4lEwUhkDlZhzz1yy6TP4ZnySRw==}
+  '@ai-sdk/mcp@2.0.108':
+    resolution: {integrity: sha512-d3JMzpypWyyScwQVXaYl2dC/R3kUu5RneFJFdHr/zzbYrayjElPI4S9W4/rpJVE5oCQ08yGKJDkq9eIwEns7vw==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -557,8 +557,8 @@ packages:
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/provider-utils@5.0.85':
-    resolution: {integrity: sha512-kpqFmdbhtslrRKbEvX/FuazM/4ZWGweHRczGsz+NTk3lXfqfjLBRrEdyOn+kZV5Lr6RTkfZqH0C5ny/CTFwq+Q==}
+  '@ai-sdk/provider-utils@5.0.87':
+    resolution: {integrity: sha512-sBCPLn2nKKgBw6p5Fn/w5CmNnBQaKfAcsQYe4MC2oNur87lz8/ZtwT/EM1lEqzFkqLyK4HQGxfjz+pPRkzmCzQ==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -567,8 +567,12 @@ packages:
     resolution: {integrity: sha512-jRvAhvW23+TeMGVCME2WGejP/TjzyDg7TplUep3t8HcEYnC2/8zqhCy9RRrjjVs1ljcygABZ8pQ21MbCRdF01w==}
     engines: {node: '>=22'}
 
-  '@ai-sdk/react@4.0.189':
-    resolution: {integrity: sha512-B3O685Ag7ZwolELlQ/eZNUqdgkUoNCc63Nabx3Dw5UxWwlJq8wAJRkZNmDtejEzSRIvb9x51XqAlRl/qrT4wOg==}
+  '@ai-sdk/provider@4.0.40':
+    resolution: {integrity: sha512-NtOF+ZFG6L1LIADoPAWy3yKMJgUOMlnB26eF/Qo9G5rMT6QkorqjJ03jX+i0t0Qm8fpC6ZkL7cInn92r6cmngA==}
+    engines: {node: '>=22'}
+
+  '@ai-sdk/react@4.0.192':
+    resolution: {integrity: sha512-2VnGZTGn7eFwhOqa8nRHZF5Snoaa0Sntv190EM+6/lnmO02wVjaa2fmvIVvMLAdl31dtoKbPhFglTyjdpa0pPg==}
     engines: {node: '>=22'}
     peerDependencies:
       react: ^18 || ~19.0.1 || ~19.1.2 || ^19.2.1
@@ -1501,8 +1505,8 @@ packages:
     resolution: {integrity: sha512-UycprH3T6n3jH0k44NHMa7pnFHGu/N05MjojYr+Mc6I7obkoLIJujSWwin1pCvdy/eOxrI/l3uDLQsmcrOb4ug==}
     engines: {node: '>= 20'}
 
-  '@vitejs/plugin-react@6.3.0':
-    resolution: {integrity: sha512-H9E955aVvD2F4zNHCw4eIZbIfF6xKldlh7MNu+hSU7xwQzh65lI/N+CJWqmfhi0PEjDXIt/H7T7J/4wU63KJiw==}
+  '@vitejs/plugin-react@6.3.1':
+    resolution: {integrity: sha512-kYc/mQZ8hnpFXNJXdrbm6kUbLya+V+Q5o3V2j06tR+4lVSyY9Pgx0eBw+eYTVseNUiMY2hr/3PM/EHVOYNKuHw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       '@rolldown/plugin-babel': ^0.1.7 || ^0.2.0 || ^0.3.0
@@ -1679,11 +1683,11 @@ packages:
   '@workflow/serde@4.1.0-beta.2':
     resolution: {integrity: sha512-8kkeoQKLDaKXefjV5dbhBj2aErfKp1Mc4pb6tj8144cF+Em5SPbyMbyLCHp+BVrFfFVCBluCtMx+jjvaFVZGww==}
 
-  '@x402/core@2.32.0':
-    resolution: {integrity: sha512-HyS8vbaR3XP79EIATKGMt8eL0Ql46yrfVDrtv1Inmlx4qJl4NU61cJmTh/pSGOCJIeb7ETNhWR/GQ4XsWZcQIA==}
+  '@x402/core@2.33.0':
+    resolution: {integrity: sha512-F25PMAxQjcxvqg9ZqpQlyevOhvY2nRRkXBaRIP02wnG2fmVKjEMjChW3t22QBom8HmLolUJf3JfKNW+BmjPqHA==}
 
-  '@x402/evm@2.32.0':
-    resolution: {integrity: sha512-dgsBYsUGs2Qem2NVV5QkhpyWJ4dssigE4LJ662LKcN1+9PKxBbX2Q5l2dpzkmHmXXzUoyapG5yBkYhMkckRZ7Q==}
+  '@x402/evm@2.33.0':
+    resolution: {integrity: sha512-za5gmNht9+ku4rbH1ikWzsPVSyzptJuUFULsDd3rpIpYFl+tD1nmEgRV5jxJYbTxd32aSPXm6yeV+Kzp6h9AiA==}
 
   '@yuku-core/binding-android-arm64@0.19.0':
     resolution: {integrity: sha512-wdL2XmTiZixAOaHk9Z0JJZ8u9Qm8d333Zjpc6gaxXFX+UR5BlsfxZ7a2+2Rm71pamppsPYGUGFq2oVLbh6DISw==}
@@ -1840,8 +1844,8 @@ packages:
       react:
         optional: true
 
-  ai@7.0.184:
-    resolution: {integrity: sha512-IiRPrPtvbc6xhkDCsj3xsTXrCvQWYZdHs+KXKQmvAMcQ/x62qFVD2lQE9EkZkUPxhWTzf1n70B2SUPS9qHR6lA==}
+  ai@7.0.187:
+    resolution: {integrity: sha512-/y9UgXmbqHSFdHjOMxBd5Q015rkopcGmmUYHUCZayN+N8qAd0FZBRxRw5pp6xck4KwmTLGksYlSP+lnB/TAxcw==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -3252,17 +3256,17 @@ snapshots:
       '@ai-sdk/provider-utils': 5.0.83(zod@4.6.7)
       zod: 4.6.7
 
-  '@ai-sdk/gateway@4.0.157(zod@4.6.7)':
+  '@ai-sdk/gateway@4.0.160(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/provider': 4.0.39
-      '@ai-sdk/provider-utils': 5.0.85(zod@4.6.7)
+      '@ai-sdk/provider': 4.0.40
+      '@ai-sdk/provider-utils': 5.0.87(zod@4.6.7)
       '@vercel/oidc': 3.2.0
       zod: 4.6.7
 
-  '@ai-sdk/mcp@2.0.106(zod@4.6.7)':
+  '@ai-sdk/mcp@2.0.108(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/provider': 4.0.39
-      '@ai-sdk/provider-utils': 5.0.85(zod@4.6.7)
+      '@ai-sdk/provider': 4.0.40
+      '@ai-sdk/provider-utils': 5.0.87(zod@4.6.7)
       cross-spawn: 7.0.6
       pkce-challenge: 5.0.1
       zod: 4.6.7
@@ -3281,9 +3285,9 @@ snapshots:
       eventsource-parser: 3.1.1
       zod: 4.6.7
 
-  '@ai-sdk/provider-utils@5.0.85(zod@4.6.7)':
+  '@ai-sdk/provider-utils@5.0.87(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/provider': 4.0.39
+      '@ai-sdk/provider': 4.0.40
       '@standard-schema/spec': 1.1.0
       '@workflow/serde': 4.1.0
       eventsource-parser: 3.1.1
@@ -3293,12 +3297,16 @@ snapshots:
     dependencies:
       json-schema: 0.4.0
 
-  '@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7)':
+  '@ai-sdk/provider@4.0.40':
     dependencies:
-      '@ai-sdk/mcp': 2.0.106(zod@4.6.7)
-      '@ai-sdk/provider': 4.0.39
-      '@ai-sdk/provider-utils': 5.0.85(zod@4.6.7)
-      ai: 7.0.184(zod@4.6.7)
+      json-schema: 0.4.0
+
+  '@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7)':
+    dependencies:
+      '@ai-sdk/mcp': 2.0.108(zod@4.6.7)
+      '@ai-sdk/provider': 4.0.40
+      '@ai-sdk/provider-utils': 5.0.87(zod@4.6.7)
+      ai: 7.0.187(zod@4.6.7)
       react: 19.3.1
       swr: 2.5.1(react@19.3.1)
       throttleit: 2.1.0
@@ -3462,39 +3470,39 @@ snapshots:
 
   '@chat-adapter/catalog@4.45.0': {}
 
-  '@cloudflare/ai-chat@0.12.3(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(react@19.3.1)':
+  '@cloudflare/ai-chat@0.12.3(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(react@19.3.1)':
     dependencies:
-      agents: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
-      ai: 7.0.184(zod@4.6.7)
+      agents: 0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+      ai: 7.0.187(zod@4.6.7)
       nanoid: 5.1.16
     optionalDependencies:
-      '@ai-sdk/react': 4.0.189(react@19.3.1)(zod@4.6.7)
+      '@ai-sdk/react': 4.0.192(react@19.3.1)(zod@4.6.7)
       react: 19.3.1
 
-  '@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7)':
+  '@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7)':
     dependencies:
       '@types/json-schema': 7.0.15
       acorn: 8.19.0
     optionalDependencies:
       '@modelcontextprotocol/sdk': 1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7)
-      ai: 7.0.184(zod@4.6.7)
+      ai: 7.0.187(zod@4.6.7)
       zod: 4.6.7
 
-  '@cloudflare/computer@0.10.0(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(ai@7.0.184(zod@4.6.7))(just-bash@3.6.1)(zod@4.6.7)':
+  '@cloudflare/computer@0.10.0(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(ai@7.0.187(zod@4.6.7))(just-bash@3.6.1)(zod@4.6.7)':
     dependencies:
       capnweb: 0.12.0
     optionalDependencies:
-      ai: 7.0.184(zod@4.6.7)
+      ai: 7.0.187(zod@4.6.7)
       just-bash: 3.6.1
       vite: '@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1)'
       zod: 4.6.7
 
-  '@cloudflare/computer@0.11.4(@types/node@26.6.11)(ai@7.0.184(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(typescript@5.9.3)(yaml@2.9.1)(zod@4.6.7)':
+  '@cloudflare/computer@0.11.4(@types/node@26.6.11)(ai@7.0.187(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(typescript@5.9.3)(yaml@2.9.1)(zod@4.6.7)':
     dependencies:
       capnweb: 0.12.0
       vite: '@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1)'
     optionalDependencies:
-      ai: 7.0.184(zod@4.6.7)
+      ai: 7.0.187(zod@4.6.7)
       just-bash: 3.6.1
       zod: 4.6.7
     transitivePeerDependencies:
@@ -3520,19 +3528,19 @@ snapshots:
       - vue-tsc
       - yaml
 
-  '@cloudflare/think@0.24.0(9b283a0c567c6288771dd94386e0d113)':
+  '@cloudflare/think@0.24.0(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@cloudflare/computer@0.11.4(@types/node@26.6.11)(ai@7.0.187(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(typescript@5.9.3)(yaml@2.9.1)(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(react@19.3.1)(zod@4.6.7)':
     dependencies:
       '@ai-sdk/anthropic': 4.0.107(zod@4.6.7)
       '@ai-sdk/openai': 4.0.122(zod@4.6.7)
-      '@cloudflare/codemode': 0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7)
-      '@cloudflare/computer': 0.10.0(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(ai@7.0.184(zod@4.6.7))(just-bash@3.6.1)(zod@4.6.7)
-      agents: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
-      ai: 7.0.184(zod@4.6.7)
-      chat: 4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7)
-      workers-ai-provider: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.39)(ai@7.0.184(zod@4.6.7))
+      '@cloudflare/codemode': 0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7)
+      '@cloudflare/computer': 0.11.4(@types/node@26.6.11)(ai@7.0.187(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(typescript@5.9.3)(yaml@2.9.1)(zod@4.6.7)
+      agents: 0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+      ai: 7.0.187(zod@4.6.7)
+      chat: 4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7)
+      workers-ai-provider: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.40)(ai@7.0.187(zod@4.6.7))
       zod: 4.6.7
     optionalDependencies:
-      '@ai-sdk/react': 4.0.189(react@19.3.1)(zod@4.6.7)
+      '@ai-sdk/react': 4.0.192(react@19.3.1)(zod@4.6.7)
       react: 19.3.1
     transitivePeerDependencies:
       - '@ai-sdk/google'
@@ -3542,19 +3550,19 @@ snapshots:
       - supports-color
       - workflow
 
-  '@cloudflare/think@0.24.0(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@cloudflare/computer@0.11.4(@types/node@26.6.11)(ai@7.0.184(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(typescript@5.9.3)(yaml@2.9.1)(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(agents@0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(react@19.3.1)(zod@4.6.7)':
+  '@cloudflare/think@0.24.0(b220bfb0c98fc9b959c887025b37fec1)':
     dependencies:
       '@ai-sdk/anthropic': 4.0.107(zod@4.6.7)
       '@ai-sdk/openai': 4.0.122(zod@4.6.7)
-      '@cloudflare/codemode': 0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7)
-      '@cloudflare/computer': 0.11.4(@types/node@26.6.11)(ai@7.0.184(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(typescript@5.9.3)(yaml@2.9.1)(zod@4.6.7)
-      agents: 0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
-      ai: 7.0.184(zod@4.6.7)
-      chat: 4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7)
-      workers-ai-provider: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.39)(ai@7.0.184(zod@4.6.7))
+      '@cloudflare/codemode': 0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7)
+      '@cloudflare/computer': 0.10.0(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(ai@7.0.187(zod@4.6.7))(just-bash@3.6.1)(zod@4.6.7)
+      agents: 0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7)
+      ai: 7.0.187(zod@4.6.7)
+      chat: 4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7)
+      workers-ai-provider: 4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.40)(ai@7.0.187(zod@4.6.7))
       zod: 4.6.7
     optionalDependencies:
-      '@ai-sdk/react': 4.0.189(react@19.3.1)(zod@4.6.7)
+      '@ai-sdk/react': 4.0.192(react@19.3.1)(zod@4.6.7)
       react: 19.3.1
     transitivePeerDependencies:
       - '@ai-sdk/google'
@@ -4054,7 +4062,7 @@ snapshots:
 
   '@vercel/oidc@3.2.0': {}
 
-  '@vitejs/plugin-react@6.3.0(@rolldown/plugin-babel@0.2.4(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(rolldown@1.3.3))(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))':
+  '@vitejs/plugin-react@6.3.1(@rolldown/plugin-babel@0.2.4(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(rolldown@1.3.3))(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
       vite: '@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1)'
@@ -4240,13 +4248,13 @@ snapshots:
 
   '@workflow/serde@4.1.0-beta.2': {}
 
-  '@x402/core@2.32.0':
+  '@x402/core@2.33.0':
     dependencies:
       zod: 4.6.7
 
-  '@x402/evm@2.32.0(typescript@5.9.3)':
+  '@x402/evm@2.33.0(typescript@5.9.3)':
     dependencies:
-      '@x402/core': 2.32.0
+      '@x402/core': 2.33.0
       viem: 2.58.4(typescript@5.9.3)(zod@4.6.7)
       zod: 4.6.7
     transitivePeerDependencies:
@@ -4307,7 +4315,7 @@ snapshots:
 
   agent-base@9.0.0: {}
 
-  agents@0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.189(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.32.0)(@x402/evm@2.32.0(typescript@5.9.3))(ai@7.0.184(zod@4.6.7))(chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7):
+  agents@0.34.1(@ai-sdk/provider@4.0.39)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7):
     dependencies:
       '@babel/plugin-proposal-decorators': 8.0.2(@babel/core@8.1.3)
       '@cfworker/json-schema': 4.1.6
@@ -4325,14 +4333,14 @@ snapshots:
       zod: 4.6.7
     optionalDependencies:
       '@ai-sdk/provider': 4.0.39
-      '@ai-sdk/react': 4.0.189(react@19.3.1)(zod@4.6.7)
-      '@cloudflare/codemode': 0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.184(zod@4.6.7))(zod@4.6.7)
+      '@ai-sdk/react': 4.0.192(react@19.3.1)(zod@4.6.7)
+      '@cloudflare/codemode': 0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7)
       '@modelcontextprotocol/sdk': 1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7)
       '@modelcontextprotocol/server': 2.4.0
-      '@x402/core': 2.32.0
-      '@x402/evm': 2.32.0(typescript@5.9.3)
-      ai: 7.0.184(zod@4.6.7)
-      chat: 4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7)
+      '@x402/core': 2.33.0
+      '@x402/evm': 2.33.0(typescript@5.9.3)
+      ai: 7.0.187(zod@4.6.7)
+      chat: 4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7)
       just-bash: 3.6.1
       react: 19.3.1
     transitivePeerDependencies:
@@ -4361,11 +4369,65 @@ snapshots:
       - unrun
       - vue-tsc
 
-  ai@7.0.184(zod@4.6.7):
+  agents@0.34.1(@ai-sdk/provider@4.0.40)(@ai-sdk/react@4.0.192(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@cloudflare/codemode@0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(@modelcontextprotocol/server@2.4.0)(@types/node@26.6.11)(@x402/core@2.33.0)(@x402/evm@2.33.0(typescript@5.9.3))(ai@7.0.187(zod@4.6.7))(chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.1)(react@19.3.1)(rolldown@1.3.3)(typescript@5.9.3)(zod@4.6.7):
     dependencies:
-      '@ai-sdk/gateway': 4.0.157(zod@4.6.7)
-      '@ai-sdk/provider': 4.0.39
-      '@ai-sdk/provider-utils': 5.0.85(zod@4.6.7)
+      '@babel/plugin-proposal-decorators': 8.0.2(@babel/core@8.1.3)
+      '@cfworker/json-schema': 4.1.6
+      '@modelcontextprotocol/client': 2.4.0
+      '@opentelemetry/api': 1.10.0
+      '@rolldown/plugin-babel': 0.2.4(@babel/core@8.1.3)(@babel/runtime@7.29.15)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(rolldown@1.3.3)
+      capnweb: 0.12.0
+      cron-schedule: 6.0.0
+      mimetext: 3.0.28
+      nanoid: 5.1.16
+      partysocket: 1.3.0(react@19.3.1)
+      postal-mime: 2.7.6
+      vite: '@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1)'
+      yaml: 2.9.1
+      zod: 4.6.7
+    optionalDependencies:
+      '@ai-sdk/provider': 4.0.40
+      '@ai-sdk/react': 4.0.192(react@19.3.1)(zod@4.6.7)
+      '@cloudflare/codemode': 0.5.6(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7))(ai@7.0.187(zod@4.6.7))(zod@4.6.7)
+      '@modelcontextprotocol/sdk': 1.32.2(@cfworker/json-schema@4.1.6)(zod@4.6.7)
+      '@modelcontextprotocol/server': 2.4.0
+      '@x402/core': 2.33.0
+      '@x402/evm': 2.33.0(typescript@5.9.3)
+      ai: 7.0.187(zod@4.6.7)
+      chat: 4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7)
+      just-bash: 3.6.1
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@arethetypeswrong/core'
+      - '@babel/core'
+      - '@babel/plugin-transform-runtime'
+      - '@babel/runtime'
+      - '@types/node'
+      - '@typescript/native-preview'
+      - '@vitejs/devtools'
+      - '@volar/typescript'
+      - '@vue/language-core'
+      - esbuild
+      - jiti
+      - less
+      - publint
+      - rolldown
+      - sass
+      - sass-embedded
+      - stylus
+      - sugarss
+      - terser
+      - tsx
+      - typescript
+      - unplugin-unused
+      - unrun
+      - vue-tsc
+
+  ai@7.0.187(zod@4.6.7):
+    dependencies:
+      '@ai-sdk/gateway': 4.0.160(zod@4.6.7)
+      '@ai-sdk/provider': 4.0.40
+      '@ai-sdk/provider-utils': 5.0.87(zod@4.6.7)
       zod: 4.6.7
 
   ajv-formats@3.0.1:
@@ -4466,7 +4528,7 @@ snapshots:
 
   character-entities@2.0.2: {}
 
-  chat@4.45.0(ai@7.0.184(zod@4.6.7))(zod@4.6.7):
+  chat@4.45.0(ai@7.0.187(zod@4.6.7))(zod@4.6.7):
     dependencies:
       '@chat-adapter/catalog': 4.45.0
       '@workflow/serde': 4.1.0-beta.2
@@ -4477,7 +4539,7 @@ snapshots:
       remend: 1.5.0
       unified: 11.0.5
     optionalDependencies:
-      ai: 7.0.184(zod@4.6.7)
+      ai: 7.0.187(zod@4.6.7)
       zod: 4.6.7
     transitivePeerDependencies:
       - supports-color
@@ -5955,10 +6017,10 @@ snapshots:
 
   why-is-node-running@3.2.1: {}
 
-  workers-ai-provider@4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.39)(ai@7.0.184(zod@4.6.7)):
+  workers-ai-provider@4.0.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(@ai-sdk/provider@4.0.40)(ai@7.0.187(zod@4.6.7)):
     dependencies:
-      '@ai-sdk/provider': 4.0.39
-      ai: 7.0.184(zod@4.6.7)
+      '@ai-sdk/provider': 4.0.40
+      ai: 7.0.187(zod@4.6.7)
     optionalDependencies:
       '@ai-sdk/anthropic': 4.0.107(zod@4.6.7)
       '@ai-sdk/openai': 4.0.122(zod@4.6.7)
