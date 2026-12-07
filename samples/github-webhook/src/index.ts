@@ -146,7 +146,7 @@ export class RepoAgent extends Agent<Env, RepoState> {
   }
 
   override onStart() {
-    void this.sql`create table if not exists events (
+    this.ctx.storage.sql.exec(`create table if not exists events (
       id text primary key,
       delivery text,
       type text not null,
@@ -156,7 +156,7 @@ export class RepoAgent extends Agent<Env, RepoState> {
       url text,
       actor text,
       received_at text not null
-    )`
+    )`)
   }
 
   async receive(type: string, delivery: string | null, body: string): Promise<RepoEvent> {
@@ -172,11 +172,25 @@ export class RepoAgent extends Agent<Env, RepoState> {
       actor: env.sender?.login ?? null,
       receivedAt: new Date().toISOString(),
     }
-    void this.sql`insert into events (id, delivery, type, action, title, detail, url, actor, received_at)
-      values (${event.id}, ${event.delivery}, ${event.type}, ${event.action}, ${event.title}, ${event.detail}, ${event.url}, ${event.actor}, ${event.receivedAt})`
-    void this.sql`delete from events where id not in (
-      select id from events order by received_at desc limit ${eventLimit}
-    )`
+    this.ctx.storage.sql.exec(
+      `insert into events (id, delivery, type, action, title, detail, url, actor, received_at)
+      values (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      event.id,
+      event.delivery,
+      event.type,
+      event.action,
+      event.title,
+      event.detail,
+      event.url,
+      event.actor,
+      event.receivedAt,
+    )
+    this.ctx.storage.sql.exec(
+      `delete from events where id not in (
+      select id from events order by received_at desc limit ?
+    )`,
+      eventLimit,
+    )
     this.setState({
       repo: env.repository.full_name,
       stats: {
@@ -210,7 +224,7 @@ export class RepoAgent extends Agent<Env, RepoState> {
 
   @callable()
   clearEvents() {
-    void this.sql`delete from events`
+    this.ctx.storage.sql.exec("delete from events")
     this.setState({ ...this.state, events: 0, updatedAt: new Date().toISOString() })
   }
 

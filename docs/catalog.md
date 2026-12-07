@@ -84,7 +84,7 @@ The `AI`, `BROWSER`, and `VECTORIZE` bindings run remotely, so `wrangler dev` of
 | `push`             | single | `web-push` (VAPID), `this.schedule`, `this.sql`, service worker                                                                |
 | `github-webhook`   | single | `getAgentByName`, HMAC-SHA256 signature check, `this.sql`                                                                      |
 | `webmcp`           | single | `registerWebMcp` (`agents/experimental/webmcp`), `modelContext.registerTool` (page only, uses `mcp-server`)                    |
-| `channels`         | single | `ChannelGateway`, `web()`, `Channels.forHarness`, `WebChannel`, `AiSdkHarness`, `Lifecycle`, `WebChannelClient` (experimental) |
+| `channels`         | single | `ChannelGateway`, `web()`, `Channels.forHarness`, `WebChannel`, `ThinkHarness`, `Lifecycle`, `WebChannelClient` (experimental) |
 | `structured-input` | single | `AIChatAgent`, tools without `execute`, `addToolOutput`                                                                        |
 | `dynamic-tools`    | single | `useAgentChat({ tools })`, `createToolsFromClientSchemas`, `onToolCall`                                                        |
 | `mcp-rpc`          | single | `addMcpServer(name, binding, { props })`, `McpAgent`, RPC transport                                                            |

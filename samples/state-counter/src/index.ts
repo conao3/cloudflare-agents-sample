@@ -5,19 +5,24 @@ export class CounterAgent extends Agent<Env, CounterState> {
   override initialState: CounterState = { count: 0, updatedAt: null }
 
   override onStart() {
-    void this.sql`create table if not exists history (
+    this.ctx.storage.sql.exec(`create table if not exists history (
       id integer primary key autoincrement,
       delta integer not null,
       count integer not null,
       at text not null
-    )`
+    )`)
   }
 
   @callable()
   add(delta: number): number {
     const count = this.state.count + delta
     const at = new Date().toISOString()
-    void this.sql`insert into history (delta, count, at) values (${delta}, ${count}, ${at})`
+    this.ctx.storage.sql.exec(
+      "insert into history (delta, count, at) values (?, ?, ?)",
+      delta,
+      count,
+      at,
+    )
     this.setState({ count, updatedAt: at })
     return count
   }

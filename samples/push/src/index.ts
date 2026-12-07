@@ -34,20 +34,20 @@ export class PushAgent extends Agent<Env, PushState> {
   }
 
   override onStart() {
-    void this.sql`create table if not exists subscriptions (
+    this.ctx.storage.sql.exec(`create table if not exists subscriptions (
       endpoint text primary key,
       p256dh text not null,
       auth text not null,
       created_at text not null
-    )`
-    void this.sql`create table if not exists reminders (
+    )`)
+    this.ctx.storage.sql.exec(`create table if not exists reminders (
       id text primary key,
       schedule_id text not null,
       message text not null,
       due_at text not null,
       status text not null,
       created_at text not null
-    )`
+    )`)
   }
 
   @callable()
@@ -58,15 +58,21 @@ export class PushAgent extends Agent<Env, PushState> {
   @callable()
   subscribe(subscription: PushSubscriptionJson): number {
     const now = new Date().toISOString()
-    void this.sql`insert into subscriptions (endpoint, p256dh, auth, created_at)
-      values (${subscription.endpoint}, ${subscription.keys.p256dh}, ${subscription.keys.auth}, ${now})
-      on conflict (endpoint) do update set p256dh = excluded.p256dh, auth = excluded.auth`
+    this.ctx.storage.sql.exec(
+      `insert into subscriptions (endpoint, p256dh, auth, created_at)
+      values (?, ?, ?, ?)
+      on conflict (endpoint) do update set p256dh = excluded.p256dh, auth = excluded.auth`,
+      subscription.endpoint,
+      subscription.keys.p256dh,
+      subscription.keys.auth,
+      now,
+    )
     return this.refresh()
   }
 
   @callable()
   unsubscribe(endpoint: string): number {
-    void this.sql`delete from subscriptions where endpoint = ${endpoint}`
+    this.ctx.storage.sql.exec("delete from subscriptions where endpoint = ?", endpoint)
     return this.refresh()
   }
 
@@ -81,8 +87,15 @@ export class PushAgent extends Agent<Env, PushState> {
     const schedule = await this.schedule(delaySeconds, "sendReminder", { id })
     const now = new Date()
     const dueAt = new Date(now.getTime() + delaySeconds * 1000).toISOString()
-    void this.sql`insert into reminders (id, schedule_id, message, due_at, status, created_at)
-      values (${id}, ${schedule.id}, ${message}, ${dueAt}, 'pending', ${now.toISOString()})`
+    this.ctx.storage.sql.exec(
+      `insert into reminders (id, schedule_id, message, due_at, status, created_at)
+      values (?, ?, ?, ?, 'pending', ?)`,
+      id,
+      schedule.id,
+      message,
+      dueAt,
+      now.toISOString(),
+    )
     this.refresh()
     return {
       id,
@@ -99,7 +112,7 @@ export class PushAgent extends Agent<Env, PushState> {
     const row = this.sql<ReminderRow>`select * from reminders where id = ${id}`[0]
     if (row === undefined || row.status !== "pending") return false
     await this.cancelSchedule(row.schedule_id)
-    void this.sql`update reminders set status = 'cancelled' where id = ${id}`
+    this.ctx.storage.sql.exec("update reminders set status = 'cancelled' where id = ?", id)
     this.refresh()
     return true
   }
@@ -121,7 +134,7 @@ export class PushAgent extends Agent<Env, PushState> {
   async sendReminder({ id }: { id: string }) {
     const row = this.sql<ReminderRow>`select * from reminders where id = ${id}`[0]
     if (row === undefined || row.status !== "pending") return
-    void this.sql`update reminders set status = 'sent' where id = ${id}`
+    this.ctx.storage.sql.exec("update reminders set status = 'sent' where id = ?", id)
     await this.pushToAll("Reminder", row.message)
   }
 
@@ -146,7 +159,7 @@ export class PushAgent extends Agent<Env, PushState> {
         } catch (error) {
           const status = error instanceof WebPushError ? error.statusCode : 0
           if (status === 404 || status === 410) {
-            void this.sql`delete from subscriptions where endpoint = ${sub.endpoint}`
+            this.ctx.storage.sql.exec("delete from subscriptions where endpoint = ?", sub.endpoint)
           }
           return { service, status, ok: false, error: errorText(error) }
         }

@@ -342,7 +342,7 @@ export const samples = [
     title: "Channels",
     summary:
       "Experimental: a harness-backed agent shared by everyone in a room through the Web Channel; join under a name in two tabs and chat with each other and the model.",
-    blocks: ["ChannelGateway", "Channels.forHarness", "AiSdkHarness", "WebChannelClient"],
+    blocks: ["ChannelGateway", "Channels.forHarness", "ThinkHarness", "WebChannelClient"],
     cost: "Free (Workers AI daily allocation)",
     binding: "CHANNELS",
     agents: [],

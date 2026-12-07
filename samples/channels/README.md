@@ -1,10 +1,10 @@
 # channels
 
-Experimental: `agents/experimental/channels` and `agents/harness/ai-sdk` may change between releases.
+Experimental: `agents/experimental/channels` and `agents/harness/think` may change between releases.
 
 A harness-backed agent served to several people through a Channel. `ChannelsAgent` is a plain `DurableObject`:
 
-1. `AiSdkHarness` keeps the conversation's transcript and runs each message with `streamText` on Workers AI, one at a time, queueing the rest.
+1. `ThinkHarness` keeps the conversation's transcript and runs each message with `streamText` on Workers AI, one at a time, queueing the rest.
 2. `Channels.forHarness(harness, { channels: { web: new WebChannel() } })` serves the harness session as a conversation over WebSockets.
 3. `Lifecycle.install(this).use(...)` wires the harness, streams, channels, and WebSockets into the object's lifecycle.
 

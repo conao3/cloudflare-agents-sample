@@ -14,12 +14,12 @@ export class CodemodeAgent extends AIChatAgent<Env> {
   override maxPersistedMessages = 60
 
   override onStart() {
-    void this.sql`create table if not exists todos (
+    this.ctx.storage.sql.exec(`create table if not exists todos (
       id integer primary key autoincrement,
       title text not null,
       done integer not null default 0,
       tag text not null default ''
-    )`
+    )`)
   }
 
   @callable()
@@ -48,7 +48,7 @@ export class CodemodeAgent extends AIChatAgent<Env> {
         description: "Mark a todo as done or not done",
         inputSchema: z.object({ id: z.number().int(), done: z.boolean() }),
         execute: async ({ id, done }) => {
-          void this.sql`update todos set done = ${done ? 1 : 0} where id = ${id}`
+          this.ctx.storage.sql.exec("update todos set done = ? where id = ?", done ? 1 : 0, id)
           return { id, done }
         },
       }),

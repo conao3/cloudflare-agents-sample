@@ -6,7 +6,7 @@ import {
   type GatewayOrigin,
 } from "agents/experimental/channels"
 import { web, WebChannel } from "agents/experimental/channels/web"
-import { AiSdkHarness } from "agents/harness/ai-sdk"
+import { ThinkHarness } from "agents/harness/think"
 import { Lifecycle } from "agents/lifecycle"
 import { tool } from "ai"
 import { createWorkersAI } from "workers-ai-provider"
@@ -36,7 +36,7 @@ const room = (request: Request): string | undefined => {
 }
 
 export class ChannelsAgent extends DurableObject<Env> {
-  readonly harness = new AiSdkHarness({
+  readonly harness = new ThinkHarness({
     model: createWorkersAI({ binding: this.env.AI })(channelsModel),
     system,
     tools,
