@@ -9,7 +9,7 @@ allowBuilds:
   "@mongodb-js/zstd": false
   node-liblzma: false
 overrides:
-  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
   undici: ">=7.30.2"
 supportedArchitectures:
   os:
