@@ -23,7 +23,7 @@ export default defineConfig({
   },
   run: {
     tasks: {
-      check: { command: "vp check", cache: { untrackedEnv: ["TSRS_BINARY"] } },
+      check: { command: "vp check && vp test", cache: { untrackedEnv: ["TSRS_BINARY"] } },
       build: {
         command: "cd apps/dashboard && vp build",
         cache: { input: [{ auto: true }, "!apps/dashboard/dist/**"] },
