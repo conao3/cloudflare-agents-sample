@@ -92,7 +92,7 @@ wrangler vectorize create cfas-rag --dimensions=1024 --metric=cosine
 
 `pnpm deploy` serves the dashboard on the custom domain set in the `production` environment of `apps/dashboard/wrangler.jsonc`; a deploy to another account changes that route to a domain on its own zone.
 
-`push` and `github-webhook` need secrets in their `.dev.vars` (and `wrangler secret put` for a deploy); `wrangler dev` warns when they are missing, and the samples answer with an error until they are set. Their READMEs show how to generate the values.
+`push`, `github-webhook`, and `mcp-elicitation` need secrets in their `.dev.vars` (and `wrangler secret put` for a deploy); `wrangler dev` warns when they are missing, and the samples answer with an error until they are set. Their READMEs show how to generate the values.
 
 ## Adding a sample
 
