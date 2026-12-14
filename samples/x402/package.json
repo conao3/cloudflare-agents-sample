@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@modelcontextprotocol/server": "2.4.0",
-    "@x402/core": "^2.33.0",
-    "@x402/evm": "^2.33.0",
+    "@modelcontextprotocol/server": "2.5.0",
+    "@x402/core": "^2.34.0",
+    "@x402/evm": "^2.34.0",
     "agents": "^0.36.0",
     "zod": "^4.6.7"
   }
