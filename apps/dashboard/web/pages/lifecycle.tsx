@@ -70,14 +70,14 @@ const Session = ({ name }: { name: string }) => {
 
   return (
     <Card title="Sessions: a message tree">
-      <ol className="mb-3 flex flex-col gap-1 text-sm">
+      <ol className="mb-3 flex flex-col gap-1 text-base">
         {view.messages.length === 0 && <li className="text-zinc-500">No messages yet.</li>}
         {view.messages.map((m) => (
           <li
             key={m.id}
             className={`rounded border p-2 ${m.id === parentId ? "border-orange-400" : "border-zinc-200"}`}
           >
-            <div className="flex items-center gap-2 text-xs text-zinc-500">
+            <div className="flex items-center gap-2 text-sm text-zinc-500">
               <span className="font-semibold">{m.role}</span>
               <code>{m.id.slice(0, 8)}</code>
               <button
@@ -90,7 +90,7 @@ const Session = ({ name }: { name: string }) => {
             </div>
             <p className="whitespace-pre-wrap text-zinc-900">{m.text}</p>
             {m.children.length > 1 && (
-              <div className="mt-1 flex flex-wrap gap-1 text-xs">
+              <div className="mt-1 flex flex-wrap gap-1 text-sm">
                 <span className="text-zinc-500">{m.children.length} branches:</span>
                 {m.children.map((c) => (
                   <button
@@ -176,7 +176,7 @@ const Session = ({ name }: { name: string }) => {
         </Button>
       </form>
       {hits !== null && (
-        <ul className="mt-2 flex flex-col gap-1 text-xs">
+        <ul className="mt-2 flex flex-col gap-1 text-sm">
           {hits.length === 0 && <li className="text-zinc-500">No hits.</li>}
           {hits.map((h) => (
             <li key={h.id}>
@@ -191,7 +191,7 @@ const Session = ({ name }: { name: string }) => {
           ))}
         </ul>
       )}
-      {error !== null && <p className="mt-2 text-sm text-red-700">{error}</p>}
+      {error !== null && <p className="mt-2 text-base text-red-700">{error}</p>}
     </Card>
   )
 }
@@ -277,7 +277,7 @@ const StreamsCard = ({ name }: { name: string }) => {
           Resume from cursor {nextCursor}
         </Button>
       </div>
-      <p className="mb-2 text-xs text-zinc-500">{status}</p>
+      <p className="mb-2 text-sm text-zinc-500">{status}</p>
       <div className="mb-3 flex min-h-8 flex-wrap gap-1">
         {chunks.map((c) => (
           <span key={c.seq} className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs">
@@ -285,7 +285,7 @@ const StreamsCard = ({ name }: { name: string }) => {
           </span>
         ))}
       </div>
-      <table className="w-full text-xs">
+      <table className="w-full text-sm">
         <thead className="text-left text-zinc-500">
           <tr>
             <th className="font-normal">Stream</th>
@@ -327,7 +327,7 @@ const Info = ({ name }: { name: string }) => {
     void getJson(`${base(name)}/info`, objectInfo).then(setInfo)
   }, [name])
   return (
-    <p className="text-xs text-zinc-500">
+    <p className="text-sm text-zinc-500">
       {info === null
         ? "Loading"
         : `lifecycle.name = "${info.name}", onStart has run ${info.starts} time(s); this instance started at ${new Date(info.startedAt).toLocaleTimeString()}.`}

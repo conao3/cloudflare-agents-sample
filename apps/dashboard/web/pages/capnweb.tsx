@@ -90,7 +90,7 @@ const RoomPane = ({ transport, explain }: { transport: Transport; explain: strin
       <div className="mb-2">
         <ConnectionBadge connected={connected} />
       </div>
-      <p className="mb-3 text-xs text-zinc-600">{explain}</p>
+      <p className="mb-3 text-sm text-zinc-600">{explain}</p>
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-end gap-2">
           <Button
@@ -193,7 +193,7 @@ export const CapnwebPage = () => (
       />
     </div>
     <Card title="How it fits">
-      <p className="text-sm text-zinc-700">
+      <p className="text-base text-zinc-700">
         Both panes are <code>useAgent</code> connections to the same <code>CapnwebRoom</code>, a
         plain Durable Object with the <code>WebSockets</code> capability from{" "}
         <code>agents/websockets</code> and an <code>RpcTarget</code> as its callables. Say

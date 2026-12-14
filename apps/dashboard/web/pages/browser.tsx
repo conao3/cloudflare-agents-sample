@@ -120,19 +120,19 @@ export const BrowserPage = () => {
             </Button>
           </div>
           {busy !== null && (
-            <p className="mt-3 text-sm text-zinc-500">Running {busy} in Browser Run…</p>
+            <p className="mt-3 text-base text-zinc-500">Running {busy} in Browser Run…</p>
           )}
         </Card>
         {output !== null && (
           <Card title="Result">
-            {output.kind === "error" && <p className="text-sm text-red-700">{output.value}</p>}
+            {output.kind === "error" && <p className="text-base text-red-700">{output.value}</p>}
             {output.kind === "markdown" && (
               <pre className="max-h-[32rem] overflow-auto whitespace-pre-wrap text-xs text-zinc-700">
                 {output.value}
               </pre>
             )}
             {output.kind === "links" && (
-              <ul className="max-h-[32rem] overflow-auto text-xs">
+              <ul className="max-h-[32rem] overflow-auto text-sm">
                 {output.value.map((link) => (
                   <li key={link} className="truncate text-zinc-700">
                     {link}
@@ -145,8 +145,8 @@ export const BrowserPage = () => {
             )}
             {output.kind === "ask" && (
               <>
-                <p className="whitespace-pre-wrap text-sm text-zinc-800">{output.value.answer}</p>
-                <p className="mt-2 text-xs text-zinc-500">
+                <p className="whitespace-pre-wrap text-base text-zinc-800">{output.value.answer}</p>
+                <p className="mt-2 text-sm text-zinc-500">
                   Tools used: {output.value.toolsUsed.join(", ") || "none"}
                 </p>
               </>
@@ -156,9 +156,9 @@ export const BrowserPage = () => {
       </div>
       <Card title="Activity (agent state)">
         {log.length === 0 ? (
-          <p className="text-sm text-zinc-500">Nothing yet.</p>
+          <p className="text-base text-zinc-500">Nothing yet.</p>
         ) : (
-          <ul className="flex flex-col gap-1 text-xs">
+          <ul className="flex flex-col gap-1 text-sm">
             {log.map((entry) => (
               <li key={`${entry.at}-${entry.action}`} className="flex gap-2">
                 <span className="text-zinc-500">{formatTime(entry.at)}</span>
@@ -171,7 +171,7 @@ export const BrowserPage = () => {
             ))}
           </ul>
         )}
-        <p className="mt-3 text-xs text-zinc-500">
+        <p className="mt-3 text-sm text-zinc-500">
           The free plan allows 10 browser minutes per day and a few quick actions per minute. A 429
           error is the per-minute limit: wait a minute and retry.
         </p>

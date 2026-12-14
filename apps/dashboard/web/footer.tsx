@@ -130,7 +130,7 @@ export const Footer = () => (
             />
             <div>
               <p className="font-semibold text-zinc-900">conao3</p>
-              <p className="text-sm text-zinc-600">
+              <p className="text-base text-zinc-600">
                 Software engineer building backend services, web apps, and open-source tools.
               </p>
             </div>
@@ -151,7 +151,7 @@ export const Footer = () => (
           </nav>
         </section>
         <section className="flex flex-col gap-3">
-          <p className="text-sm text-zinc-600">
+          <p className="text-base text-zinc-600">
             Interactive samples exploring Cloudflare Agents SDK, Durable Objects, MCP, and Workflows
             on the Workers free tier.
           </p>

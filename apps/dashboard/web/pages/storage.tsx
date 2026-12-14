@@ -62,7 +62,7 @@ export const StoragePage = () => {
         >
           Count a visit
         </Button>
-        <p className="mt-3 text-xs text-zinc-500">
+        <p className="mt-3 text-sm text-zinc-500">
           State lives in this agent's own Durable Object. Another agent name would start from zero.
         </p>
       </Card>
@@ -92,7 +92,7 @@ export const StoragePage = () => {
         >
           Sign the guestbook
         </Button>
-        <ul className="mt-3 flex flex-col gap-1 text-sm">
+        <ul className="mt-3 flex flex-col gap-1 text-base">
           {entries.length === 0 && <li className="text-zinc-500">No entries yet.</li>}
           {entries.map((e) => (
             <li key={e.id}>
@@ -128,24 +128,24 @@ export const StoragePage = () => {
             Put
           </Button>
         </div>
-        <ul className="mt-3 flex flex-col gap-1 text-sm">
+        <ul className="mt-3 flex flex-col gap-1 text-base">
           {notes.length === 0 && <li className="text-zinc-500">No keys yet.</li>}
           {notes.map((n) => (
             <li key={n.key}>
               <code>{n.key}</code> = <span className="text-zinc-700">{n.value ?? "(expired)"}</span>{" "}
               {n.expiresAt !== null && (
-                <span className="text-xs text-zinc-500">
+                <span className="text-sm text-zinc-500">
                   until {formatTime(new Date(n.expiresAt).toISOString())}
                 </span>
               )}
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-xs text-zinc-500">
+        <p className="mt-3 text-sm text-zinc-500">
           KV is eventually consistent: a new key can take a moment to show up in list.
         </p>
       </Card>
-      {error !== null && <p className="text-sm text-red-700 md:col-span-3">{error}</p>}
+      {error !== null && <p className="text-base text-red-700 md:col-span-3">{error}</p>}
     </div>
   )
 }

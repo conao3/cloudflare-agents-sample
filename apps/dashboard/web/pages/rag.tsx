@@ -79,11 +79,13 @@ export const RagPage = () => {
             </Button>
           </div>
           <ul className="mb-3 flex flex-col gap-1">
-            {documents.length === 0 && <li className="text-sm text-zinc-500">No documents yet.</li>}
+            {documents.length === 0 && (
+              <li className="text-base text-zinc-500">No documents yet.</li>
+            )}
             {documents.map((doc) => (
-              <li key={doc.id} className="flex items-center gap-2 text-sm">
+              <li key={doc.id} className="flex items-center gap-2 text-base">
                 <span className="text-zinc-900">{doc.title}</span>
-                <span className="text-xs text-zinc-500">
+                <span className="text-sm text-zinc-500">
                   {doc.chunks} {doc.chunks === 1 ? "chunk" : "chunks"}, {formatTime(doc.addedAt)}
                 </span>
                 <span className="ml-auto">
@@ -115,7 +117,7 @@ export const RagPage = () => {
                 onChange={(e) => setText(e.target.value)}
               />
             </Field>
-            <p className="text-xs text-zinc-500">
+            <p className="text-sm text-zinc-500">
               New documents take a few seconds to become searchable in Vectorize.
             </p>
             <div>
@@ -168,19 +170,22 @@ export const RagPage = () => {
             Ask
           </Button>
         </div>
-        {busy !== null && <p className="mt-3 text-sm text-zinc-500">Running {busy}…</p>}
-        {error !== null && <p className="mt-3 text-sm text-red-700">{error}</p>}
+        {busy !== null && <p className="mt-3 text-base text-zinc-500">Running {busy}…</p>}
+        {error !== null && <p className="mt-3 text-base text-red-700">{error}</p>}
         {answer !== null && (
-          <p className="mt-3 whitespace-pre-wrap rounded bg-orange-50 p-3 text-sm text-zinc-900">
+          <p className="mt-3 whitespace-pre-wrap rounded bg-orange-50 p-3 text-base text-zinc-900">
             {answer}
           </p>
         )}
         {hits !== null && (
           <ol className="mt-3 flex flex-col gap-2">
-            {hits.length === 0 && <li className="text-sm text-zinc-500">No matches.</li>}
+            {hits.length === 0 && <li className="text-base text-zinc-500">No matches.</li>}
             {hits.map((hit, i) => (
-              <li key={`${hit.docId}-${i}`} className="rounded border border-zinc-200 p-2 text-sm">
-                <div className="flex gap-2 text-xs text-zinc-500">
+              <li
+                key={`${hit.docId}-${i}`}
+                className="rounded border border-zinc-200 p-2 text-base"
+              >
+                <div className="flex gap-2 text-sm text-zinc-500">
                   <span>[{i + 1}]</span>
                   <span className="font-medium text-zinc-800">{hit.title}</span>
                   <span className="ml-auto">score {hit.score.toFixed(3)}</span>

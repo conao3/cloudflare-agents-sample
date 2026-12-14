@@ -18,14 +18,14 @@ const ratingInput = z.object({
 })
 
 const Form = ({ title, children }: { title: string; children: ReactNode }) => (
-  <div className="w-full max-w-[85%] rounded-lg border border-orange-200 bg-orange-50 p-3 text-sm">
+  <div className="w-full max-w-[85%] rounded-lg border border-orange-200 bg-orange-50 p-3 text-base">
     <p className="mb-2 font-medium text-zinc-900">{title}</p>
     {children}
   </div>
 )
 
 const Answered = ({ question, answer }: { question: string; answer: unknown }) => (
-  <div className="w-full max-w-[85%] rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm">
+  <div className="w-full max-w-[85%] rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-base">
     <p className="text-zinc-600">{question}</p>
     <p className="font-medium text-zinc-900">
       {Array.isArray(answer) ? answer.join(", ") : String(answer)}
@@ -106,7 +106,7 @@ const RatingForm = ({
 const renderTool = (part: ToolPart, answer: (output: unknown) => void): ReactNode | undefined => {
   const name = getToolName(part)
   if (part.state === "input-streaming") {
-    return <p className="text-xs text-zinc-500">Preparing a form ({name})…</p>
+    return <p className="text-sm text-zinc-500">Preparing a form ({name})…</p>
   }
   const parsed =
     name === "askChoice"
@@ -152,7 +152,7 @@ export const StructuredInputPage = () => (
     ]}
     side={
       <Card title="What to try">
-        <ul className="flex list-disc flex-col gap-2 pl-4 text-sm text-zinc-700">
+        <ul className="flex list-disc flex-col gap-2 pl-4 text-base text-zinc-700">
           <li>
             <code>askChoice</code>, <code>askYesNo</code>, and <code>askRating</code> have a schema
             and no <code>execute</code>, so each call stops at <code>input-available</code> in the
@@ -164,7 +164,7 @@ export const StructuredInputPage = () => (
           </li>
           <li>Answered forms stay in the history with the value you gave.</li>
         </ul>
-        <p className="mt-3 text-xs text-zinc-500">
+        <p className="mt-3 text-sm text-zinc-500">
           Model: <code>{structuredInputModel}</code>
         </p>
       </Card>

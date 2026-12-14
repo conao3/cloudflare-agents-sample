@@ -102,17 +102,17 @@ export const McpRpcPage = () => {
             {busy === "connect" ? "Connecting…" : "Connect over RPC"}
           </Button>
         </div>
-        <p className="mt-3 text-xs text-zinc-600">
+        <p className="mt-3 text-sm text-zinc-600">
           <code>addMcpServer("counter", env.McpRpcServer, {"{ props }"})</code> passes the Durable
           Object namespace instead of a URL, so each MCP message is a Durable Object RPC call.
         </p>
         <ul className="mt-4 flex flex-col gap-2">
-          {servers.length === 0 && <li className="text-sm text-zinc-500">Not connected yet.</li>}
+          {servers.length === 0 && <li className="text-base text-zinc-500">Not connected yet.</li>}
           {servers.map(({ id, name, state, url }) => (
-            <li key={id} className="flex items-center gap-2 text-sm">
+            <li key={id} className="flex items-center gap-2 text-base">
               <span className="font-medium text-zinc-900">{name}</span>
               <code className="rounded bg-zinc-100 px-1.5 text-xs">{state}</code>
-              <span className="truncate text-xs text-zinc-500">{url}</span>
+              <span className="truncate text-sm text-zinc-500">{url}</span>
               <span className="ml-auto">
                 <Button
                   tone="danger"
@@ -135,7 +135,7 @@ export const McpRpcPage = () => {
       </Card>
       <Card title={`Tools (${mcp.tools.length})`}>
         {mcp.tools.length === 0 ? (
-          <p className="text-sm text-zinc-500">Connect to list the server's tools.</p>
+          <p className="text-base text-zinc-500">Connect to list the server's tools.</p>
         ) : (
           <ul className="mb-3 flex flex-col gap-1">
             {mcp.tools.map((t) => {
@@ -149,7 +149,7 @@ export const McpRpcPage = () => {
                       setArgs(exampleArgs[t.name] ?? "{}")
                       setOutput(null)
                     }}
-                    className={`w-full rounded px-2 py-1 text-left text-sm ${selected === key ? "bg-orange-100" : "hover:bg-zinc-50"}`}
+                    className={`w-full rounded px-2 py-1 text-left text-base ${selected === key ? "bg-orange-100" : "hover:bg-zinc-50"}`}
                   >
                     <code className="font-semibold">{t.name}</code>
                     <span className="ml-2 text-zinc-500">{t.description}</span>
@@ -160,7 +160,7 @@ export const McpRpcPage = () => {
           </ul>
         )}
         {tool === undefined && mcp.tools.length > 0 && (
-          <p className="text-sm text-zinc-500">Pick a tool to call it.</p>
+          <p className="text-base text-zinc-500">Pick a tool to call it.</p>
         )}
         {tool !== undefined && (
           <>

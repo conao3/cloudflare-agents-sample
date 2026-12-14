@@ -20,18 +20,18 @@ const ToolCall = ({
   const output = "output" in part ? part.output : undefined
   const errorText = "errorText" in part ? part.errorText : undefined
   return (
-    <div className="rounded-md border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs">
+    <div className="rounded-md border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm">
       <div className="mb-1 flex items-center gap-2">
         <code className="font-semibold text-zinc-800">{name}</code>
         <span className="text-zinc-500">{part.state}</span>
       </div>
       {part.input !== undefined && (
-        <pre className="overflow-x-auto whitespace-pre-wrap text-zinc-600">
+        <pre className="overflow-x-auto whitespace-pre-wrap text-[13px] text-zinc-600">
           {JSON.stringify(part.input, null, 2)}
         </pre>
       )}
       {output !== undefined && (
-        <pre className="mt-1 overflow-x-auto whitespace-pre-wrap text-green-800">
+        <pre className="mt-1 overflow-x-auto whitespace-pre-wrap text-[13px] text-green-800">
           {JSON.stringify(output, null, 2)}
         </pre>
       )}
@@ -152,7 +152,7 @@ export const ChatView = ({
                   disabled={!connected}
                   title={connected ? undefined : "Waiting for the WebSocket connection"}
                   onClick={() => send(s)}
-                  className="rounded-full border border-zinc-300 px-3 py-1 text-sm text-zinc-700 hover:bg-zinc-50 disabled:opacity-40"
+                  className="rounded-full border border-zinc-300 px-3 py-1 text-base text-zinc-700 hover:bg-zinc-50 disabled:opacity-40"
                 >
                   {s}
                 </button>
@@ -169,7 +169,7 @@ export const ChatView = ({
                   return (
                     <div
                       key={i}
-                      className={`max-w-[85%] whitespace-pre-wrap rounded-lg px-3 py-2 text-sm ${message.role === "user" ? "bg-orange-500 text-white" : "bg-zinc-100 text-zinc-900"}`}
+                      className={`max-w-[85%] whitespace-pre-wrap rounded-lg px-3 py-2 text-base ${message.role === "user" ? "bg-orange-500 text-white" : "bg-zinc-100 text-zinc-900"}`}
                     >
                       <InlineMarkdown text={part.text} />
                     </div>
@@ -192,8 +192,8 @@ export const ChatView = ({
               })}
             </div>
           ))}
-          {isStreaming && <p className="text-xs text-zinc-500">The agent is answering…</p>}
-          {error !== undefined && <p className="text-sm text-red-700">{error.message}</p>}
+          {isStreaming && <p className="text-sm text-zinc-500">The agent is answering…</p>}
+          {error !== undefined && <p className="text-base text-red-700">{error.message}</p>}
           <div ref={endRef} />
         </div>
         <form

@@ -117,13 +117,13 @@ export const McpTester = ({
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <Card title="Connect a client">
-        <p className="mb-2 text-sm text-zinc-700">Endpoint (Streamable HTTP):</p>
+        <p className="mb-2 text-base text-zinc-700">Endpoint (Streamable HTTP):</p>
         <code className="mb-3 block rounded bg-zinc-100 px-2 py-1 text-sm">{url}</code>
-        <p className="mb-2 text-sm text-zinc-700">Claude Code:</p>
+        <p className="mb-2 text-base text-zinc-700">Claude Code:</p>
         <code className="mb-3 block rounded bg-zinc-100 px-2 py-1 text-xs">
           claude mcp add --transport http {serverName} {url}
         </code>
-        <div className="text-sm text-zinc-700">{note}</div>
+        <div className="text-base text-zinc-700">{note}</div>
       </Card>
       <Card title="Try it from the browser">
         <div className="mb-3 flex gap-2">

@@ -79,7 +79,7 @@ const Side = ({ refreshKey }: { refreshKey: number }) => {
             Submit
           </Button>
         </div>
-        <ul className="mt-3 flex flex-col gap-1 text-sm">
+        <ul className="mt-3 flex flex-col gap-1 text-base">
           {tasks.length === 0 && <li className="text-zinc-500">No tasks yet.</li>}
           {tasks.map((t) => (
             <li key={t.submissionId} className="flex items-center gap-2">
@@ -95,16 +95,16 @@ const Side = ({ refreshKey }: { refreshKey: number }) => {
             </li>
           ))}
         </ul>
-        <p className="mt-2 text-xs text-zinc-500">
+        <p className="mt-2 text-sm text-zinc-500">
           A submitted task runs as its own turn even if you close the page. Its answer appears in
           the conversation.
         </p>
       </Card>
       <Card title={`Workspace files (${files.length})`}>
         {files.length === 0 ? (
-          <p className="text-sm text-zinc-500">Ask the agent to save something to a file.</p>
+          <p className="text-base text-zinc-500">Ask the agent to save something to a file.</p>
         ) : (
-          <ul className="flex flex-col gap-1 text-sm">
+          <ul className="flex flex-col gap-1 text-base">
             {files.map((f) => (
               <li key={f.path}>
                 <button
@@ -124,7 +124,7 @@ const Side = ({ refreshKey }: { refreshKey: number }) => {
         )}
         {open !== null && (
           <div className="mt-3">
-            <div className="mb-1 flex items-center justify-between text-xs text-zinc-500">
+            <div className="mb-1 flex items-center justify-between text-sm text-zinc-500">
               <code>{open.path}</code>
               <Button tone="secondary" onClick={() => setOpen(null)}>
                 Close

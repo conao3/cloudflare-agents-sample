@@ -116,7 +116,7 @@ export const ObservabilityPage = () => {
         <div className="mb-3 flex items-center gap-3">
           <ConnectionBadge connected={connected} />
           {state !== undefined && (
-            <span className="text-xs text-zinc-500">
+            <span className="text-sm text-zinc-500">
               counter {state.counter} / ticks {state.ticks} / jobs {state.jobs} / fibers{" "}
               {state.fibers}
             </span>
@@ -136,11 +136,11 @@ export const ObservabilityPage = () => {
           ))}
         </div>
         {result !== null && (
-          <p className={`mt-3 text-sm ${result.ok ? "text-zinc-700" : "text-red-700"}`}>
+          <p className={`mt-3 text-base ${result.ok ? "text-zinc-700" : "text-red-700"}`}>
             {result.text}
           </p>
         )}
-        <p className="mt-3 text-xs text-zinc-500">
+        <p className="mt-3 text-sm text-zinc-500">
           The agent overrides <code>observability</code>: each event still goes to{" "}
           <code>genericObservability</code> (diagnostics channels, Tail Workers) and is also sent to
           every connected tab with <code>this.broadcast</code>. Deployed, the sample has Workers
@@ -182,7 +182,7 @@ export const ObservabilityPage = () => {
           </span>
         </div>
         {shown.length === 0 ? (
-          <p className="text-sm text-zinc-500">
+          <p className="text-base text-zinc-500">
             No events yet. Press a button above; connecting this tab already emits{" "}
             <code>connect</code>.
           </p>

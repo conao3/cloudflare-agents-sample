@@ -8,9 +8,9 @@ type Todo = { id: number; title: string; done: number; tag: string }
 const TodoPanel = ({ todos }: { todos: Todo[] }) => (
   <Card title={`Todos in SQLite (${todos.length})`}>
     {todos.length === 0 ? (
-      <p className="text-sm text-zinc-500">No todos yet.</p>
+      <p className="text-base text-zinc-500">No todos yet.</p>
     ) : (
-      <ul className="flex flex-col gap-1 text-sm">
+      <ul className="flex flex-col gap-1 text-base">
         {todos.map((todo) => (
           <li key={todo.id} className="flex items-center gap-2">
             <span className={todo.done === 1 ? "text-green-700" : "text-zinc-400"}>
@@ -26,7 +26,7 @@ const TodoPanel = ({ todos }: { todos: Todo[] }) => (
         ))}
       </ul>
     )}
-    <p className="mt-3 text-xs text-zinc-500">
+    <p className="mt-3 text-sm text-zinc-500">
       Open a <code>codemode</code> tool call to see the program the model wrote. It runs in a
       Dynamic Worker without network access and can only reach the tools.
     </p>

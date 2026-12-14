@@ -76,12 +76,12 @@ export const InboxPage = () => {
           </Button>
         </div>
         {busy && (
-          <p className="mt-2 text-sm text-zinc-500">
+          <p className="mt-2 text-base text-zinc-500">
             Searching the knowledge base and writing a reply…
           </p>
         )}
-        {error !== null && <p className="mt-2 text-sm text-red-700">{error}</p>}
-        <p className="mt-3 text-xs text-zinc-500">
+        {error !== null && <p className="mt-2 text-base text-red-700">{error}</p>}
+        <p className="mt-3 text-sm text-zinc-500">
           The knowledge base is the RAG sample's documents. Load its sample documents first to get
           grounded answers.
         </p>
@@ -98,12 +98,12 @@ export const InboxPage = () => {
           </Button>
         </div>
         {threads.length === 0 ? (
-          <p className="text-sm text-zinc-500">No mail yet.</p>
+          <p className="text-base text-zinc-500">No mail yet.</p>
         ) : (
           <ul className="flex flex-col gap-3">
             {threads.map((t) => (
-              <li key={t.id} className="rounded-md border border-zinc-200 p-2 text-sm">
-                <div className="flex gap-2 text-xs text-zinc-500">
+              <li key={t.id} className="rounded-md border border-zinc-200 p-2 text-base">
+                <div className="flex gap-2 text-sm text-zinc-500">
                   <span>{formatTime(t.receivedAt)}</span>
                   <span>{t.from}</span>
                   {t.simulated && <span>simulated</span>}
@@ -112,7 +112,7 @@ export const InboxPage = () => {
                 <p className="mb-2 whitespace-pre-wrap text-zinc-700">{t.text}</p>
                 <div className="rounded bg-orange-50 p-2">
                   <p className="whitespace-pre-wrap text-zinc-800">{t.reply}</p>
-                  <p className="mt-1 text-xs text-zinc-500">
+                  <p className="mt-1 text-sm text-zinc-500">
                     Sources: {t.sources.length === 0 ? "none" : t.sources.join(", ")}
                   </p>
                 </div>

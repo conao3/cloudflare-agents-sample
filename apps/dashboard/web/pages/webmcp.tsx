@@ -133,14 +133,14 @@ const PageToolRow = ({
   return (
     <li className="rounded-md border border-zinc-200 p-3">
       <div className="mb-1 flex items-center gap-2">
-        <code className="text-sm font-medium text-zinc-900">{tool.name}</code>
+        <code className="text-base font-medium text-zinc-900">{tool.name}</code>
         <span
           className={`rounded-full px-2 py-0.5 text-xs ${registered ? "bg-green-100 text-green-800" : "bg-zinc-100 text-zinc-600"}`}
         >
           {registered ? "registered with WebMCP" : "page only"}
         </span>
       </div>
-      <p className="mb-2 text-sm text-zinc-600">{tool.description}</p>
+      <p className="mb-2 text-base text-zinc-600">{tool.description}</p>
       <div className="flex items-end gap-2">
         <Field label="Arguments (JSON)">
           <input
@@ -273,7 +273,7 @@ export const WebmcpPage = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="rounded-lg border border-orange-200 bg-orange-50 px-4 py-3 text-sm text-orange-900">
+      <div className="rounded-lg border border-orange-200 bg-orange-50 px-4 py-3 text-base text-orange-900">
         {banner}
       </div>
       <Card title="Browser support">
@@ -282,17 +282,17 @@ export const WebmcpPage = () => {
           <Badge ok={support.document} label="document.modelContext" />
         </div>
         {supported ? (
-          <p className="text-sm text-green-700">
+          <p className="text-base text-green-700">
             WebMCP is available. A browser agent can now see the page tools and the bridged{" "}
             <code>remote.*</code> tools.
           </p>
         ) : (
-          <p className="text-sm text-zinc-700">
+          <p className="text-base text-zinc-700">
             This browser does not expose WebMCP, so nothing is registered and nothing throws. The
             Invoke buttons below still run the page tools directly.
           </p>
         )}
-        <p className="mt-3 text-xs text-zinc-500">
+        <p className="mt-3 text-sm text-zinc-500">
           WebMCP is an early preview. To let a browser agent call these tools, open this page in
           Chrome with <code>chrome://flags/#enable-webmcp-testing</code> enabled (and{" "}
           <code>#enable-experimental-web-platform-features</code> if your build needs it), then use
@@ -302,7 +302,7 @@ export const WebmcpPage = () => {
         </p>
       </Card>
       <Card title={`Page-local tools (${tools.length})`}>
-        <p className="mb-3 text-xs text-zinc-500">
+        <p className="mb-3 text-sm text-zinc-500">
           Registered with <code>modelContext.registerTool</code> and removed with an{" "}
           <code>AbortSignal</code> when you leave the page. They run in the page, so they can read
           and change the DOM.
@@ -315,7 +315,7 @@ export const WebmcpPage = () => {
       </Card>
       <Card title="Bridged from the MCP server at /mcp">
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <span className="text-sm text-zinc-700">{bridgeLabel[status]}</span>
+          <span className="text-base text-zinc-700">{bridgeLabel[status]}</span>
           <span className="ml-auto flex gap-2">
             <Button
               tone="secondary"
@@ -340,7 +340,7 @@ export const WebmcpPage = () => {
           </span>
         </div>
         {remoteTools.length === 0 ? (
-          <p className="text-sm text-zinc-500">
+          <p className="text-base text-zinc-500">
             No remote tools registered.{" "}
             {status === "no-op" &&
               "Without WebMCP the adapter skips the MCP connection; the MCP server sample page calls /mcp directly."}
@@ -348,14 +348,14 @@ export const WebmcpPage = () => {
         ) : (
           <ul className="flex flex-col gap-1">
             {remoteTools.map((tool) => (
-              <li key={tool.name} className="text-sm">
+              <li key={tool.name} className="text-base">
                 <code className="font-medium text-zinc-900">{tool.name}</code>{" "}
                 <span className="text-zinc-600">{tool.description}</span>
               </li>
             ))}
           </ul>
         )}
-        <p className="mt-3 text-xs text-zinc-500">
+        <p className="mt-3 text-sm text-zinc-500">
           <code>
             registerWebMcp(&#123; url: &quot;/mcp&quot;, prefix: &quot;remote.&quot;, watch: false
             &#125;)
@@ -369,9 +369,9 @@ export const WebmcpPage = () => {
       </Card>
       <Card title="Log">
         {log.length === 0 ? (
-          <p className="text-sm text-zinc-500">Nothing yet.</p>
+          <p className="text-base text-zinc-500">Nothing yet.</p>
         ) : (
-          <ul className="flex flex-col gap-1 text-xs">
+          <ul className="flex flex-col gap-1 text-sm">
             {log.map((entry) => (
               <li
                 key={entry.id}

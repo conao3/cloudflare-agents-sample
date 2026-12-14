@@ -13,7 +13,7 @@ export const ChatPage = () => (
     ]}
     side={
       <Card title="What to try">
-        <ul className="flex list-disc flex-col gap-2 pl-4 text-sm text-zinc-700">
+        <ul className="flex list-disc flex-col gap-2 pl-4 text-base text-zinc-700">
           <li>
             <code>getWeather</code> runs on the server and returns at once.
           </li>
@@ -27,7 +27,7 @@ export const ChatPage = () => (
           </li>
           <li>Reload the page: the history is stored in the agent's SQLite.</li>
         </ul>
-        <p className="mt-3 text-xs text-zinc-500">
+        <p className="mt-3 text-sm text-zinc-500">
           Model: <code>{chatModel}</code>
         </p>
       </Card>

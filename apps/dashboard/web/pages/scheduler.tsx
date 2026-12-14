@@ -108,7 +108,7 @@ export const SchedulerPage = () => {
                 setKind(k.kind)
                 setWhen(defaultWhen[k.kind])
               }}
-              className={`flex-1 rounded px-2 py-1 text-sm ${kind === k.kind ? "bg-white font-medium text-zinc-900 shadow-sm" : "text-zinc-600"}`}
+              className={`flex-1 rounded px-2 py-1 text-base ${kind === k.kind ? "bg-white font-medium text-zinc-900 shadow-sm" : "text-zinc-600"}`}
             >
               {k.label}
             </button>
@@ -138,18 +138,18 @@ export const SchedulerPage = () => {
         >
           Add
         </Button>
-        {error !== null && <p className="mt-3 text-sm text-red-700">{error}</p>}
+        {error !== null && <p className="mt-3 text-base text-red-700">{error}</p>}
       </Card>
       <Card title={`Pending schedules (${schedules.length})`}>
         {schedules.length === 0 ? (
-          <p className="text-sm text-zinc-500">Nothing scheduled.</p>
+          <p className="text-base text-zinc-500">Nothing scheduled.</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {schedules.map((row) => (
-              <li key={row.id} className="flex items-center gap-2 text-sm">
+              <li key={row.id} className="flex items-center gap-2 text-base">
                 <code className="rounded bg-zinc-100 px-1.5 py-0.5 text-xs">{row.type}</code>
                 <span className="text-zinc-800">{row.payload}</span>
-                <span className="text-xs text-zinc-500">
+                <span className="text-sm text-zinc-500">
                   {describe(row)}, next {formatTime(new Date(row.time * 1000).toISOString())}
                 </span>
                 <span className="ml-auto">
@@ -179,9 +179,9 @@ export const SchedulerPage = () => {
           </Button>
         </div>
         {fired.length === 0 ? (
-          <p className="text-sm text-zinc-500">No runs yet. Add a 5-second delay and wait.</p>
+          <p className="text-base text-zinc-500">No runs yet. Add a 5-second delay and wait.</p>
         ) : (
-          <ul className="flex flex-col gap-1 text-sm">
+          <ul className="flex flex-col gap-1 text-base">
             {fired.map((task) => (
               <li key={`${task.scheduleId}-${task.firedAt}`} className="flex gap-2">
                 <span className="tabular-nums text-zinc-500">{formatTime(task.firedAt)}</span>

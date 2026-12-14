@@ -88,7 +88,7 @@ const Room = ({ client, name, room }: { client: WebChannelClient; name: string; 
 
   return (
     <Card title={`Room "${room}"`}>
-      <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-zinc-600">
+      <div className="mb-3 flex flex-wrap items-center gap-2 text-sm text-zinc-600">
         <ConnectionBadge connected={connected} />
         {you !== undefined && (
           <span>
@@ -100,7 +100,7 @@ const Room = ({ client, name, room }: { client: WebChannelClient; name: string; 
       </div>
       <div className="mb-3 flex max-h-[28rem] min-h-48 flex-col gap-3 overflow-y-auto">
         {messages.length === 0 && (
-          <p className="text-sm text-zinc-500">
+          <p className="text-base text-zinc-500">
             No messages yet. Open this page in a second tab, join the same room under another name,
             and write from both.
           </p>
@@ -115,9 +115,9 @@ const Room = ({ client, name, room }: { client: WebChannelClient; name: string; 
                 key={message.id}
                 className={`flex flex-col gap-0.5 ${mine ? "items-end" : "items-start"}`}
               >
-                <span className="text-xs text-zinc-500">{mine ? `${from} (you)` : from}</span>
+                <span className="text-sm text-zinc-500">{mine ? `${from} (you)` : from}</span>
                 <div
-                  className={`max-w-[85%] whitespace-pre-wrap rounded-lg px-3 py-2 text-sm ${mine ? "bg-orange-500 text-white" : "bg-blue-100 text-blue-950"}`}
+                  className={`max-w-[85%] whitespace-pre-wrap rounded-lg px-3 py-2 text-base ${mine ? "bg-orange-500 text-white" : "bg-blue-100 text-blue-950"}`}
                 >
                   {match?.[2] ?? textOf(message)}
                 </div>
@@ -126,13 +126,13 @@ const Room = ({ client, name, room }: { client: WebChannelClient; name: string; 
           }
           return (
             <div key={message.id} className="flex flex-col items-start gap-1.5">
-              <span className="text-xs text-zinc-500">agent</span>
+              <span className="text-sm text-zinc-500">agent</span>
               {message.parts.map((part, i) => {
                 if (part.type === "text" && part.text !== "") {
                   return (
                     <div
                       key={i}
-                      className="max-w-[85%] whitespace-pre-wrap rounded-lg bg-zinc-100 px-3 py-2 text-sm text-zinc-900"
+                      className="max-w-[85%] whitespace-pre-wrap rounded-lg bg-zinc-100 px-3 py-2 text-base text-zinc-900"
                     >
                       <InlineMarkdown text={part.text} />
                     </div>
@@ -142,7 +142,7 @@ const Room = ({ client, name, room }: { client: WebChannelClient; name: string; 
                   return (
                     <div
                       key={part.toolCallId}
-                      className="rounded-md border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs"
+                      className="rounded-md border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm"
                     >
                       <code className="font-semibold text-zinc-800">{part.toolName}</code>{" "}
                       <span className="text-zinc-500">{part.state}</span>
@@ -153,7 +153,7 @@ const Room = ({ client, name, room }: { client: WebChannelClient; name: string; 
                         </span>
                       )}
                       {part.output !== undefined && (
-                        <pre className="mt-1 whitespace-pre-wrap text-green-800">
+                        <pre className="mt-1 whitespace-pre-wrap text-[13px] text-green-800">
                           {JSON.stringify(part.output)}
                         </pre>
                       )}
@@ -167,7 +167,7 @@ const Room = ({ client, name, room }: { client: WebChannelClient; name: string; 
         })}
         <div ref={endRef} />
       </div>
-      {error !== null && <p className="mb-2 text-sm text-red-700">{error}</p>}
+      {error !== null && <p className="mb-2 text-base text-red-700">{error}</p>}
       <form
         className="flex gap-2"
         onSubmit={(e) => {
@@ -246,7 +246,7 @@ export const ChannelsPage = () => {
               Join
             </Button>
           </div>
-          <p className="mt-3 text-xs text-zinc-500">
+          <p className="mt-3 text-sm text-zinc-500">
             Everyone in a room reaches the same agent object and sees the same transcript.
           </p>
         </Card>
@@ -261,10 +261,10 @@ export const ChannelsPage = () => {
         </div>
       )}
       <Card title="What to try">
-        <p className="mb-2 rounded bg-amber-50 px-2 py-1 text-xs text-amber-900">
+        <p className="mb-2 rounded bg-amber-50 px-2 py-1 text-sm text-amber-900">
           Experimental: <code>agents/experimental/channels</code> may change between releases.
         </p>
-        <ul className="flex list-disc flex-col gap-2 pl-4 text-sm text-zinc-700">
+        <ul className="flex list-disc flex-col gap-2 pl-4 text-base text-zinc-700">
           <li>Open a second tab, join the same room as someone else, and write from both.</li>
           <li>
             Ask the agent the time: <code>getLocalTime</code> has no <code>execute</code>, so only
@@ -273,7 +273,7 @@ export const ChannelsPage = () => {
           <li>Send while the agent is answering: the message is queued and runs next.</li>
           <li>Leave and join again, or reload: the transcript is kept by the harness.</li>
         </ul>
-        <p className="mt-3 text-xs text-zinc-500">
+        <p className="mt-3 text-sm text-zinc-500">
           Slack and Telegram are Channels of the same kind, fed by webhooks; they need bot accounts,
           so they are not built here. Model: <code>{channelsModel}</code>
         </p>

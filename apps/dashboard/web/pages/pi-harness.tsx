@@ -65,7 +65,7 @@ export const PiHarnessPage = () => {
         <Card title="Pi session (root)">
           <div className="mb-3 flex max-h-[60vh] flex-col gap-2 overflow-y-auto">
             {view.items.length === 0 && (
-              <p className="text-sm text-zinc-500">
+              <p className="text-base text-zinc-500">
                 Ask for something that uses the files. Pi saves the input, runs the model and the
                 tools in the Durable Object, and the page polls the transcript.
               </p>
@@ -74,23 +74,23 @@ export const PiHarnessPage = () => {
               item.role === "tool" ? (
                 <div
                   key={item.id}
-                  className="rounded-md border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs"
+                  className="rounded-md border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm"
                 >
                   <code className="font-semibold text-zinc-800">{item.tool}</code>
-                  <pre className="mt-1 overflow-x-auto whitespace-pre-wrap text-zinc-600">
+                  <pre className="mt-1 overflow-x-auto whitespace-pre-wrap text-[13px] text-zinc-600">
                     {item.text}
                   </pre>
                 </div>
               ) : (
                 <div
                   key={item.id}
-                  className={`rounded-md px-3 py-2 text-sm ${item.role === "user" ? "self-end bg-orange-50 text-zinc-900" : "bg-white text-zinc-900 ring-1 ring-zinc-200"}`}
+                  className={`rounded-md px-3 py-2 text-base ${item.role === "user" ? "self-end bg-orange-50 text-zinc-900" : "bg-white text-zinc-900 ring-1 ring-zinc-200"}`}
                 >
                   <InlineMarkdown text={item.text} />
                 </div>
               ),
             )}
-            {working && <p className="text-xs text-zinc-500">Pi is working</p>}
+            {working && <p className="text-sm text-zinc-500">Pi is working</p>}
           </div>
           <form
             className="flex gap-2"
@@ -126,15 +126,15 @@ export const PiHarnessPage = () => {
               </button>
             ))}
           </div>
-          {error !== null && <p className="mt-2 text-sm text-red-700">{error}</p>}
+          {error !== null && <p className="mt-2 text-base text-red-700">{error}</p>}
         </Card>
       </div>
       <div className="flex flex-col gap-4">
         <Card title={`Workspace files (${view.files.length})`}>
           {view.files.length === 0 ? (
-            <p className="text-sm text-zinc-500">No files yet.</p>
+            <p className="text-base text-zinc-500">No files yet.</p>
           ) : (
-            <ul className="text-xs">
+            <ul className="text-sm">
               {view.files.map((f) => (
                 <li key={f.path} className="flex justify-between">
                   <code>{f.path}</code>
@@ -143,13 +143,13 @@ export const PiHarnessPage = () => {
               ))}
             </ul>
           )}
-          <p className="mt-3 text-xs text-zinc-500">
+          <p className="mt-3 text-sm text-zinc-500">
             A <code>Workspace</code> from <code>@cloudflare/computer</code> with no execution
             backend: the files live in the Durable Object's SQLite, next to Pi's transcript.
           </p>
         </Card>
         <Card title="Harness">
-          <ul className="flex list-disc flex-col gap-1 pl-4 text-xs text-zinc-700">
+          <ul className="flex list-disc flex-col gap-1 pl-4 text-sm text-zinc-700">
             <li>
               <code>PiHarness</code> installed on <code>Lifecycle.install(this)</code> of a plain{" "}
               <code>DurableObject</code>.

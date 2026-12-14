@@ -70,7 +70,7 @@ export const AiGatewayPage = () => {
               onChange={(e) => setCacheTtl(e.target.value)}
             />
           </Field>
-          <label className="flex items-center gap-2 text-sm text-zinc-700">
+          <label className="flex items-center gap-2 text-base text-zinc-700">
             <input
               type="checkbox"
               checked={skipCache}
@@ -88,8 +88,8 @@ export const AiGatewayPage = () => {
             Ask
           </Button>
         </div>
-        {error !== null && <p className="mt-2 text-sm text-red-700">{error}</p>}
-        <p className="mt-3 text-xs text-zinc-500">
+        {error !== null && <p className="mt-2 text-base text-red-700">{error}</p>}
+        <p className="mt-3 text-sm text-zinc-500">
           Ask the same question again a few seconds after the first answer: it comes from the
           gateway cache. Open the log to see the cache hit, latency, and tokens the gateway
           recorded.
@@ -107,14 +107,14 @@ export const AiGatewayPage = () => {
           </Button>
         </div>
         {calls.length === 0 ? (
-          <p className="text-sm text-zinc-500">No calls yet.</p>
+          <p className="text-base text-zinc-500">No calls yet.</p>
         ) : (
-          <ul className="flex flex-col gap-2 text-sm">
+          <ul className="flex flex-col gap-2 text-base">
             {calls.map((c) => {
               const log = c.logId === null ? undefined : logs[c.logId]
               return (
                 <li key={c.id} className="rounded border border-zinc-200 p-2">
-                  <div className="flex gap-2 text-xs text-zinc-500">
+                  <div className="flex gap-2 text-sm text-zinc-500">
                     <span>{formatTime(c.at)}</span>
                     <span>{c.ms} ms</span>
                     <span>{c.skipCache ? "cache skipped" : `ttl ${c.cacheTtl}s`}</span>
@@ -124,15 +124,15 @@ export const AiGatewayPage = () => {
                   {c.logId !== null && log === undefined && (
                     <button
                       type="button"
-                      className="mt-1 text-xs text-orange-700 hover:underline"
+                      className="mt-1 text-sm text-orange-700 hover:underline"
                       onClick={() => void loadLog(c.logId ?? "")}
                     >
                       Show gateway log
                     </button>
                   )}
-                  {typeof log === "string" && <p className="mt-1 text-xs text-red-700">{log}</p>}
+                  {typeof log === "string" && <p className="mt-1 text-sm text-red-700">{log}</p>}
                   {log !== undefined && typeof log !== "string" && (
-                    <p className="mt-1 text-xs text-zinc-600">
+                    <p className="mt-1 text-sm text-zinc-600">
                       {log.cached ? "cache hit" : "cache miss"}, {log.durationMs} ms in gateway,
                       status {log.statusCode}, tokens {log.tokensIn ?? "?"} in /{" "}
                       {log.tokensOut ?? "?"} out, {log.provider} {log.model}

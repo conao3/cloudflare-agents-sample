@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 
 export const Card = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="rounded-lg border border-zinc-200 bg-white p-4">
-    <h2 className="mb-3 text-sm font-semibold text-zinc-700">{title}</h2>
+    <h2 className="mb-3 text-base font-semibold text-zinc-700">{title}</h2>
     {children}
   </section>
 )
@@ -31,7 +31,7 @@ export const Button = ({
       onClick={onClick}
       disabled={disabled}
       title={disabled ? disabledReason : undefined}
-      className={`rounded-md px-3 py-1.5 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-40 ${tones[tone]}`}
+      className={`min-h-9 rounded-md px-3 py-1.5 text-base font-medium disabled:cursor-not-allowed disabled:opacity-40 ${tones[tone]}`}
     >
       {children}
     </button>
@@ -48,13 +48,13 @@ export const ConnectionBadge = ({ connected }: { connected: boolean }) => (
 )
 
 export const Field = ({ label, children }: { label: string; children: ReactNode }) => (
-  <label className="flex flex-col gap-1 text-xs text-zinc-600">
+  <label className="flex flex-col gap-1 text-sm text-zinc-600">
     {label}
     {children}
   </label>
 )
 
 export const inputClass =
-  "rounded-md border border-zinc-300 px-2 py-1.5 text-sm text-zinc-900 focus:border-orange-500 focus:outline-none"
+  "min-h-9 rounded-md border border-zinc-300 px-2 py-1 text-base text-zinc-900 focus:border-orange-500 focus:outline-none"
 
 export const formatTime = (iso: string): string => new Date(iso).toLocaleTimeString()

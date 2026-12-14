@@ -69,8 +69,8 @@ export const EmailPage = () => {
             Deliver to the agent
           </Button>
         </div>
-        {error !== null && <p className="mt-2 text-sm text-red-700">{error}</p>}
-        <p className="mt-3 text-xs text-zinc-500">
+        {error !== null && <p className="mt-2 text-base text-red-700">{error}</p>}
+        <p className="mt-3 text-sm text-zinc-500">
           The message goes through the same <code>onEmail</code> and <code>replyToEmail</code> code
           as real mail. Real mail arrives through Email Routing and the Worker's{" "}
           <code>email()</code> handler.
@@ -88,20 +88,20 @@ export const EmailPage = () => {
           </Button>
         </div>
         {mails.length === 0 ? (
-          <p className="text-sm text-zinc-500">No mail yet.</p>
+          <p className="text-base text-zinc-500">No mail yet.</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {mails.map((mail) => (
               <li
                 key={mail.id}
-                className={`rounded-md border p-2 text-sm ${mail.direction === "in" ? "border-zinc-200" : "border-orange-200 bg-orange-50"}`}
+                className={`rounded-md border p-2 text-base ${mail.direction === "in" ? "border-zinc-200" : "border-orange-200 bg-orange-50"}`}
               >
-                <div className="flex gap-2 text-xs text-zinc-500">
+                <div className="flex gap-2 text-sm text-zinc-500">
                   <span>{mail.direction === "in" ? "Received" : "Replied"}</span>
                   <span>{formatTime(mail.at)}</span>
                   {mail.simulated && <span>simulated</span>}
                 </div>
-                <div className="text-xs text-zinc-600">
+                <div className="text-sm text-zinc-600">
                   {mail.from} → {mail.to}
                 </div>
                 <div className="font-medium text-zinc-900">{mail.subject}</div>

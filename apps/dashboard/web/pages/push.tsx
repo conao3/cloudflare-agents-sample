@@ -59,7 +59,7 @@ const statusClass: Record<Reminder["status"], string> = {
 }
 
 const SendResultView = ({ result }: { result: SendResult }) => (
-  <div className="mt-3 rounded-md border border-zinc-200 p-3 text-sm">
+  <div className="mt-3 rounded-md border border-zinc-200 p-3 text-base">
     <p className="text-zinc-700">
       <span className="font-medium">{result.title}</span>: {result.body}{" "}
       <span className="text-xs text-zinc-500">at {formatTime(result.at)}</span>
@@ -209,7 +209,7 @@ export const PushPage = () => {
   return (
     <div className="flex flex-col gap-4">
       <Card title="1. Enable notifications">
-        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
+        <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
           <ConnectionBadge connected={connected} />
           <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-zinc-700">
             permission: {permission}
@@ -231,7 +231,7 @@ export const PushPage = () => {
           </Button>
         ) : (
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-sm text-green-700">
+            <span className="text-base text-green-700">
               Subscribed through {new URL(subscription.endpoint).host}
             </span>
             <Button
@@ -244,14 +244,14 @@ export const PushPage = () => {
             </Button>
           </div>
         )}
-        <p className="mt-3 text-xs text-zinc-500">
+        <p className="mt-3 text-sm text-zinc-500">
           The page registers <code>/sw.js</code>, asks for permission, subscribes with the
           agent&apos;s VAPID public key, and hands the subscription to the agent, which keeps it in{" "}
           <code>this.sql</code> (not in state, so the endpoint is never broadcast). The agent is per
           browser: its name is a random id kept in this browser&apos;s local storage.
         </p>
-        {notice !== null && <p className="mt-2 text-sm text-green-700">{notice}</p>}
-        {error !== null && <p className="mt-2 text-sm text-red-700">{error}</p>}
+        {notice !== null && <p className="mt-2 text-base text-green-700">{notice}</p>}
+        {error !== null && <p className="mt-2 text-base text-red-700">{error}</p>}
       </Card>
       <Card title="2. Send a test notification">
         <Button
@@ -285,20 +285,20 @@ export const PushPage = () => {
             {busy === "remind" ? "Scheduling…" : "Schedule"}
           </Button>
         </div>
-        <p className="mt-3 text-xs text-zinc-500">
+        <p className="mt-3 text-sm text-zinc-500">
           <code>this.schedule(delaySeconds, &quot;sendReminder&quot;)</code> sets a Durable Object
           alarm, so the push arrives even after this tab is closed.
         </p>
       </Card>
       <Card title={`Reminders (${state?.pendingReminders ?? 0} pending)`}>
         {reminders.length === 0 ? (
-          <p className="text-sm text-zinc-500">No reminders yet.</p>
+          <p className="text-base text-zinc-500">No reminders yet.</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {reminders.map((r) => (
               <li
                 key={r.id}
-                className="flex items-center gap-2 rounded-md border border-zinc-200 p-2 text-sm"
+                className="flex items-center gap-2 rounded-md border border-zinc-200 p-2 text-base"
               >
                 <span className={`rounded-full px-2 py-0.5 text-xs ${statusClass[r.status]}`}>
                   {r.status}

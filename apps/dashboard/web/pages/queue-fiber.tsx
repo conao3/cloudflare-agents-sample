@@ -103,7 +103,7 @@ export const QueueFiberPage = () => {
     <div className="flex flex-col gap-4">
       {(notice !== null || error !== null) && (
         <div
-          className={`rounded-md px-3 py-2 text-sm ${error !== null ? "bg-red-50 text-red-700" : "bg-green-50 text-green-800"}`}
+          className={`rounded-md px-3 py-2 text-base ${error !== null ? "bg-red-50 text-red-700" : "bg-green-50 text-green-800"}`}
         >
           {error ?? notice}
         </div>
@@ -175,13 +175,13 @@ export const QueueFiberPage = () => {
             Clear finished
           </Button>
         </div>
-        <p className="mt-3 text-xs text-zinc-500">
+        <p className="mt-3 text-sm text-zinc-500">
           <code>this.queue("runJob", payload)</code> writes each job to SQLite and returns at once.
           The alarm loop runs them one at a time in order; each takes about 2 s. A job that throws
           is retried with backoff (default {maxAttempts} attempts); after the last failure it is
           dropped and <code>onError</code> marks it failed.
         </p>
-        <div className="mt-3 flex flex-wrap gap-2 text-xs">
+        <div className="mt-3 flex flex-wrap gap-2 text-sm">
           {(["pending", "running", "retrying", "done", "failed", "removed"] as const).map((s) => (
             <span key={s} className={`rounded-full px-2 py-0.5 ${jobStatusClass[s]}`}>
               {s} {tally(s)}
@@ -192,13 +192,13 @@ export const QueueFiberPage = () => {
           </span>
         </div>
         {jobs.length === 0 ? (
-          <p className="mt-3 text-sm text-zinc-500">No jobs yet.</p>
+          <p className="mt-3 text-base text-zinc-500">No jobs yet.</p>
         ) : (
           <ul className="mt-3 flex flex-col gap-2">
             {jobs.map((job) => (
               <li
                 key={job.id}
-                className="flex flex-wrap items-center gap-2 rounded-md border border-zinc-200 px-3 py-2 text-sm"
+                className="flex flex-wrap items-center gap-2 rounded-md border border-zinc-200 px-3 py-2 text-base"
               >
                 <span className="font-medium text-zinc-900">{job.label}</span>
                 <span className={`rounded-full px-2 py-0.5 text-xs ${jobStatusClass[job.status]}`}>
@@ -209,11 +209,11 @@ export const QueueFiberPage = () => {
                     queued
                   </span>
                 )}
-                <span className="text-xs text-zinc-500">{failureLabels[job.failure]}</span>
-                <span className="text-xs text-zinc-500">
+                <span className="text-sm text-zinc-500">{failureLabels[job.failure]}</span>
+                <span className="text-sm text-zinc-500">
                   attempt {job.attempts}/{maxAttempts}
                 </span>
-                {job.error !== null && <span className="text-xs text-red-700">{job.error}</span>}
+                {job.error !== null && <span className="text-sm text-red-700">{job.error}</span>}
                 <span className="ml-auto text-xs text-zinc-500">{formatTime(job.updatedAt)}</span>
                 {job.status === "pending" && (
                   <Button
@@ -291,10 +291,10 @@ export const QueueFiberPage = () => {
           </Button>
         </div>
         {count === null ? (
-          <p className="mt-3 text-sm text-zinc-500">No counting job yet.</p>
+          <p className="mt-3 text-base text-zinc-500">No counting job yet.</p>
         ) : (
           <div className="mt-3 rounded-md border border-zinc-200 p-3">
-            <div className="mb-2 flex flex-wrap items-center gap-2 text-sm">
+            <div className="mb-2 flex flex-wrap items-center gap-2 text-base">
               <span className="font-medium text-zinc-900">
                 Step {count.step} / {count.total}
               </span>
@@ -303,7 +303,7 @@ export const QueueFiberPage = () => {
               >
                 {count.status}
               </span>
-              <span className="text-xs text-zinc-500">fiber {short(count.fiberId)}</span>
+              <span className="text-sm text-zinc-500">fiber {short(count.fiberId)}</span>
               {count.resumes > 0 && (
                 <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-800">
                   resumed {count.resumes}×
@@ -319,13 +319,13 @@ export const QueueFiberPage = () => {
                 style={{ width: `${percent}%` }}
               />
             </div>
-            <p className="mb-1 text-xs text-zinc-500">Last checkpoint (ctx.stash)</p>
+            <p className="mb-1 text-sm text-zinc-500">Last checkpoint (ctx.stash)</p>
             <pre className="overflow-x-auto rounded bg-zinc-50 p-2 text-xs text-zinc-600">
               {count.checkpoint === null ? "none yet" : JSON.stringify(count.checkpoint, null, 2)}
             </pre>
           </div>
         )}
-        <p className="mt-3 text-xs text-zinc-500">
+        <p className="mt-3 text-sm text-zinc-500">
           The job runs in <code>startFiber</code> (a <code>runFiber</code> with a retained record,
           so <code>listFibers</code> and <code>cancelFiber</code> see it). After each step it calls{" "}
           <code>ctx.stash()</code>, a synchronous SQLite write. To see recovery, stop{" "}
@@ -337,7 +337,7 @@ export const QueueFiberPage = () => {
       </Card>
       <Card title={`Recoveries (${recoveries.length})`}>
         {recoveries.length === 0 ? (
-          <p className="text-sm text-zinc-500">
+          <p className="text-base text-zinc-500">
             None yet. Restart the dev server while counting to trigger one.
           </p>
         ) : (
@@ -345,13 +345,13 @@ export const QueueFiberPage = () => {
             {recoveries.map((r) => (
               <li
                 key={r.fiberId}
-                className="rounded-md border border-zinc-200 px-3 py-2 text-sm text-zinc-700"
+                className="rounded-md border border-zinc-200 px-3 py-2 text-base text-zinc-700"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <span>
                     fiber {short(r.fiberId)} interrupted at step {r.snapshot?.step ?? 0}
                   </span>
-                  <span className="text-xs text-zinc-500">
+                  <span className="text-sm text-zinc-500">
                     {r.resumedAs === null ? "not resumed" : `resumed as ${short(r.resumedAs)}`}
                   </span>
                   <span className="ml-auto text-xs text-zinc-500">{formatTime(r.recoveredAt)}</span>
@@ -363,10 +363,10 @@ export const QueueFiberPage = () => {
       </Card>
       <Card title={`Fiber records (listFibers, ${fibers.length})`}>
         {fibers.length === 0 ? (
-          <p className="text-sm text-zinc-500">No fiber records.</p>
+          <p className="text-base text-zinc-500">No fiber records.</p>
         ) : (
-          <table className="w-full text-left text-sm">
-            <thead className="text-xs text-zinc-500">
+          <table className="w-full text-left text-base">
+            <thead className="text-sm text-zinc-500">
               <tr>
                 <th className="py-1 font-normal">Fiber</th>
                 <th className="py-1 font-normal">Status</th>
@@ -385,13 +385,13 @@ export const QueueFiberPage = () => {
                       {f.status}
                     </span>
                     {f.error !== null && (
-                      <span className="ml-1 text-xs text-zinc-500">{f.error}</span>
+                      <span className="ml-1 text-sm text-zinc-500">{f.error}</span>
                     )}
                   </td>
                   <td className="max-w-xs truncate py-1 font-mono text-xs text-zinc-600">
                     {f.snapshot}
                   </td>
-                  <td className="py-1 text-xs text-zinc-500">
+                  <td className="py-1 text-sm text-zinc-500">
                     {new Date(f.createdAt).toLocaleTimeString()}
                   </td>
                 </tr>

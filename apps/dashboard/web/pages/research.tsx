@@ -28,15 +28,15 @@ const Side = () => {
     <div className="flex flex-col gap-4">
       <Card title={`Watched pages (${watches.length})`}>
         {watches.length === 0 ? (
-          <p className="text-sm text-zinc-500">
+          <p className="text-base text-zinc-500">
             Ask the assistant to watch a page, for example every 60 minutes.
           </p>
         ) : (
-          <ul className="flex flex-col gap-2 text-sm">
+          <ul className="flex flex-col gap-2 text-base">
             {watches.map((w) => (
               <li key={w.id} className="flex items-center gap-2">
                 <span className="truncate text-zinc-800">{w.url}</span>
-                <span className="text-xs text-zinc-500">every {w.intervalMinutes} min</span>
+                <span className="text-sm text-zinc-500">every {w.intervalMinutes} min</span>
                 <span className="ml-auto">
                   <Button
                     tone="danger"
@@ -64,12 +64,12 @@ const Side = () => {
           </Button>
         </div>
         {notes.length === 0 ? (
-          <p className="text-sm text-zinc-500">Each scheduled re-read adds a summary here.</p>
+          <p className="text-base text-zinc-500">Each scheduled re-read adds a summary here.</p>
         ) : (
-          <ul className="flex flex-col gap-2 text-sm">
+          <ul className="flex flex-col gap-2 text-base">
             {notes.map((n) => (
               <li key={n.id} className="rounded border border-zinc-200 p-2">
-                <div className="flex gap-2 text-xs text-zinc-500">
+                <div className="flex gap-2 text-sm text-zinc-500">
                   <span>{formatTime(n.at)}</span>
                   <span className="truncate">{n.url}</span>
                 </div>

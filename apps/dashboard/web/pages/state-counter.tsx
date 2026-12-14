@@ -36,7 +36,7 @@ const Counter = ({ name }: { name: string }) => {
       <Card title="State">
         <div className="mb-3 flex items-center justify-between">
           <ConnectionBadge connected={connected} />
-          <span className="text-xs text-zinc-500">
+          <span className="text-sm text-zinc-500">
             {state?.updatedAt ? `Updated ${formatTime(state.updatedAt)}` : "Never updated"}
           </span>
         </div>
@@ -72,18 +72,18 @@ const Counter = ({ name }: { name: string }) => {
             Reset
           </Button>
         </div>
-        {error !== null && <p className="mt-3 text-sm text-red-700">{error}</p>}
-        <p className="mt-4 text-xs text-zinc-500">
+        {error !== null && <p className="mt-3 text-base text-red-700">{error}</p>}
+        <p className="mt-4 text-sm text-zinc-500">
           Open this page in another tab: the count changes there too, pushed by{" "}
           <code>setState</code>.
         </p>
       </Card>
       <Card title="History (SQLite in the agent)">
         {history.length === 0 ? (
-          <p className="text-sm text-zinc-500">No changes yet.</p>
+          <p className="text-base text-zinc-500">No changes yet.</p>
         ) : (
-          <table className="w-full text-sm">
-            <thead className="text-left text-xs text-zinc-500">
+          <table className="w-full text-base">
+            <thead className="text-left text-sm text-zinc-500">
               <tr>
                 <th className="pb-1 font-normal">#</th>
                 <th className="pb-1 font-normal">Delta</th>

@@ -20,7 +20,7 @@ export const VoicePage = () => {
           <span
             className={`size-3 rounded-full ${voice.connected ? (inCall ? "bg-green-500" : "bg-zinc-400") : "bg-red-400"}`}
           />
-          <span className="text-sm text-zinc-700">
+          <span className="text-base text-zinc-700">
             {voice.connected ? (statusText[voice.status] ?? voice.status) : "Connecting"}
           </span>
         </div>
@@ -53,8 +53,8 @@ export const VoicePage = () => {
             {voice.isMuted ? "Unmute" : "Mute"}
           </Button>
         </div>
-        {voice.error !== null && <p className="mt-3 text-sm text-red-700">{voice.error}</p>}
-        <p className="mt-4 text-xs text-zinc-500">
+        {voice.error !== null && <p className="mt-3 text-base text-red-700">{voice.error}</p>}
+        <p className="mt-4 text-sm text-zinc-500">
           The browser streams microphone audio over the agent's WebSocket. Workers AI transcribes it
           with Deepgram Flux, the model answers, and Deepgram Aura reads the answer back. Try “What
           time is it?” or “Remind me in 10 seconds to stretch.” The free allocation covers about 14
@@ -64,18 +64,18 @@ export const VoicePage = () => {
       <Card title="Transcript">
         <ul className="mb-3 flex max-h-96 min-h-48 flex-col gap-2 overflow-y-auto">
           {voice.transcript.length === 0 && voice.interimTranscript === null && (
-            <li className="text-sm text-zinc-500">Start a call and speak, or type below.</li>
+            <li className="text-base text-zinc-500">Start a call and speak, or type below.</li>
           )}
           {voice.transcript.map((m) => (
             <li
               key={`${m.timestamp}-${m.role}`}
-              className={`max-w-[85%] rounded-lg px-3 py-2 text-sm ${m.role === "user" ? "self-end bg-orange-500 text-white" : "self-start bg-zinc-100 text-zinc-900"}`}
+              className={`max-w-[85%] rounded-lg px-3 py-2 text-base ${m.role === "user" ? "self-end bg-orange-500 text-white" : "self-start bg-zinc-100 text-zinc-900"}`}
             >
               {m.text}
             </li>
           ))}
           {voice.interimTranscript !== null && (
-            <li className="self-end text-sm italic text-zinc-500">{voice.interimTranscript}</li>
+            <li className="self-end text-base italic text-zinc-500">{voice.interimTranscript}</li>
           )}
         </ul>
         <form

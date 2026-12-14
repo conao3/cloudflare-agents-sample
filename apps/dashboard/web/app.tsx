@@ -94,7 +94,7 @@ const CardBody = ({ sample, badge }: { sample: CardData; badge: JSX.Element }) =
       <h2 className="font-semibold text-zinc-900">{sample.title}</h2>
       {badge}
     </div>
-    <p className="mb-3 text-sm text-zinc-600">{sample.summary}</p>
+    <p className="mb-3 text-base text-zinc-600">{sample.summary}</p>
     <div className="flex flex-wrap items-center gap-1.5">
       {sample.blocks.map((block) => (
         <code key={block} className="rounded bg-zinc-100 px-1.5 py-0.5 text-xs text-zinc-700">
@@ -221,7 +221,7 @@ export const App = () => {
           <Home />
         ) : (
           <>
-            <p className="mb-4 text-sm text-zinc-600">
+            <p className="mb-4 text-base text-zinc-600">
               {sample.summary}{" "}
               <a
                 href={`https://github.com/conao3/cloudflare-agents-sample/tree/master/${sourcePath(sample)}`}

@@ -66,9 +66,9 @@ const Pane = ({ label, view, name }: { label: string; view: boolean; name: strin
           </span>
         )}
       </div>
-      <div className="mb-3 rounded border border-zinc-200 bg-zinc-50 p-2 text-sm">
+      <div className="mb-3 rounded border border-zinc-200 bg-zinc-50 p-2 text-base">
         <p className="whitespace-pre-wrap text-zinc-900">{state?.note || "(empty note)"}</p>
-        <p className="mt-1 text-xs text-zinc-500">
+        <p className="mt-1 text-sm text-zinc-500">
           {state?.edits ?? 0} edits
           {state?.updatedAt ? `, last at ${formatTime(state.updatedAt)}` : ""}
         </p>
@@ -114,8 +114,8 @@ const Pane = ({ label, view, name }: { label: string; view: boolean; name: strin
           {me?.readonly ? "Unlock myself" : "Lock myself"}
         </Button>
       </div>
-      <h3 className="mb-1 text-xs font-semibold text-zinc-600">Connections</h3>
-      <ul className="mb-3 flex flex-col gap-1 text-xs">
+      <h3 className="mb-1 text-sm font-semibold text-zinc-600">Connections</h3>
+      <ul className="mb-3 flex flex-col gap-1 text-sm">
         {connections.map((c) => (
           <li key={c.id} className="flex items-center gap-2">
             <code className="text-zinc-800">{c.label}</code>
@@ -138,7 +138,7 @@ const Pane = ({ label, view, name }: { label: string; view: boolean; name: strin
           </li>
         ))}
       </ul>
-      <h3 className="mb-1 text-xs font-semibold text-zinc-600">Log</h3>
+      <h3 className="mb-1 text-sm font-semibold text-zinc-600">Log</h3>
       <ul className="font-mono text-xs text-zinc-600">
         {log.map((line, i) => (
           <li key={i}>{line}</li>
@@ -150,7 +150,7 @@ const Pane = ({ label, view, name }: { label: string; view: boolean; name: strin
 
 export const ReadonlyPage = () => (
   <div className="flex flex-col gap-4">
-    <p className="text-sm text-zinc-600">
+    <p className="text-base text-zinc-600">
       Both panes connect to <code>/agents/readonly-agent/default</code>. The viewer connects with{" "}
       <code>?mode=view</code>, so <code>shouldConnectionBeReadonly</code> marks it readonly: it
       still receives the note, but its <code>editNote</code> call and client <code>setState</code>{" "}

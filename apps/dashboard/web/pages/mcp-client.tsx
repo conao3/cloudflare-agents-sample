@@ -108,12 +108,12 @@ const formatAmount = (atomic: string, extra: Record<string, unknown> | undefined
 }
 
 const PaymentRequired = ({ payment }: { payment: Payment }) => (
-  <div className="mt-3 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm">
+  <div className="mt-3 rounded-md border border-amber-300 bg-amber-50 p-3 text-base">
     <p className="mb-2 font-medium text-amber-900">
       Payment required <code className="ml-1 text-xs">{payment.error}</code>
     </p>
     {payment.resource !== undefined && (
-      <p className="mb-2 text-xs text-amber-900">
+      <p className="mb-2 text-sm text-amber-900">
         {payment.resource.url}
         {payment.resource.description === undefined ? "" : ` — ${payment.resource.description}`}
       </p>
@@ -121,7 +121,7 @@ const PaymentRequired = ({ payment }: { payment: Payment }) => (
     {(payment.accepts ?? []).map((req, i) => (
       <dl
         key={`${req.network}-${req.asset}-${i}`}
-        className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs text-zinc-800"
+        className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm text-zinc-800"
       >
         <dt className="text-zinc-500">Amount</dt>
         <dd>{formatAmount(req.amount ?? req.maxAmountRequired ?? "?", req.extra)}</dd>
@@ -140,7 +140,7 @@ const PaymentRequired = ({ payment }: { payment: Payment }) => (
         </dd>
       </dl>
     ))}
-    <p className="mt-2 text-xs text-amber-900">
+    <p className="mt-2 text-sm text-amber-900">
       A client with a funded testnet wallet signs this with withX402Client and retries the call.
     </p>
   </div>
@@ -237,7 +237,7 @@ const ElicitationForm = ({
 
   if (!params.success) {
     return (
-      <div className="rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+      <div className="rounded-md border border-red-300 bg-red-50 p-3 text-base text-red-800">
         Unreadable elicitation from {serverName}: {JSON.stringify(elicitation.params)}
         <div className="mt-2">
           <Button tone="secondary" onClick={() => void respond({ action: "cancel" })}>
@@ -252,14 +252,14 @@ const ElicitationForm = ({
 
   return (
     <div className="rounded-md border border-orange-300 bg-orange-50 p-3">
-      <p className="mb-1 text-xs text-zinc-500">{serverName} asks:</p>
-      <p className="mb-3 text-sm font-medium text-zinc-900">{params.data.message}</p>
+      <p className="mb-1 text-sm text-zinc-500">{serverName} asks:</p>
+      <p className="mb-3 text-base font-medium text-zinc-900">{params.data.message}</p>
       {isUrl ? (
         <a
           href={params.data.url}
           target="_blank"
           rel="noreferrer"
-          className="mb-3 block break-all text-sm text-orange-700 hover:underline"
+          className="mb-3 block break-all text-base text-orange-700 hover:underline"
         >
           {params.data.url}
         </a>
@@ -416,7 +416,7 @@ export const McpClientPage = () => {
           <div className="mb-3">
             <ConnectionBadge connected={connected} />
           </div>
-          <p className="mb-2 text-xs text-zinc-600">Quick add a server of this dashboard:</p>
+          <p className="mb-2 text-sm text-zinc-600">Quick add a server of this dashboard:</p>
           <div className="mb-3 flex flex-wrap gap-2">
             {quickAdds.map((entry) => {
               const target = `${window.location.origin}${entry.path}`
@@ -456,9 +456,9 @@ export const McpClientPage = () => {
             {busy === "add" ? "Adding…" : "Add server"}
           </Button>
           <ul className="mt-4 flex flex-col gap-3">
-            {servers.length === 0 && <li className="text-sm text-zinc-500">No servers yet.</li>}
+            {servers.length === 0 && <li className="text-base text-zinc-500">No servers yet.</li>}
             {servers.map(([id, server]) => (
-              <li key={id} className="text-sm">
+              <li key={id} className="text-base">
                 <div className="flex items-center gap-2">
                   <span className="font-medium text-zinc-900">{server.name}</span>
                   <code
@@ -466,7 +466,7 @@ export const McpClientPage = () => {
                   >
                     {server.state}
                   </code>
-                  <span className="truncate text-xs text-zinc-500">{server.server_url}</span>
+                  <span className="truncate text-sm text-zinc-500">{server.server_url}</span>
                   <span className="ml-auto flex shrink-0 gap-1">
                     {server.state === "authenticating" && server.auth_url !== null && (
                       <Button onClick={() => openAuthPopup(server.auth_url ?? "")}>
@@ -486,13 +486,13 @@ export const McpClientPage = () => {
                   </span>
                 </div>
                 {server.state === "authenticating" && server.auth_url !== null && (
-                  <p className="mt-1 text-xs text-amber-800">
+                  <p className="mt-1 text-sm text-amber-800">
                     Needs authorization. Authorize opens the server's consent page in a popup; the
                     popup closes itself and the tools appear.
                   </p>
                 )}
                 {server.error !== null && (
-                  <p className="mt-1 break-all text-xs text-red-700">{server.error}</p>
+                  <p className="mt-1 break-all text-sm text-red-700">{server.error}</p>
                 )}
               </li>
             ))}
@@ -500,7 +500,7 @@ export const McpClientPage = () => {
         </Card>
         <Card title={`Tools (${mcp.tools.length})`}>
           {mcp.tools.length === 0 ? (
-            <p className="text-sm text-zinc-500">
+            <p className="text-base text-zinc-500">
               Add a server to see its tools. The quick-add buttons add this dashboard's MCP servers.
             </p>
           ) : (
@@ -515,10 +515,10 @@ export const McpClientPage = () => {
                         setSelected(key)
                         setArgs("{}")
                       }}
-                      className={`w-full rounded px-2 py-1 text-left text-sm ${selected === key ? "bg-orange-100" : "hover:bg-zinc-50"}`}
+                      className={`w-full rounded px-2 py-1 text-left text-base ${selected === key ? "bg-orange-100" : "hover:bg-zinc-50"}`}
                     >
                       <code className="font-semibold">{t.name}</code>
-                      <span className="ml-2 text-xs text-zinc-400">
+                      <span className="ml-2 text-sm text-zinc-400">
                         {mcp.servers[t.serverId]?.name}
                       </span>
                       <span className="ml-2 text-zinc-500">{t.description}</span>
@@ -561,7 +561,7 @@ export const McpClientPage = () => {
                 {busy === "call" ? "Calling…" : "Call tool"}
               </Button>
               {busy === "call" && elicitations.length > 0 && (
-                <p className="mt-2 text-xs text-orange-800">
+                <p className="mt-2 text-sm text-orange-800">
                   The tool is waiting for your answer above.
                 </p>
               )}

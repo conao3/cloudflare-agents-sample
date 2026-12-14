@@ -49,7 +49,7 @@ export const CrossDomainPage = () => {
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <Card title="Two origins">
-        <dl className="mb-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+        <dl className="mb-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-base">
           <dt className="text-zinc-500">This page</dt>
           <dd>
             <code>{window.location.origin}</code>
@@ -117,7 +117,7 @@ export const CrossDomainPage = () => {
           {results.map((result, i) => (
             <li
               key={`${i}-${result.label}`}
-              className={`rounded border px-2 py-1 text-xs ${result.ok ? "border-green-200 bg-green-50 text-green-900" : "border-red-200 bg-red-50 text-red-800"}`}
+              className={`rounded border px-2 py-1 text-sm ${result.ok ? "border-green-200 bg-green-50 text-green-900" : "border-red-200 bg-red-50 text-red-800"}`}
             >
               <p className="font-medium">{result.label}</p>
               <p>{result.ok ? result.text : `Blocked or failed: ${result.text}`}</p>
@@ -142,9 +142,9 @@ export const CrossDomainPage = () => {
           </Button>
         </div>
         {visits.length === 0 ? (
-          <p className="text-sm text-zinc-500">No visits recorded yet.</p>
+          <p className="text-base text-zinc-500">No visits recorded yet.</p>
         ) : (
-          <ul className="flex flex-col gap-1 text-sm">
+          <ul className="flex flex-col gap-1 text-base">
             {visits.map((visit) => (
               <li key={`${visit.at}-${visit.via}`} className="flex gap-2">
                 <code className="rounded bg-zinc-100 px-1.5 text-xs">{visit.via}</code>
@@ -154,7 +154,7 @@ export const CrossDomainPage = () => {
             ))}
           </ul>
         )}
-        <div className="mt-4 flex flex-col gap-2 text-xs text-zinc-600">
+        <div className="mt-4 flex flex-col gap-2 text-sm text-zinc-600">
           <p>
             <code>useAgent({"{ host }"})</code> opens the WebSocket on the other origin. Browsers do
             not apply CORS to WebSockets, so the agent sees the page's <code>Origin</code> header

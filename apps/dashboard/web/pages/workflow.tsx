@@ -62,12 +62,12 @@ export const WorkflowPage = () => {
             Start
           </Button>
         </div>
-        <p className="mt-3 text-xs text-zinc-500">
+        <p className="mt-3 text-sm text-zinc-500">
           Steps: draft → review → wait for approval (up to 1 hour) → publish. Each{" "}
           <code>step.do</code> is retried and its result is persisted, so the workflow survives
           restarts.
         </p>
-        {error !== null && <p className="mt-2 text-sm text-red-700">{error}</p>}
+        {error !== null && <p className="mt-2 text-base text-red-700">{error}</p>}
       </Card>
       <Card title={`Runs (${runs.length})`}>
         <div className="mb-2 flex justify-end">
@@ -81,7 +81,7 @@ export const WorkflowPage = () => {
           </Button>
         </div>
         {runs.length === 0 ? (
-          <p className="text-sm text-zinc-500">No runs yet.</p>
+          <p className="text-base text-zinc-500">No runs yet.</p>
         ) : (
           <ul className="flex flex-col gap-3">
             {runs.map((run) => (
@@ -101,7 +101,7 @@ export const WorkflowPage = () => {
                     style={{ width: `${Math.round(run.percent * 100)}%` }}
                   />
                 </div>
-                <p className="text-sm text-zinc-700">
+                <p className="text-base text-zinc-700">
                   <code className="text-xs">{run.step}</code> {run.message}
                 </p>
                 {run.result !== null && (

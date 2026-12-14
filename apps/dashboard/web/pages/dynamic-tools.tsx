@@ -73,12 +73,12 @@ export const DynamicToolsPage = () => {
             {entries.map(([name, tool]) => {
               const on = enabled.includes(name)
               return (
-                <li key={name} className="flex items-start gap-2 text-sm">
+                <li key={name} className="flex items-start gap-2 text-base">
                   <div className="flex-1">
                     <code className={on ? "font-semibold text-zinc-900" : "text-zinc-400"}>
                       {name}
                     </code>
-                    <p className="text-xs text-zinc-500">{tool.description}</p>
+                    <p className="text-sm text-zinc-500">{tool.description}</p>
                   </div>
                   {on ? (
                     <Button
@@ -99,12 +99,12 @@ export const DynamicToolsPage = () => {
               )
             })}
           </ul>
-          <p className="text-xs text-zinc-600">
+          <p className="text-sm text-zinc-600">
             The agent has no tools of its own. Each message carries the schemas of the tools listed
             here, the agent builds them with <code>createToolsFromClientSchemas</code>, and the
             browser runs the call. Remove a tool and ask again: the model no longer sees it.
           </p>
-          <p className="mt-3 text-xs text-zinc-500">
+          <p className="mt-3 text-sm text-zinc-500">
             Model: <code>{dynamicToolsModel}</code>
           </p>
         </Card>

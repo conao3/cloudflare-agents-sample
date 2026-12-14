@@ -31,7 +31,7 @@ const Metadata = () => {
 
   return (
     <Card title="OAuth discovery">
-      <p className="mb-3 text-sm text-zinc-700">
+      <p className="mb-3 text-base text-zinc-700">
         A client that gets 401 from the endpoint reads the protected resource metadata named in{" "}
         <code>WWW-Authenticate</code>, then the authorization server metadata, registers itself at{" "}
         <code>/oauth-mcp/register</code>, and sends the user to <code>/oauth-mcp/authorize</code>.
