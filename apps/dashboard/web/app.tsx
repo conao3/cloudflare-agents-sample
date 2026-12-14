@@ -1,6 +1,7 @@
 import type { JSX } from "react"
 import { AiGatewayPage } from "./pages/ai-gateway.tsx"
 import { plannedSamples, samples, sourcePath, type Sample } from "../src/samples.ts"
+import { Footer } from "./footer.tsx"
 import { BrowserPage } from "./pages/browser.tsx"
 import { CapnwebPage } from "./pages/capnweb.tsx"
 import { ChannelsPage } from "./pages/channels.tsx"
@@ -189,12 +190,22 @@ export const App = () => {
   const Page =
     sample === undefined || unavailable(sample) !== undefined ? undefined : pages[sample.id]
   return (
-    <div className="min-h-screen bg-zinc-50">
+    <div className="flex min-h-screen flex-col bg-zinc-50">
       <header className="border-b border-zinc-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
           <a href="#/" className="font-semibold text-zinc-900">
             Cloudflare Agents samples
           </a>
+          {sample === undefined && (
+            <a
+              href="https://s.conao3.com/en/portfolio/"
+              target="_blank"
+              rel="noopener"
+              className="hidden text-sm text-zinc-500 hover:text-orange-700 sm:inline"
+            >
+              by conao3
+            </a>
+          )}
           {sample !== undefined && <span className="text-zinc-400">/</span>}
           {sample !== undefined && <span className="text-zinc-700">{sample.title}</span>}
           <a
@@ -205,7 +216,7 @@ export const App = () => {
           </a>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
         {sample === undefined || Page === undefined ? (
           <Home />
         ) : (
@@ -223,6 +234,7 @@ export const App = () => {
           </>
         )}
       </main>
+      <Footer />
     </div>
   )
 }
