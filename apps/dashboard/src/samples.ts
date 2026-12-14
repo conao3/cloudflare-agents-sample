@@ -27,6 +27,10 @@ export type Binding =
   | "MCP_RPC"
   | "CAPNWEB"
   | "CROSS_DOMAIN"
+  | "LIFECYCLE"
+  | "SKILLS"
+  | "READONLY"
+  | "PI_HARNESS"
   | "RESEARCH"
   | "INBOX"
   | "TOOL_HUB"
@@ -409,6 +413,54 @@ export const samples = [
     paths: [],
     localOnly:
       "The second origin is 127.0.0.1 next to localhost, so this sample runs only with pnpm dev.",
+  },
+  {
+    id: "lifecycle",
+    kind: "single",
+    title: "Lifecycle, Sessions, Streams",
+    summary:
+      "A plain Durable Object with the composable Lifecycle runtime: Sessions for branching message history with full-text search, and Streams for a durable chunk log that a reader replays from its cursor.",
+    blocks: ["Lifecycle", "Sessions", "Streams", "sseResponse"],
+    cost: "Free",
+    binding: "LIFECYCLE",
+    agents: ["lifecycle-object"],
+    paths: [],
+  },
+  {
+    id: "skills",
+    kind: "single",
+    title: "Agent Skills",
+    summary:
+      "A Think agent with two skills defined in code: only their descriptions are in the prompt, and the model loads instructions and bundled files with activate_skill and read_skill_resource.",
+    blocks: ["Think", "getSkills", "skills.manifest", "activate_skill"],
+    cost: "Free (Workers AI daily allocation)",
+    binding: "SKILLS",
+    agents: ["skills-agent"],
+    paths: [],
+  },
+  {
+    id: "readonly",
+    kind: "single",
+    title: "Readonly connections",
+    summary:
+      "An editor and a viewer on the same agent: a ?mode=view connection receives state but cannot write it, and a writable connection promotes or demotes others live.",
+    blocks: ["shouldConnectionBeReadonly", "setConnectionReadonly", "isConnectionReadonly"],
+    cost: "Free",
+    binding: "READONLY",
+    agents: ["readonly-agent"],
+    paths: [],
+  },
+  {
+    id: "pi-harness",
+    kind: "single",
+    title: "Pi harness",
+    summary:
+      "The Agents SDK Pi Quick Start on the Free plan: PiHarness on a plain Durable Object, a free Workers AI model through createAI, and a Workspace filesystem stored in the object.",
+    blocks: ["PiHarness", "Lifecycle", "createAI", "@cloudflare/computer"],
+    cost: "Free (Workers AI daily allocation)",
+    binding: "PI_HARNESS",
+    agents: ["pi-agent"],
+    paths: [],
   },
   {
     id: "research",

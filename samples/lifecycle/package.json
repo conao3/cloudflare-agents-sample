@@ -1,0 +1,12 @@
+{
+  "name": "@cfas/lifecycle",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./types": "./src/types.ts"
+  },
+  "dependencies": {
+    "agents": "^0.36.0",
+    "zod": "^4.6.7"
+  }
+}

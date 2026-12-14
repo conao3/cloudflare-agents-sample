@@ -8,7 +8,7 @@ Sources: <https://agents.cloudflare.com/>, <https://developers.cloudflare.com/ag
 
 An agent is a Durable Object: one addressable instance per name (`/agents/<class>/<name>`), with its own SQLite, state, WebSocket connections, and alarms. It sleeps when idle (no duration billing while hibernating) and wakes on an HTTP request, a WebSocket message, an email, or a scheduled task.
 
-Packages: `agents` (core, 0.33.x), `@cloudflare/ai-chat` (`AIChatAgent`), `@cloudflare/think`, `@cloudflare/codemode`, `hono-agents`.
+Packages: `agents` (core, 0.36.x), `@cloudflare/ai-chat` (`AIChatAgent`, 0.12.x), `@cloudflare/think` (0.25.x), `@cloudflare/codemode`, `@cloudflare/computer` (Workspace), `hono-agents`. The Pi harness uses `@earendil-works/pi-durable`, `pi-ai`, `pi-schema`, and `chord` (optional peer dependencies of `agents`, `~1.9.0`).
 
 ## Building blocks
 
@@ -21,7 +21,10 @@ Packages: `agents` (core, 0.33.x), `@cloudflare/ai-chat` (`AIChatAgent`), `@clou
 | Scheduling | Delayed, dated, cron, and interval tasks | `this.schedule(when, "method", payload)`, `scheduleEvery()`, `listSchedules()` |
 | AI chat | Streaming chat with persisted history, tools, human-in-the-loop approval | `AIChatAgent.onChatMessage()`, `useAgentChat` |
 | Models | Workers AI (no API key) or other providers through AI Gateway | `env.AI.run(model, ...)`, `createAI` (`agents/models/ai-sdk`) |
-| Harnesses | Ready-made durable agent loops | `PiHarness` (`agents/harness/pi`, experimental), OpenCode, `Think` |
+| Harnesses | Ready-made durable agent loops | `PiHarness` (`agents/harness/pi`, beta), OpenCode, `Think` |
+| Lifecycle | Composable Durable Object runtime for a plain `DurableObject`: startup, job queue, capabilities | `Lifecycle.install(this).use(...)` (`agents/lifecycle`, stable), `Sessions` (`agents/sessions`), `Streams` (`agents/streams`) |
+| Agent Skills | Instructions and files the model loads only when a task matches | `getSkills()`, `skills.manifest` / `workspace` / `r2` (`agents/skills`), `activate_skill`, `read_skill_resource` |
+| Readonly connections | Clients that receive state but cannot write it | `shouldConnectionBeReadonly`, `setConnectionReadonly`, `isConnectionReadonly` |
 | MCP server | Expose tools to Claude Code and other MCP clients | `createMcpHandler` (stateless). `McpAgent` is deprecated |
 | MCP client | Let the agent use remote MCP servers | `this.addMcpServer()`, `this.mcp.getAITools()` |
 | Workflows | Durable multi-step jobs with retries and approval waits | `this.runWorkflow()`, `waitForApproval()` |
@@ -30,7 +33,7 @@ Packages: `agents` (core, 0.33.x), `@cloudflare/ai-chat` (`AIChatAgent`), `@clou
 | Email | Receive mail through Email Routing and reply | `onEmail()`, `replyToEmail()` |
 | Voice | Speech-to-text and text-to-speech over WebSocket | `useVoiceAgent`, `VoiceClient` |
 | Browser Run | Headless Chrome: page reading, screenshots | `agents/browser` |
-| Sandbox / Workspace | Linux sandbox for shell and scripts, durable filesystem | Sandbox SDK, `@cloudflare/computer` (runs on Containers) |
+| Sandbox / Workspace | Linux sandbox for shell and scripts, durable filesystem | Sandbox SDK (Containers), `@cloudflare/computer` (the filesystem lives in the Durable Object; `exec` needs a Container or a Dynamic Worker) |
 | Code Mode | The model writes TypeScript that calls your tools instead of single tool calls | `createCodeTool()`, `@cloudflare/codemode` |
 | Search / RAG | Vector search and managed RAG | Vectorize, AI Search |
 | Payments | Charge per tool call, or pay from the agent | x402 (`paidTool`, `withX402Client`), MPP |
@@ -38,17 +41,17 @@ Packages: `agents` (core, 0.33.x), `@cloudflare/ai-chat` (`AIChatAgent`), `@clou
 
 ## Free plan limits relevant to the samples
 
-| Product              | Free plan                                                                                                                                                                                                                                                                                                                       |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Workers              | 100,000 requests/day, 10 ms CPU per invocation                                                                                                                                                                                                                                                                                  |
-| Durable Objects      | SQLite-backed only; 100,000 requests/day, 13,000 GB-s/day, 5 GB storage                                                                                                                                                                                                                                                         |
-| Workers AI           | 10,000 Neurons/day. `@cf/zai-org/glm-4.7-flash` (function calling), `@cf/baai/bge-m3`, `@cf/deepgram/flux` (about 14 min of speech recognition a day), and `@cf/deepgram/aura-1` (about 7,300 characters of speech a day) are free; `glm-5.3-flash` (the Quick Start default), `kimi-k2.x`, and `deepseek-v4` need Workers Paid |
-| Workflows            | 100,000 requests/day, 3,000 steps/day, 1,024 steps per workflow                                                                                                                                                                                                                                                                 |
-| Browser Run          | 10 browser minutes/day, 3 concurrent browsers; quick actions answer 429 above a few requests per minute                                                                                                                                                                                                                         |
-| Vectorize            | 30 million queried and 5 million stored vector dimensions per month                                                                                                                                                                                                                                                             |
-| Email Routing        | Inbound mail is free; it needs the zone's MX to point to Cloudflare                                                                                                                                                                                                                                                             |
-| AI Search            | Billing starts 2026-12-01                                                                                                                                                                                                                                                                                                       |
-| Containers (Sandbox) | No free tier                                                                                                                                                                                                                                                                                                                    |
+| Product              | Free plan                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Workers              | 100,000 requests/day, 10 ms CPU per invocation                                                                                                                                                                                                                                                                                                                                  |
+| Durable Objects      | SQLite-backed only; 100,000 requests/day, 13,000 GB-s/day, 5 GB storage                                                                                                                                                                                                                                                                                                         |
+| Workers AI           | 10,000 Neurons/day. `@cf/zai-org/glm-4.7-flash` (function calling), `@cf/baai/bge-m3`, `@cf/deepgram/flux` (about 14 min of speech recognition a day), and `@cf/deepgram/aura-1` (about 7,300 characters of speech a day) are free; `@cf/deepseek-ai/deepseek-v4.1-flash-1017` and `glm-5.3-flash` (the Quick Start defaults), `kimi-k2.x`, and `deepseek-v4` need Workers Paid |
+| Workflows            | 100,000 requests/day, 3,000 steps/day, 1,024 steps per workflow                                                                                                                                                                                                                                                                                                                 |
+| Browser Run          | 10 browser minutes/day, 3 concurrent browsers; quick actions answer 429 above a few requests per minute                                                                                                                                                                                                                                                                         |
+| Vectorize            | 30 million queried and 5 million stored vector dimensions per month                                                                                                                                                                                                                                                                                                             |
+| Email Routing        | Inbound mail is free; it needs the zone's MX to point to Cloudflare                                                                                                                                                                                                                                                                                                             |
+| AI Search            | Free included usage; usage beyond it is billed from 2026-12-01                                                                                                                                                                                                                                                                                                                  |
+| Containers (Sandbox) | No free tier                                                                                                                                                                                                                                                                                                                                                                    |
 
 On the Free plan, going over a limit makes the request fail; nothing is billed. Workers Paid is USD 5/month. Sources: <https://developers.cloudflare.com/workers/platform/pricing/>, <https://developers.cloudflare.com/durable-objects/platform/pricing/>, <https://developers.cloudflare.com/workers-ai/platform/pricing/>, <https://developers.cloudflare.com/workers-ai/models/glm-4.7-flash/>, <https://developers.cloudflare.com/workflows/reference/pricing/>, <https://developers.cloudflare.com/browser-run/pricing/>, <https://developers.cloudflare.com/vectorize/platform/pricing/>, <https://developers.cloudflare.com/email-service/platform/pricing/>, <https://developers.cloudflare.com/ai-search/platform/limits-pricing/>.
 
@@ -90,13 +93,17 @@ The `AI`, `BROWSER`, and `VECTORIZE` bindings run remotely, so `wrangler dev` of
 | `mcp-rpc`          | single | `addMcpServer(name, binding, { props })`, `McpAgent`, RPC transport                                                            |
 | `capnweb`          | single | `useAgent({ transport: "capnweb" })`, `WebSockets` (`agents/websockets`), `RpcTarget`                                          |
 | `cross-domain`     | single | `routeAgentRequest(..., { cors: true })`, `useAgent({ host })` (runs only with `pnpm dev`)                                     |
+| `lifecycle`        | single | `Lifecycle` on a plain `DurableObject`, `Sessions` (branches, FTS5 search), `Streams` (`sseResponse`, cursor replay)           |
+| `skills`           | single | `Think`, `getSkills`, `skills.manifest` with `resources`, `activate_skill`, `read_skill_resource`                              |
+| `readonly`         | single | `shouldConnectionBeReadonly`, `setConnectionReadonly`, `isConnectionReadonly`, `onStateUpdateError`                            |
+| `pi-harness`       | single | `PiHarness`, `Lifecycle`, `createAI` (`agents/models/pi-ai`), `@cloudflare/computer` Workspace, `glm-4.7-flash`                |
 
 ## Left out
 
 | Block                                                              | Why                                                                                              |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | Sandbox SDK                                                        | Runs on Containers, which have no free tier                                                      |
-| AI Search                                                          | Billed from 2026-12-01                                                                           |
+| AI Search                                                          | Usage beyond the free included usage is billed from 2026-12-01                                   |
 | Sending mail to arbitrary addresses (`send_email` / Email Service) | Needs Workers Paid                                                                               |
 | Real inbound mail for `email` and `inbox`                          | The available zone's MX points to another mail provider; the samples take simulated mail instead |
 | Web search (`env.AI.websearch`)                                    | Billed from AI Gateway credits; with a zero balance it answers 402 `web_search_payment_required` |

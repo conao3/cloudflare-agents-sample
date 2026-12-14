@@ -47,12 +47,18 @@ The screenshots in this README show a local `wrangler dev` with sample data.
 | [mcp-rpc](samples/mcp-rpc)                    | An agent calling an MCP server in the same Worker over RPC, without HTTP                        |
 | [capnweb](samples/capnweb)                    | `useAgent`'s experimental Cap'n Web transport next to the default WebSocket transport           |
 | [cross-domain](samples/cross-domain)          | A page on one origin connecting to an agent on another (`useAgent({ host })`, `cors: true`)     |
+| [lifecycle](samples/lifecycle)                | `Lifecycle` on a plain Durable Object with `Sessions` (branches, search) and `Streams` (replay) |
+| [skills](samples/skills)                      | Agent Skills on Think: instructions and files loaded only when a request matches                |
+| [readonly](samples/readonly)                  | Readonly WebSocket connections: a viewer that gets state but cannot write it, promoted live     |
+| [pi-harness](samples/pi-harness)              | The Pi Quick Start on the Free plan: `PiHarness`, `createAI`, and a Durable Object Workspace    |
 
 | Combined sample             | Combines                               |
 | --------------------------- | -------------------------------------- |
 | [research](combos/research) | chat + browser + approval + scheduling |
 | [inbox](combos/inbox)       | email + RAG + Workers AI               |
 | [tool-hub](combos/tool-hub) | MCP server + browser + RAG             |
+
+The samples use `agents` 0.36.x, `@cloudflare/think` 0.25.x, and `@cloudflare/ai-chat` 0.12.x. Models are the free Workers AI ones: the Quick Start defaults (`@cf/deepseek-ai/deepseek-v4.1-flash-1017` and `glm-5.3-flash`) need Workers Paid, so the samples use `@cf/zai-org/glm-4.7-flash`. AI Search is left out: usage beyond its free included usage is billed from 2026-12-01.
 
 The platform overview, free-plan limits, and what is left out are in [docs/catalog.md](docs/catalog.md).
 

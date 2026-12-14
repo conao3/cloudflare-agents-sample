@@ -11,17 +11,21 @@ import { DynamicToolsPage } from "./pages/dynamic-tools.tsx"
 import { EmailPage } from "./pages/email.tsx"
 import { GithubWebhookPage } from "./pages/github-webhook.tsx"
 import { InboxPage } from "./pages/inbox.tsx"
+import { LifecyclePage } from "./pages/lifecycle.tsx"
 import { McpClientPage } from "./pages/mcp-client.tsx"
 import { McpElicitationPage } from "./pages/mcp-elicitation.tsx"
 import { McpOauthPage } from "./pages/mcp-oauth.tsx"
 import { McpRpcPage } from "./pages/mcp-rpc.tsx"
 import { McpServerPage } from "./pages/mcp-server.tsx"
 import { ObservabilityPage } from "./pages/observability.tsx"
+import { PiHarnessPage } from "./pages/pi-harness.tsx"
 import { QueueFiberPage } from "./pages/queue-fiber.tsx"
 import { PushPage } from "./pages/push.tsx"
 import { RagPage } from "./pages/rag.tsx"
+import { ReadonlyPage } from "./pages/readonly.tsx"
 import { ResearchPage } from "./pages/research.tsx"
 import { SchedulerPage } from "./pages/scheduler.tsx"
+import { SkillsPage } from "./pages/skills.tsx"
 import { StateCounterPage } from "./pages/state-counter.tsx"
 import { StoragePage } from "./pages/storage.tsx"
 import { StructuredInputPage } from "./pages/structured-input.tsx"
@@ -66,6 +70,10 @@ const pages: Record<SampleId, () => JSX.Element> = {
   "mcp-rpc": McpRpcPage,
   capnweb: CapnwebPage,
   "cross-domain": CrossDomainPage,
+  lifecycle: LifecyclePage,
+  skills: SkillsPage,
+  readonly: ReadonlyPage,
+  "pi-harness": PiHarnessPage,
   research: ResearchPage,
   inbox: InboxPage,
   "tool-hub": ToolHubPage,
