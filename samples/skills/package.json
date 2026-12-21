@@ -6,10 +6,10 @@
     "./types": "./src/types.ts"
   },
   "dependencies": {
-    "@cloudflare/think": "^0.25.2",
-    "agents": "^0.36.0",
-    "ai": "^7.1.5",
-    "just-bash": "^3.6.4",
+    "@cloudflare/think": "^0.26.0",
+    "agents": "^0.37.1",
+    "ai": "^7.1.15",
+    "just-bash": "^3.6.5",
     "zod": "^4.6.7"
   }
 }

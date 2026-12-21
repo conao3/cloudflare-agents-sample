@@ -6,9 +6,9 @@
     "./types": "./src/types.ts"
   },
   "dependencies": {
-    "@cloudflare/ai-chat": "^0.12.6",
-    "agents": "^0.36.0",
-    "ai": "^7.1.5",
+    "@cloudflare/ai-chat": "^0.13.0",
+    "agents": "^0.37.1",
+    "ai": "^7.1.15",
     "workers-ai-provider": "^4.0.1"
   }
 }
