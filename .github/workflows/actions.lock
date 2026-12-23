@@ -6,6 +6,9 @@ workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'cachix/install-nix-action@v32.1.1'
+    '.github/workflows/deploy-tools.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'cachix/install-nix-action@v32.1.1'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'

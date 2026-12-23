@@ -8,6 +8,7 @@
   },
   "scripts": {
     "postinstall": "node scripts/install-hooks.mjs && vp config --no-agent",
+    "build:tools": "pnpm --filter @cfas/tools-site run build",
     "dev": "vp run build && scripts/workers.sh dev",
     "deploy": "vp run build && scripts/workers.sh deploy"
   },

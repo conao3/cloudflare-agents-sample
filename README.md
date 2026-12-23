@@ -74,6 +74,7 @@ combos/<name>/       # one Worker per combined sample
   src/index.ts
   src/types.ts       # types shared with the dashboard UI (when the UI needs them)
   wrangler.jsonc
+apps/tools-site/     # static page per sample for s.conao3.com/tools/cloudflare-agents/
 scripts/workers.sh   # dev, deploy, and types over every Worker
 ```
 
@@ -105,7 +106,25 @@ wrangler vectorize create cfas-rag --dimensions=1024 --metric=cosine
 1. Create `samples/<name>/` (or `combos/<name>/`) with `package.json`, `wrangler.jsonc` (`name: cfas-<name>`, `workers_dev: false`, a Durable Object binding and `new_sqlite_classes` migration per agent class), `src/index.ts`, and `README.md`.
 2. Add a service binding to `apps/dashboard/wrangler.jsonc` and an entry to `samples` in `apps/dashboard/src/samples.ts`.
 3. Add a page under `apps/dashboard/web/pages/` and register it in `web/app.tsx`.
-4. Run `vp install` and `vp run types`.
+4. Add the sample to `apps/tools-site/src/content.ts` and to a group in `apps/tools-site/src/pages.tsx`, and put its card image (1200x630) in `apps/tools-site/web/public/og/<name>.png`.
+5. Run `vp install`, `vp run types`, and `pnpm run build:tools`.
+
+## Static sample pages
+
+`apps/tools-site` builds one static page per sample for `https://s.conao3.com/tools/cloudflare-agents/`, with the key code, the Worker configuration, and the Free plan limits read from this repository. `pnpm run build:tools` writes `apps/tools-site/dist/` and checks every page.
+
+`wrangler.tools.jsonc` defines a separate Worker with static assets only. It shares nothing with the `cfas-*` Workers, and `pnpm deploy` does not deploy it. The Worker for the rest of `s.conao3.com` is built and deployed from another repository. The manual `Deploy tools site` workflow runs the checks and pushes `master` to the `deploy-tools` branch, which Workers Builds must watch with these settings:
+
+| Setting           | Value                                         |
+| ----------------- | --------------------------------------------- |
+| Worker name       | `cloudflare-agents-tools`                     |
+| Production branch | `deploy-tools` (no preview builds)            |
+| Root directory    | `/`                                           |
+| Build variable    | `NODE_VERSION` = `26.15.0`                    |
+| Build command     | `pnpm run build:tools`                        |
+| Deploy command    | `npx wrangler deploy -c wrangler.tools.jsonc` |
+
+`redirect/` holds 301 redirects from `cloudflare-agents-sample.conao3.com` to these pages. No workflow deploys it. It would take the domain from the dashboard, so the live demos, the MCP endpoints, and the GitHub webhook have to move first.
 
 ## License
 

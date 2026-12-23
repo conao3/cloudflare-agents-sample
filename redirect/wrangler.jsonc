@@ -1,0 +1,12 @@
+{
+  // Redirects cloudflare-agents-sample.conao3.com to the static pages. No workflow deploys it.
+  // It takes the domain from cfas-dashboard, which serves the live demos, the public MCP
+  // endpoints and the GitHub webhook, so move those to another host before using it.
+  "name": "cloudflare-agents-redirect",
+  "account_id": "31d70a83a3750c0fd66140fe200f2f29",
+  "compatibility_date": "2026-10-30",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "cloudflare-agents-sample.conao3.com", "custom_domain": true }],
+}
