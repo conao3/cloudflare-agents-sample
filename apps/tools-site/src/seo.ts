@@ -18,7 +18,7 @@ const SITE = "Cloudflare Agents Samples"
 
 export const homePage: Page = {
   path: BASE,
-  title: `${samplePages.length} Cloudflare Agents SDK Examples on the Free Plan`,
+  title: `${samplePages.length} Cloudflare Agents SDK Examples with Free Plan Limits`,
   heading: "Cloudflare Agents SDK Examples",
   description: `${samplePages.length} small TypeScript examples of the Cloudflare Agents SDK: state, scheduling, MCP, Workflows, RAG, voice and more. ${published.length} have a live demo on the Free plan.`,
   image: "index",
