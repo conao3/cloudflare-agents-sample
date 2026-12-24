@@ -3,6 +3,8 @@
   "main": "src/worker.ts",
   "compatibility_date": "2026-10-30",
   "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
   // The mount path is also BASE in src/samples.ts. _headers and run_worker_first use the public path.
   "assets": {
     "directory": "./dist",
@@ -64,8 +66,6 @@
     "production": {
       "name": "cloudflare-agents-tools",
       "account_id": "31d70a83a3750c0fd66140fe200f2f29",
-      "workers_dev": false,
-      "preview_urls": false,
       // Another Worker owns s.conao3.com as a custom domain. "/*" does not match
       // the URL without the trailing slash, so it needs a route of its own.
       "routes": [
