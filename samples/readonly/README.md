@@ -7,4 +7,4 @@ Readonly WebSocket connections on an `Agent`: one `ReadonlyAgent` per name (`/ag
 - Callables that do not write state still work: `whoAmI()` reports `isConnectionReadonly(connection)`.
 - `setConnectionReadonly(connection, readonly)` changes a live connection: `setMyReadonly` locks or unlocks the caller, and `setReadonlyFor` lets a writable connection promote or demote another one. The agent broadcasts the connection list after every change.
 
-Try it from the dashboard at `#/readonly`: the page opens an editor and a viewer side by side.
+Try it in the [live demo](https://s.conao3.com/tools/cloudflare-agents/samples/readonly/): the page opens an editor and a viewer side by side.

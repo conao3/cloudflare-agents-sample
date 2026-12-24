@@ -16,5 +16,4 @@ jobs:
       - uses: cachix/install-nix-action@v32.1.1
       - run: nix develop --command pnpm install --frozen-lockfile
       - run: nix develop --command vp run build
-      - run: nix develop --command pnpm run build:tools
       - run: nix develop --command vp run check

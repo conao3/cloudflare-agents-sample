@@ -169,7 +169,7 @@ export class QueueFiberAgent extends Agent<Env, QueueFiberState> {
   async cancelCount(): Promise<boolean> {
     const count = this.state.count
     if (count === null || count.status !== "running") return false
-    const cancelled = await this.cancelFiber(count.fiberId, "Cancelled in the dashboard")
+    const cancelled = await this.cancelFiber(count.fiberId, "Cancelled on the demo page")
     this.updateCount(count.id, { status: "cancelled" })
     return cancelled
   }

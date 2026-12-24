@@ -9,4 +9,4 @@ The Agents SDK Pi Quick Start on the Workers Free plan: one `PiAgent` per name (
 
 The Pi packages (`@earendil-works/pi-durable`, `pi-ai`, `pi-schema`, `chord`) are optional peer dependencies of `agents` at `~1.9.0`.
 
-Try it from the dashboard at `#/pi-harness`.
+Try it in the [live demo](https://s.conao3.com/tools/cloudflare-agents/samples/pi-harness/).

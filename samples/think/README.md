@@ -5,4 +5,4 @@
 - `submitMessages` queues a turn that runs in the background even after the browser disconnects; `listSubmissions` shows its status.
 - `this.workspace.fs` reads the files the model wrote.
 
-Try it from the dashboard at `#/think`.
+Try it in the [live demo](https://s.conao3.com/tools/cloudflare-agents/samples/think/).

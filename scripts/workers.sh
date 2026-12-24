@@ -12,20 +12,21 @@ done
 
 case "${1:-}" in
   dev)
-    exec wrangler dev --port "${PORT:-8790}" -c apps/dashboard/wrangler.jsonc "${config_flags[@]}"
+    exec wrangler dev --port "${PORT:-8790}" -c apps/site/wrangler.jsonc "${config_flags[@]}"
     ;;
   deploy)
     for config in "${configs[@]}"; do
-      if grep -q '"worker_loaders"' "$config"; then
-        printf '%s\n' "skip $config: Dynamic Workers need Workers Paid" >&2
+      name="$(sed -n 's/^  "name": "\(.*\)",$/\1/p' "$config")"
+      if ! sed -n '/"production"/,$p' apps/site/wrangler.jsonc | grep -q "\"service\": \"$name\""; then
+        printf '%s\n' "skip $config: the site does not bind $name in production" >&2
         continue
       fi
       wrangler deploy -c "$config"
     done
-    wrangler deploy -c apps/dashboard/wrangler.jsonc --env production
+    wrangler deploy -c apps/site/wrangler.jsonc --env production
     ;;
   types)
-    for config in apps/dashboard/wrangler.jsonc "${configs[@]}"; do
+    for config in apps/site/wrangler.jsonc "${configs[@]}"; do
       (cd "$(dirname "$config")" && wrangler types)
     done
     ;;

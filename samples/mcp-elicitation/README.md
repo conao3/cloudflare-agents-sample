@@ -8,4 +8,4 @@ A stateless MCP server at `/elicit/mcp` that asks the user for input with multi-
 printf 'MRTR_REQUEST_STATE_KEY=%s\n' "$(head -c 48 /dev/urandom | base64 -w0)" > .dev.vars
 ```
 
-Try it from the dashboard's MCP client at `#/mcp-client`, which shows each question as a form.
+Try it with the MCP client sample in its [live demo](https://s.conao3.com/tools/cloudflare-agents/samples/mcp-client/), which shows each question as a form.

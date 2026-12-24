@@ -26,7 +26,7 @@ export class ObservabilityAgent extends Agent<Env, ObservabilityState> {
 
   @callable()
   async scheduleTick(): Promise<string> {
-    const schedule = await this.schedule(scheduleDelaySeconds, "tick", { from: "dashboard" })
+    const schedule = await this.schedule(scheduleDelaySeconds, "tick", { from: "demo page" })
     return schedule.id
   }
 
@@ -37,7 +37,7 @@ export class ObservabilityAgent extends Agent<Env, ObservabilityState> {
 
   @callable()
   async queueJob(): Promise<string> {
-    return this.queue("work", { from: "dashboard" })
+    return this.queue("work", { from: "demo page" })
   }
 
   async work() {

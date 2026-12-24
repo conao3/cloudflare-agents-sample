@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@source "../pages";
+
+@layer base {
+  :is(h1, h3, a) {
+    overflow-wrap: anywhere;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-orange-700);
+    outline-offset: 2px;
+  }
+}
+
+/* The demos show URLs and JSON that are wider than a phone. */
+@layer base {
+  #demo-root :is(p, code, pre) {
+    overflow-wrap: anywhere;
+  }
+  #demo-root :is(.grid > *, .flex > :is(label, form, p), input, select) {
+    min-width: 0;
+  }
+  #demo-root :is(input, select, pre) {
+    max-width: 100%;
+  }
+}
+
+/* HTML made from the READMEs and the catalog. */
+@layer components {
+  .readme > * + * {
+    margin-top: 0.75rem;
+  }
+  .readme h3 {
+    margin-top: 1.5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+  .readme :is(ul, ol) {
+    padding-left: 1.5rem;
+    list-style: disc;
+  }
+  .readme ol {
+    list-style: decimal;
+  }
+  .readme a {
+    color: var(--color-orange-800);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .readme pre {
+    overflow-x: auto;
+    border-radius: 0.5rem;
+    background: var(--color-zinc-900);
+    padding: 1rem;
+    color: var(--color-zinc-100);
+    font-size: 0.875rem;
+  }
+  .readme > table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    text-align: left;
+    vertical-align: top;
+  }
+  .readme > table :is(th, td) {
+    border: 1px solid var(--color-zinc-300);
+    padding: 0.375rem 0.75rem;
+    vertical-align: top;
+  }
+  :is(p, li, td, dd) > code {
+    border-radius: 0.25rem;
+    background: rgb(0 0 0 / 0.07);
+    padding: 0.1em 0.3em;
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
+}

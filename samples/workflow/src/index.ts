@@ -39,14 +39,14 @@ export class WorkflowAgent extends Agent<Env, WorkflowState> {
   @callable()
   async approve(id: string) {
     await this.approveWorkflow(id, {
-      reason: "Approved in the dashboard",
+      reason: "Approved on the demo page",
       metadata: { approvedAt: new Date().toISOString() },
     })
   }
 
   @callable()
   async reject(id: string) {
-    await this.rejectWorkflow(id, { reason: "Rejected in the dashboard" })
+    await this.rejectWorkflow(id, { reason: "Rejected on the demo page" })
   }
 
   @callable()

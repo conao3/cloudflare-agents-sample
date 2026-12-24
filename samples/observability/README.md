@@ -2,7 +2,7 @@
 
 `ObservabilityAgent` replaces its `observability` sink with one that passes every event to `genericObservability` (the diagnostics channels that Tail Workers and `subscribe()` read) and also sends it to every connected client with `this.broadcast(JSON.stringify({ kind: "obs", event }))`. Each event is `{ type, agent, name, payload, timestamp }`. The sink uses `broadcast` because `setState` inside it would emit `state:update` and call the sink again.
 
-The page at `#/observability` reads the messages with `useAgent({ onMessage })` and shows a live log with a filter per event category. Its buttons trigger:
+The [live demo](https://s.conao3.com/tools/cloudflare-agents/samples/observability/) reads the messages with `useAgent({ onMessage })` and shows a live log with a filter per event category. Its buttons trigger:
 
 | Button          | Events                                                |
 | --------------- | ----------------------------------------------------- |

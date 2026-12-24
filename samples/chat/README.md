@@ -6,4 +6,4 @@
 - `getLocalTime`: a tool without `execute`; the browser answers it in `useAgentChat({ onToolCall })`.
 - `transferPoints`: `needsApproval` pauses the turn until the user presses Approve or Reject.
 
-The `AI` binding is remote, so `wrangler dev` needs `wrangler login`. Try it from the dashboard at `#/chat`.
+The `AI` binding is remote, so `wrangler dev` needs `wrangler login`. Try it in the [live demo](https://s.conao3.com/tools/cloudflare-agents/samples/chat/).

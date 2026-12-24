@@ -1,16 +1,12 @@
 import {
   AuthorizationError,
-  getOAuthApi,
-  OAuthProvider,
+  OAuthAuthorizationServer,
+  OAuthResourceServer,
   type OAuthHelpers,
-  type OAuthProviderOptions,
 } from "@cloudflare/workers-oauth-provider"
 import { McpServer } from "@modelcontextprotocol/server"
 import { createMcpHandler, getMcpAuthContext } from "agents/mcp/server"
 import * as z from "zod"
-
-const route = "/oauth-mcp/mcp"
-const authorizePath = "/oauth-mcp/authorize"
 
 const demoUser = { userId: "demo-user", name: "Demo User", email: "demo@example.com" } as const
 
@@ -54,7 +50,7 @@ const escapeHtml = (value: string) =>
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c,
   )
 
-const page = (title: string, body: string, headers = new Headers(), status = 200) => {
+const html = (title: string, body: string, headers = new Headers(), status = 200) => {
   headers.set("content-type", "text/html; charset=utf-8")
   return new Response(
     `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(title)}</title><style>body{font-family:system-ui,sans-serif;background:#fafafa;color:#18181b;margin:0;padding:48px 16px}main{max-width:440px;margin:0 auto;background:#fff;border:1px solid #e4e4e7;border-radius:8px;padding:24px}h1{font-size:18px;margin:0 0 12px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:16px 0}dt{color:#71717a}dd{margin:0;word-break:break-all}.actions{display:flex;gap:8px;margin-top:20px}button{font:inherit;font-size:14px;padding:6px 14px;border-radius:6px;cursor:pointer}.approve{background:#f97316;border:0;color:#fff}.deny{background:#fff;border:1px solid #d4d4d8;color:#27272a}.warn{font-size:13px;color:#92400e;background:#fffbeb;padding:8px;border-radius:6px}</style></head><body><main>${body}</main></body></html>`,
@@ -63,16 +59,17 @@ const page = (title: string, body: string, headers = new Headers(), status = 200
 }
 
 const consentPage = async (request: Request, helpers: OAuthHelpers) => {
+  const { pathname } = new URL(request.url)
   const authRequest = await helpers.parseAuthRequest(request)
   const consent = await helpers.describeConsent(authRequest)
   const { handle, headers } = await helpers.beginConsent(authRequest)
-  return page(
+  return html(
     "Authorize",
     `<h1>Authorize ${escapeHtml(consent.clientName)}</h1>
 <p style="font-size:14px">This client wants to call the tools of the cfas OAuth MCP server as the demo user.</p>
 <dl><dt>Signed in as</dt><dd>${demoUser.name} (${demoUser.email})</dd><dt>Client</dt><dd>${escapeHtml(consent.clientName)}</dd><dt>Redirects to</dt><dd>${escapeHtml(consent.redirectHost)}</dd><dt>Scopes</dt><dd>${escapeHtml(consent.scope.join(" ") || "none")}</dd></dl>
 ${consent.redirectIsLoopback ? `<p class="warn">The redirect goes to a local address. Any local program could receive the code.</p>` : ""}
-<form method="post" action="${authorizePath}"><input type="hidden" name="handle" value="${escapeHtml(handle)}"><div class="actions"><button class="approve" name="decision" value="approve">Approve</button><button class="deny" name="decision" value="deny">Deny</button></div></form>`,
+<form method="post" action="${escapeHtml(pathname)}"><input type="hidden" name="handle" value="${escapeHtml(handle)}"><div class="actions"><button class="approve" name="decision" value="approve">Approve</button><button class="deny" name="decision" value="deny">Deny</button></div></form>`,
     headers,
   )
 }
@@ -108,7 +105,7 @@ const authorize = async (request: Request, helpers: OAuthHelpers) => {
       return Response.redirect(e.redirectTo, 302)
     }
     const message = e instanceof Error ? e.message : String(e)
-    return page(
+    return html(
       "Authorization failed",
       `<h1>Authorization failed</h1><p>${escapeHtml(message)}</p>`,
       new Headers(),
@@ -117,43 +114,60 @@ const authorize = async (request: Request, helpers: OAuthHelpers) => {
   }
 }
 
-const providerOptions = (origin: string): OAuthProviderOptions<Env> => {
-  const hostname = new URL(origin).hostname
+/** `issuer` is the public URL of the site, which can have a path. */
+const createServers = (issuer: string) => {
+  const { hostname, pathname } = new URL(issuer)
+  const base = `${pathname.replace(/\/$/, "")}/oauth-mcp`
+  const resource = `${issuer}/oauth-mcp/mcp`
   const mcpHandler = createMcpHandler(createServer, {
-    route,
+    route: `${base}/mcp`,
     allowedHostnames: [hostname],
     allowedOriginHostnames: [hostname],
   })
-  const options: OAuthProviderOptions<Env> = {
-    authorizeEndpoint: authorizePath,
-    tokenEndpoint: "/oauth-mcp/token",
-    clientRegistrationEndpoint: "/oauth-mcp/register",
-    apiRoute: route,
-    apiHandler: { fetch: (request, env, ctx) => mcpHandler(request, env, ctx) },
-    defaultHandler: {
-      fetch: async (request, env) => {
-        const url = new URL(request.url)
-        if (url.pathname !== authorizePath) return new Response("Not found", { status: 404 })
-        return authorize(request, getOAuthApi(options, env))
-      },
+  const authorizationServer = new OAuthAuthorizationServer<Env>({
+    issuer,
+    resources: [resource],
+    defaultResource: resource,
+    authorizeEndpoint: `${base}/authorize`,
+    tokenEndpoint: `${base}/token`,
+    clientRegistrationEndpoint: `${base}/register`,
+  })
+  const resourceServer = new OAuthResourceServer<Env>({
+    resourceMetadata: {
+      resource,
+      authorization_servers: [issuer],
+      resource_name: "cfas OAuth MCP server",
     },
-    resourceMetadata: { resource: `${origin}${route}`, resource_name: "cfas OAuth MCP server" },
-  }
-  return options
+    validateToken: (env) => (target, token) =>
+      authorizationServer.validateToken(target, token, env),
+    handler: { fetch: (request, env, ctx) => mcpHandler(request, env, ctx) },
+  })
+  return { base, authorizationServer, resourceServer }
 }
 
-const providers = new Map<string, OAuthProvider<Env>>()
+const servers = new Map<string, ReturnType<typeof createServers>>()
 
-const providerFor = (origin: string) => {
-  const existing = providers.get(origin)
+const serversFor = (issuer: string) => {
+  const existing = servers.get(issuer)
   if (existing !== undefined) return existing
-  const created = new OAuthProvider(providerOptions(origin))
-  providers.set(origin, created)
+  const created = createServers(issuer)
+  servers.set(issuer, created)
   return created
 }
 
 export default {
-  fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    return providerFor(new URL(request.url).origin).fetch(request, env, ctx)
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const { origin, pathname } = new URL(request.url)
+    const { base, authorizationServer, resourceServer } = serversFor(origin + env.BASE_PATH)
+    if (pathname === `${base}/authorize`) {
+      return authorize(request, authorizationServer.getOAuthApi(env))
+    }
+    if (
+      pathname === `${base}/mcp` ||
+      pathname.startsWith("/.well-known/oauth-protected-resource/")
+    ) {
+      return resourceServer.fetch(request, env, ctx)
+    }
+    return authorizationServer.fetch(request, env, ctx)
   },
 } satisfies ExportedHandler<Env>

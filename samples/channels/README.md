@@ -12,6 +12,6 @@ The Worker's `ChannelGateway` takes WebSocket upgrades at `/channels/<room>`, na
 
 `getLocalTime` has no `execute`: the harness marks the call with the `owner` participant who asked, and only that person's browser answers it with a `tool-result` event.
 
-Try it from the dashboard at `#/channels`: open two tabs, join the same room under two names, and chat.
+Try it in the [live demo](https://s.conao3.com/tools/cloudflare-agents/samples/channels/): open two tabs, join the same room under two names, and chat.
 
 Slack and Telegram follow the same pattern: `slack({ botToken, webhook, participant })` from `agents/experimental/channels/slack` and `telegram(...)` from `agents/experimental/channels/telegram` are Channels next to `web`, fed by signed webhooks. They need a bot account and its tokens, so they are not built here.

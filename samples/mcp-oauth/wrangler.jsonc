@@ -4,5 +4,7 @@
   "compatibility_date": "2026-10-30",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": false,
+  // The path of the public URL. The site forwards requests to this sample without cutting it off.
+  "vars": { "BASE_PATH": "/tools/cloudflare-agents" },
   "kv_namespaces": [{ "binding": "OAUTH_KV" }],
 }

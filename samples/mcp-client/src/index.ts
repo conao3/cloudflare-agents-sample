@@ -15,6 +15,9 @@ const escapeHtml = (value: string) =>
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c,
   )
 
+/** OAuth servers send the browser back to a URL below this prefix. */
+const agentsPrefix = (env: Env) => `${env.BASE_PATH.slice(1)}/agents`
+
 export class McpClientAgent extends Agent<Env> {
   waiting = new Map<string, Waiting>()
 
@@ -73,7 +76,7 @@ export class McpClientAgent extends Agent<Env> {
 
   @callable()
   async addServer(name: string, url: string) {
-    await this.addMcpServer(name, url)
+    await this.addMcpServer(name, url, { agentsPrefix: agentsPrefix(this.env) })
   }
 
   @callable()
@@ -89,6 +92,9 @@ export class McpClientAgent extends Agent<Env> {
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    return (await routeAgentRequest(request, env)) ?? new Response("Not found", { status: 404 })
+    return (
+      (await routeAgentRequest(request, env, { prefix: agentsPrefix(env) })) ??
+      new Response("Not found", { status: 404 })
+    )
   },
 } satisfies ExportedHandler<Env>

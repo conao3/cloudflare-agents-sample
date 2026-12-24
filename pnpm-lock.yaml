@@ -19,7 +19,7 @@ importers:
         specifier: 1.11.1
         version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1)
 
-  apps/dashboard:
+  apps/site:
     dependencies:
       '@ai-sdk/react':
         specifier: ^4.0.211
@@ -107,16 +107,16 @@ importers:
         version: link:../../samples/workflow
       '@cloudflare/ai-chat':
         specifier: ^0.13.0
-        version: 0.13.0(@ai-sdk/react@4.0.211(react@19.3.1)(zod@4.6.7))(agents@0.37.1(37f9deff132e0fff0dee1927a7cd1a09))(ai@7.1.15(zod@4.6.7))(react@19.3.1)
+        version: 0.13.0(@ai-sdk/react@4.0.211(react@19.3.1)(zod@4.6.7))(agents@0.37.1(b46283c86932e9ca2026ae1c263cbbb4))(ai@7.1.15(zod@4.6.7))(react@19.3.1)
       '@cloudflare/think':
         specifier: ^0.26.0
-        version: 0.26.0(@ai-sdk/provider@4.0.43)(@ai-sdk/react@4.0.211(react@19.3.1)(zod@4.6.7))(@cloudflare/computer@0.10.0(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(ai@7.1.15(zod@4.6.7))(just-bash@3.6.5)(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.10.0)(agents@0.37.1(37f9deff132e0fff0dee1927a7cd1a09))(ai@7.1.15(zod@4.6.7))(react@19.3.1)(zod@4.6.7)
+        version: 0.26.0(@ai-sdk/provider@4.0.43)(@ai-sdk/react@4.0.211(react@19.3.1)(zod@4.6.7))(@cloudflare/computer@0.10.0(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(ai@7.1.15(zod@4.6.7))(just-bash@3.6.5)(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.10.0)(agents@0.37.1(b46283c86932e9ca2026ae1c263cbbb4))(ai@7.1.15(zod@4.6.7))(react@19.3.1)(zod@4.6.7)
       '@modelcontextprotocol/sdk':
         specifier: 1.32.3
         version: 1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7)
       agents:
         specifier: ^0.37.1
-        version: 0.37.1(37f9deff132e0fff0dee1927a7cd1a09)
+        version: 0.37.1(b46283c86932e9ca2026ae1c263cbbb4)
       ai:
         specifier: ^7.1.15
         version: 7.1.15(zod@4.6.7)
@@ -142,34 +142,9 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^6.3.1
         version: 6.3.1(@rolldown/plugin-babel@0.2.4(@babel/core@8.1.9)(@babel/runtime@7.29.20)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(rolldown@1.5.1))(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))
-      tailwindcss:
-        specifier: ^4.3.5
-        version: 4.3.5
-
-  apps/tools-site:
-    dependencies:
       marked:
         specifier: 18.4.4
         version: 18.4.4
-      react:
-        specifier: ^19.3.1
-        version: 19.3.1
-      react-dom:
-        specifier: ^19.3.1
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@tailwindcss/vite':
-        specifier: ^4.3.5
-        version: 4.3.5(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))
-      '@types/react':
-        specifier: ^19.3.4
-        version: 19.3.4
-      '@types/react-dom':
-        specifier: ^19.3.0
-        version: 19.3.0(@types/react@19.3.4)
-      '@vitejs/plugin-react':
-        specifier: ^6.3.1
-        version: 6.3.1(@rolldown/plugin-babel@0.2.4(@babel/core@8.1.9)(@babel/runtime@7.29.20)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(rolldown@1.5.1))(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -214,7 +189,7 @@ importers:
         version: 2.6.0
       agents:
         specifier: ^0.37.1
-        version: 0.37.1(@ai-sdk/provider@4.0.43)(@ai-sdk/react@4.0.211(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.9)(@babel/runtime@7.29.20)(@cloudflare/codemode@0.5.10(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(ai@7.1.15(zod@4.6.7))(zod@4.6.7))(@earendil-works/chord@1.10.0(react@19.3.1)(ws@8.23.4))(@earendil-works/pi-ai@1.10.0(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(@earendil-works/pi-durable@1.10.0(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(react@19.3.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(@earendil-works/pi-schema@1.10.0)(@earendil-works/pi-telemetry@1.10.0)(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/server@2.6.0)(@types/node@26.6.12)(@x402/core@2.34.0)(@x402/evm@2.34.0(typescript@5.9.3))(ai@7.1.15(zod@4.6.7))(chat@4.49.0(@opentelemetry/api@1.10.0)(ai@7.1.15(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.5)(react@19.3.1)(rolldown@1.5.1)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.37.1(4c25389b66198015397a6667c64b2932)
       ai:
         specifier: ^7.1.15
         version: 7.1.15(zod@4.6.7)
@@ -367,7 +342,7 @@ importers:
         version: 2.6.0
       agents:
         specifier: ^0.37.1
-        version: 0.37.1(@ai-sdk/provider@4.0.43)(@ai-sdk/react@4.0.211(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.9)(@babel/runtime@7.29.20)(@cloudflare/codemode@0.5.10(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(ai@7.1.15(zod@4.6.7))(zod@4.6.7))(@earendil-works/chord@1.10.0(react@19.3.1)(ws@8.23.4))(@earendil-works/pi-ai@1.10.0(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(@earendil-works/pi-durable@1.10.0(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(react@19.3.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(@earendil-works/pi-schema@1.10.0)(@earendil-works/pi-telemetry@1.10.0)(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/server@2.6.0)(@types/node@26.6.12)(@x402/core@2.34.0)(@x402/evm@2.34.0(typescript@5.9.3))(ai@7.1.15(zod@4.6.7))(chat@4.49.0(@opentelemetry/api@1.10.0)(ai@7.1.15(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.5)(react@19.3.1)(rolldown@1.5.1)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.37.1(4c25389b66198015397a6667c64b2932)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -382,7 +357,7 @@ importers:
         version: 2.6.0
       agents:
         specifier: ^0.37.1
-        version: 0.37.1(@ai-sdk/provider@4.0.43)(@ai-sdk/react@4.0.211(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.9)(@babel/runtime@7.29.20)(@cloudflare/codemode@0.5.10(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(ai@7.1.15(zod@4.6.7))(zod@4.6.7))(@earendil-works/chord@1.10.0(react@19.3.1)(ws@8.23.4))(@earendil-works/pi-ai@1.10.0(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(@earendil-works/pi-durable@1.10.0(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(react@19.3.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(@earendil-works/pi-schema@1.10.0)(@earendil-works/pi-telemetry@1.10.0)(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/server@2.6.0)(@types/node@26.6.12)(@x402/core@2.34.0)(@x402/evm@2.34.0(typescript@5.9.3))(ai@7.1.15(zod@4.6.7))(chat@4.49.0(@opentelemetry/api@1.10.0)(ai@7.1.15(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.5)(react@19.3.1)(rolldown@1.5.1)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.37.1(4c25389b66198015397a6667c64b2932)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -406,7 +381,7 @@ importers:
         version: 2.6.0
       agents:
         specifier: ^0.37.1
-        version: 0.37.1(@ai-sdk/provider@4.0.43)(@ai-sdk/react@4.0.211(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.9)(@babel/runtime@7.29.20)(@cloudflare/codemode@0.5.10(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(ai@7.1.15(zod@4.6.7))(zod@4.6.7))(@earendil-works/chord@1.10.0(react@19.3.1)(ws@8.23.4))(@earendil-works/pi-ai@1.10.0(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(@earendil-works/pi-durable@1.10.0(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(react@19.3.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(@earendil-works/pi-schema@1.10.0)(@earendil-works/pi-telemetry@1.10.0)(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/server@2.6.0)(@types/node@26.6.12)(@x402/core@2.34.0)(@x402/evm@2.34.0(typescript@5.9.3))(ai@7.1.15(zod@4.6.7))(chat@4.49.0(@opentelemetry/api@1.10.0)(ai@7.1.15(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.5)(react@19.3.1)(rolldown@1.5.1)(typescript@5.9.3)(zod@4.6.7)
+        version: 0.37.1(4c25389b66198015397a6667c64b2932)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -494,7 +469,7 @@ importers:
     dependencies:
       '@cloudflare/think':
         specifier: ^0.26.0
-        version: 0.26.0(@ai-sdk/provider@4.0.43)(@ai-sdk/react@4.0.211(react@19.3.1)(zod@4.6.7))(@cloudflare/computer@0.10.0(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(ai@7.1.15(zod@4.6.7))(just-bash@3.6.5)(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.10.0)(agents@0.37.1(37f9deff132e0fff0dee1927a7cd1a09))(ai@7.1.15(zod@4.6.7))(react@19.3.1)(zod@4.6.7)
+        version: 0.26.0(@ai-sdk/provider@4.0.43)(@ai-sdk/react@4.0.211(react@19.3.1)(zod@4.6.7))(@cloudflare/computer@0.10.0(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(ai@7.1.15(zod@4.6.7))(just-bash@3.6.5)(zod@4.6.7))(@opentelemetry/api@1.10.0)(agents@0.37.1(699b75ed90ed50faecec41c3bfae1a5d))(ai@7.1.15(zod@4.6.7))(react@19.3.1)(zod@4.6.7)
       agents:
         specifier: ^0.37.1
         version: 0.37.1(699b75ed90ed50faecec41c3bfae1a5d)
@@ -4083,18 +4058,18 @@ snapshots:
 
   '@chat-adapter/catalog@4.49.0': {}
 
-  '@cloudflare/ai-chat@0.13.0(@ai-sdk/react@4.0.211(react@19.3.1)(zod@4.6.7))(agents@0.37.1(37f9deff132e0fff0dee1927a7cd1a09))(ai@7.1.15(zod@4.6.7))(react@19.3.1)':
+  '@cloudflare/ai-chat@0.13.0(@ai-sdk/react@4.0.211(react@19.3.1)(zod@4.6.7))(agents@0.37.1(699b75ed90ed50faecec41c3bfae1a5d))(ai@7.1.15(zod@4.6.7))(react@19.3.1)':
     dependencies:
-      agents: 0.37.1(37f9deff132e0fff0dee1927a7cd1a09)
+      agents: 0.37.1(699b75ed90ed50faecec41c3bfae1a5d)
       ai: 7.1.15(zod@4.6.7)
       nanoid: 5.1.16
     optionalDependencies:
       '@ai-sdk/react': 4.0.211(react@19.3.1)(zod@4.6.7)
       react: 19.3.1
 
-  '@cloudflare/ai-chat@0.13.0(@ai-sdk/react@4.0.211(react@19.3.1)(zod@4.6.7))(agents@0.37.1(699b75ed90ed50faecec41c3bfae1a5d))(ai@7.1.15(zod@4.6.7))(react@19.3.1)':
+  '@cloudflare/ai-chat@0.13.0(@ai-sdk/react@4.0.211(react@19.3.1)(zod@4.6.7))(agents@0.37.1(b46283c86932e9ca2026ae1c263cbbb4))(ai@7.1.15(zod@4.6.7))(react@19.3.1)':
     dependencies:
-      agents: 0.37.1(699b75ed90ed50faecec41c3bfae1a5d)
+      agents: 0.37.1(b46283c86932e9ca2026ae1c263cbbb4)
       ai: 7.1.15(zod@4.6.7)
       nanoid: 5.1.16
     optionalDependencies:
@@ -4150,13 +4125,36 @@ snapshots:
       - vue-tsc
       - yaml
 
-  '@cloudflare/think@0.26.0(@ai-sdk/provider@4.0.43)(@ai-sdk/react@4.0.211(react@19.3.1)(zod@4.6.7))(@cloudflare/computer@0.10.0(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(ai@7.1.15(zod@4.6.7))(just-bash@3.6.5)(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.10.0)(agents@0.37.1(37f9deff132e0fff0dee1927a7cd1a09))(ai@7.1.15(zod@4.6.7))(react@19.3.1)(zod@4.6.7)':
+  '@cloudflare/think@0.26.0(@ai-sdk/provider@4.0.43)(@ai-sdk/react@4.0.211(react@19.3.1)(zod@4.6.7))(@cloudflare/computer@0.10.0(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(ai@7.1.15(zod@4.6.7))(just-bash@3.6.5)(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@opentelemetry/api@1.10.0)(agents@0.37.1(b46283c86932e9ca2026ae1c263cbbb4))(ai@7.1.15(zod@4.6.7))(react@19.3.1)(zod@4.6.7)':
     dependencies:
       '@ai-sdk/anthropic': 4.0.125(zod@4.6.7)
       '@ai-sdk/openai': 4.0.141(zod@4.6.7)
       '@cloudflare/codemode': 0.5.10(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(ai@7.1.15(zod@4.6.7))(zod@4.6.7)
       '@cloudflare/computer': 0.10.0(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(ai@7.1.15(zod@4.6.7))(just-bash@3.6.5)(zod@4.6.7)
-      agents: 0.37.1(37f9deff132e0fff0dee1927a7cd1a09)
+      agents: 0.37.1(b46283c86932e9ca2026ae1c263cbbb4)
+      ai: 7.1.15(zod@4.6.7)
+      chat: 4.49.0(@opentelemetry/api@1.10.0)(ai@7.1.15(zod@4.6.7))(zod@4.6.7)
+      workers-ai-provider: 4.0.1(@ai-sdk/anthropic@4.0.125(zod@4.6.7))(@ai-sdk/openai@4.0.141(zod@4.6.7))(@ai-sdk/provider@4.0.43)(ai@7.1.15(zod@4.6.7))
+      zod: 4.6.7
+    optionalDependencies:
+      '@ai-sdk/react': 4.0.211(react@19.3.1)(zod@4.6.7)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@ai-sdk/google'
+      - '@ai-sdk/provider'
+      - '@modelcontextprotocol/sdk'
+      - '@opentelemetry/api'
+      - '@tanstack/ai'
+      - supports-color
+      - workflow
+
+  '@cloudflare/think@0.26.0(@ai-sdk/provider@4.0.43)(@ai-sdk/react@4.0.211(react@19.3.1)(zod@4.6.7))(@cloudflare/computer@0.10.0(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(ai@7.1.15(zod@4.6.7))(just-bash@3.6.5)(zod@4.6.7))(@opentelemetry/api@1.10.0)(agents@0.37.1(699b75ed90ed50faecec41c3bfae1a5d))(ai@7.1.15(zod@4.6.7))(react@19.3.1)(zod@4.6.7)':
+    dependencies:
+      '@ai-sdk/anthropic': 4.0.125(zod@4.6.7)
+      '@ai-sdk/openai': 4.0.141(zod@4.6.7)
+      '@cloudflare/codemode': 0.5.10(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(ai@7.1.15(zod@4.6.7))(zod@4.6.7)
+      '@cloudflare/computer': 0.10.0(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(ai@7.1.15(zod@4.6.7))(just-bash@3.6.5)(zod@4.6.7)
+      agents: 0.37.1(699b75ed90ed50faecec41c3bfae1a5d)
       ai: 7.1.15(zod@4.6.7)
       chat: 4.49.0(@opentelemetry/api@1.10.0)(ai@7.1.15(zod@4.6.7))(zod@4.6.7)
       workers-ai-provider: 4.0.1(@ai-sdk/anthropic@4.0.125(zod@4.6.7))(@ai-sdk/openai@4.0.141(zod@4.6.7))(@ai-sdk/provider@4.0.43)(ai@7.1.15(zod@4.6.7))
@@ -4241,7 +4239,7 @@ snapshots:
       - ws
       - zod
 
-  '@earendil-works/pi-ai@1.10.0(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)':
+  '@earendil-works/pi-ai@1.10.0(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)':
     dependencies:
       '@anthropic-ai/sdk': 0.129.0(zod@4.6.7)
       '@aws-sdk/client-bedrock-runtime': 3.1127.0
@@ -4297,10 +4295,10 @@ snapshots:
       - ws
       - zod
 
-  '@earendil-works/pi-durable@1.10.0(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(react@19.3.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)':
+  '@earendil-works/pi-durable@1.10.0(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(react@19.3.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)':
     dependencies:
       '@earendil-works/chord': 1.10.0(react@19.3.1)(ws@8.23.4)
-      '@earendil-works/pi-ai': 1.10.0(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)
+      '@earendil-works/pi-ai': 1.10.0(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)
       '@earendil-works/pi-codemode': 1.10.0
       '@earendil-works/pi-images': 0.1.1
       '@earendil-works/pi-schema': 1.10.0
@@ -5180,6 +5178,65 @@ snapshots:
       - unrun
       - vue-tsc
 
+  agents@0.37.1(4c25389b66198015397a6667c64b2932):
+    dependencies:
+      '@babel/plugin-proposal-decorators': 8.1.7(@babel/core@8.1.9)
+      '@cfworker/json-schema': 4.1.9
+      '@modelcontextprotocol/client': 2.4.0
+      '@opentelemetry/api': 1.10.0
+      '@rolldown/plugin-babel': 0.2.4(@babel/core@8.1.9)(@babel/runtime@7.29.20)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(rolldown@1.5.1)
+      capnweb: 0.12.0
+      cron-schedule: 6.0.0
+      devtools-protocol: 0.0.1752859
+      mimetext: 3.0.28
+      nanoid: 5.1.16
+      partysocket: 1.3.0(react@19.3.1)
+      postal-mime: 2.7.6
+      vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1)'
+      yaml: 2.9.1
+      zod: 4.6.7
+    optionalDependencies:
+      '@ai-sdk/provider': 4.0.43
+      '@ai-sdk/react': 4.0.211(react@19.3.1)(zod@4.6.7)
+      '@cloudflare/codemode': 0.5.10(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(ai@7.1.15(zod@4.6.7))(zod@4.6.7)
+      '@earendil-works/chord': 1.10.0(react@19.3.1)(ws@8.23.4)
+      '@earendil-works/pi-ai': 1.10.0(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)
+      '@earendil-works/pi-durable': 1.10.0(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(react@19.3.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)
+      '@earendil-works/pi-schema': 1.10.0
+      '@earendil-works/pi-telemetry': 1.10.0
+      '@modelcontextprotocol/server': 2.6.0
+      '@x402/core': 2.34.0
+      '@x402/evm': 2.34.0(typescript@5.9.3)
+      ai: 7.1.15(zod@4.6.7)
+      chat: 4.49.0(@opentelemetry/api@1.10.0)(ai@7.1.15(zod@4.6.7))(zod@4.6.7)
+      just-bash: 3.6.5
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@arethetypeswrong/core'
+      - '@babel/core'
+      - '@babel/plugin-transform-runtime'
+      - '@babel/runtime'
+      - '@types/node'
+      - '@vitejs/devtools'
+      - '@volar/typescript'
+      - '@vue/language-core'
+      - '@yuku-toolchain/wasm'
+      - esbuild
+      - jiti
+      - less
+      - publint
+      - rolldown
+      - sass
+      - sass-embedded
+      - stylus
+      - sugarss
+      - terser
+      - tsx
+      - typescript
+      - unplugin-unused
+      - unrun
+      - vue-tsc
+
   agents@0.37.1(699b75ed90ed50faecec41c3bfae1a5d):
     dependencies:
       '@babel/plugin-proposal-decorators': 8.1.7(@babel/core@8.1.9)
@@ -5239,7 +5296,7 @@ snapshots:
       - unrun
       - vue-tsc
 
-  agents@0.37.1(@ai-sdk/provider@4.0.43)(@ai-sdk/react@4.0.211(react@19.3.1)(zod@4.6.7))(@babel/core@8.1.9)(@babel/runtime@7.29.20)(@cloudflare/codemode@0.5.10(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(ai@7.1.15(zod@4.6.7))(zod@4.6.7))(@earendil-works/chord@1.10.0(react@19.3.1)(ws@8.23.4))(@earendil-works/pi-ai@1.10.0(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(@earendil-works/pi-durable@1.10.0(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(react@19.3.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7))(@earendil-works/pi-schema@1.10.0)(@earendil-works/pi-telemetry@1.10.0)(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/server@2.6.0)(@types/node@26.6.12)(@x402/core@2.34.0)(@x402/evm@2.34.0(typescript@5.9.3))(ai@7.1.15(zod@4.6.7))(chat@4.49.0(@opentelemetry/api@1.10.0)(ai@7.1.15(zod@4.6.7))(zod@4.6.7))(jiti@2.7.0)(just-bash@3.6.5)(react@19.3.1)(rolldown@1.5.1)(typescript@5.9.3)(zod@4.6.7):
+  agents@0.37.1(b46283c86932e9ca2026ae1c263cbbb4):
     dependencies:
       '@babel/plugin-proposal-decorators': 8.1.7(@babel/core@8.1.9)
       '@cfworker/json-schema': 4.1.9
@@ -5261,11 +5318,11 @@ snapshots:
       '@ai-sdk/react': 4.0.211(react@19.3.1)(zod@4.6.7)
       '@cloudflare/codemode': 0.5.10(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(ai@7.1.15(zod@4.6.7))(zod@4.6.7)
       '@earendil-works/chord': 1.10.0(react@19.3.1)(ws@8.23.4)
-      '@earendil-works/pi-ai': 1.10.0(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)
-      '@earendil-works/pi-durable': 1.10.0(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(react@19.3.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)
+      '@earendil-works/pi-ai': 1.10.0(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)
+      '@earendil-works/pi-durable': 1.10.0(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7))(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(react@19.3.1)(undici@8.14.1)(ws@8.23.4)(zod@4.6.7)
       '@earendil-works/pi-schema': 1.10.0
       '@earendil-works/pi-telemetry': 1.10.0
-      '@modelcontextprotocol/server': 2.6.0
+      '@modelcontextprotocol/sdk': 1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7)
       '@x402/core': 2.34.0
       '@x402/evm': 2.34.0(typescript@5.9.3)
       ai: 7.1.15(zod@4.6.7)

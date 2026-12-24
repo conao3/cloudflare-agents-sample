@@ -4,4 +4,4 @@
 
 `McpRpcServer` is an `McpAgent` (from `agents/mcp`, built on `@modelcontextprotocol/sdk` 1.x) with two tools: `add` keeps a total in the server's own state, and `whoami` returns the `props` the agent passed when it connected. `McpAgent` is feature-frozen in favor of `createMcpHandler`, and it is what the RPC transport talks to.
 
-Try it from the dashboard at `#/mcp-rpc`: connect, list the tools, and call them.
+Try it in the [live demo](https://s.conao3.com/tools/cloudflare-agents/samples/mcp-rpc/): connect, list the tools, and call them.

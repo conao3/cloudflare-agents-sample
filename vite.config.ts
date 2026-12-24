@@ -25,8 +25,8 @@ export default defineConfig({
     tasks: {
       check: { command: "vp check && vp test", cache: { untrackedEnv: ["TSRS_BINARY"] } },
       build: {
-        command: "cd apps/dashboard && vp build",
-        cache: { input: [{ auto: true }, "!apps/dashboard/dist/**"] },
+        command: "cd apps/site && vp build && node scripts/check-dist.mjs",
+        cache: { input: [{ auto: true }, "!apps/site/dist/**"] },
       },
       types: {
         command: "scripts/workers.sh types",

@@ -8,4 +8,4 @@ Agent Skills with progressive disclosure on the Think harness: one `SkillsAgent`
 
 `just-bash` is in `package.json` because `agents` imports it as an optional peer dependency and wrangler's bundler needs to resolve it.
 
-Try it from the dashboard at `#/skills`.
+Try it in the [live demo](https://s.conao3.com/tools/cloudflare-agents/samples/skills/).

@@ -59,44 +59,44 @@ The `AI`, `BROWSER`, and `VECTORIZE` bindings run remotely, so `wrangler dev` of
 
 ## Samples
 
-| Sample             | Kind   | Building blocks                                                                                                                |
-| ------------------ | ------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| `state-counter`    | single | Agent class, `setState`, `@callable`, `this.sql`                                                                               |
-| `scheduler`        | single | `schedule` (delay, date, cron), `scheduleEvery`, `listSchedules`, `cancelSchedule`                                             |
-| `chat`             | single | `AIChatAgent`, Workers AI, server / browser-side / approval tools                                                              |
-| `mcp-server`       | single | `createMcpHandler`, `McpServer`                                                                                                |
-| `mcp-client`       | single | `addMcpServer`, `mcp.callTool`, `onMcpUpdate`                                                                                  |
-| `workflow`         | single | `runWorkflow`, `AgentWorkflow`, `waitForApproval`                                                                              |
-| `browser`          | single | Browser Run quick actions, `createQuickActionTools`                                                                            |
-| `email`            | single | `onEmail`, `routeAgentEmail`, `replyToEmail` (simulated mail from the dashboard)                                               |
-| `rag`              | single | Vectorize, `@cf/baai/bge-m3` embeddings, cited answers                                                                         |
-| `codemode`         | single | `createCodeTool`, `DynamicWorkerExecutor`, `worker_loaders`                                                                    |
-| `think`            | single | `Think`, workspace file tools, `submitMessages`                                                                                |
-| `sub-agents`       | single | `agentTool`, sub-agents, `useAgentToolEvents`, `createFetchTools`                                                              |
-| `voice`            | single | `withVoice`, `WorkersAIFluxSTT`, `WorkersAITTS`, `useVoiceAgent`                                                               |
-| `storage`          | single | agent state and SQLite, D1, KV                                                                                                 |
-| `ai-gateway`       | single | AI Gateway `cacheTtl`, `aiGatewayLogId`, `getLog`                                                                              |
-| `research`         | combo  | chat + browser + approval + `scheduleEvery`                                                                                    |
-| `inbox`            | combo  | email + Vectorize + Workers AI                                                                                                 |
-| `tool-hub`         | combo  | MCP server + Browser Run + Vectorize                                                                                           |
-| `queue-fiber`      | single | `queue`, `dequeue`, `getQueue`, `startFiber`, `stash`, `onFiberRecovered`, `cancelFiber`                                       |
-| `observability`    | single | `observability` sink, `genericObservability`, `broadcast`, Workers Logs                                                        |
-| `mcp-oauth`        | single | `OAuthProvider` (`@cloudflare/workers-oauth-provider`), `createMcpHandler`, `getMcpAuthContext`, KV                            |
-| `mcp-elicitation`  | single | `inputRequired`, `inputResponse`, `acceptedContent`, `createRequestStateCodec`                                                 |
-| `x402`             | single | `withX402`, `paidTool` (Base Sepolia testnet, no wallet)                                                                       |
-| `push`             | single | `web-push` (VAPID), `this.schedule`, `this.sql`, service worker                                                                |
-| `github-webhook`   | single | `getAgentByName`, HMAC-SHA256 signature check, `this.sql`                                                                      |
-| `webmcp`           | single | `registerWebMcp` (`agents/experimental/webmcp`), `modelContext.registerTool` (page only, uses `mcp-server`)                    |
-| `channels`         | single | `ChannelGateway`, `web()`, `Channels.forHarness`, `WebChannel`, `ThinkHarness`, `Lifecycle`, `WebChannelClient` (experimental) |
-| `structured-input` | single | `AIChatAgent`, tools without `execute`, `addToolOutput`                                                                        |
-| `dynamic-tools`    | single | `useAgentChat({ tools })`, `createToolsFromClientSchemas`, `onToolCall`                                                        |
-| `mcp-rpc`          | single | `addMcpServer(name, binding, { props })`, `McpAgent`, RPC transport                                                            |
-| `capnweb`          | single | `useAgent({ transport: "capnweb" })`, `WebSockets` (`agents/websockets`), `RpcTarget`                                          |
-| `cross-domain`     | single | `routeAgentRequest(..., { cors: true })`, `useAgent({ host })` (runs only with `pnpm dev`)                                     |
-| `lifecycle`        | single | `Lifecycle` on a plain `DurableObject`, `Sessions` (branches, FTS5 search), `Streams` (`sseResponse`, cursor replay)           |
-| `skills`           | single | `Think`, `getSkills`, `skills.manifest` with `resources`, `activate_skill`, `read_skill_resource`                              |
-| `readonly`         | single | `shouldConnectionBeReadonly`, `setConnectionReadonly`, `isConnectionReadonly`, `onStateUpdateError`                            |
-| `pi-harness`       | single | `PiHarness`, `Lifecycle`, `createAI` (`agents/models/pi-ai`), `@cloudflare/computer` Workspace, `glm-4.7-flash`                |
+| Sample             | Kind   | Building blocks                                                                                                                              |
+| ------------------ | ------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `state-counter`    | single | Agent class, `setState`, `@callable`, `this.sql`                                                                                             |
+| `scheduler`        | single | `schedule` (delay, date, cron), `scheduleEvery`, `listSchedules`, `cancelSchedule`                                                           |
+| `chat`             | single | `AIChatAgent`, Workers AI, server / browser-side / approval tools                                                                            |
+| `mcp-server`       | single | `createMcpHandler`, `McpServer`                                                                                                              |
+| `mcp-client`       | single | `addMcpServer`, `mcp.callTool`, `onMcpUpdate`                                                                                                |
+| `workflow`         | single | `runWorkflow`, `AgentWorkflow`, `waitForApproval`                                                                                            |
+| `browser`          | single | Browser Run quick actions, `createQuickActionTools`                                                                                          |
+| `email`            | single | `onEmail`, `routeAgentEmail`, `replyToEmail` (simulated mail from the demo page)                                                             |
+| `rag`              | single | Vectorize, `@cf/baai/bge-m3` embeddings, cited answers                                                                                       |
+| `codemode`         | single | `createCodeTool`, `DynamicWorkerExecutor`, `worker_loaders`                                                                                  |
+| `think`            | single | `Think`, workspace file tools, `submitMessages`                                                                                              |
+| `sub-agents`       | single | `agentTool`, sub-agents, `useAgentToolEvents`, `createFetchTools`                                                                            |
+| `voice`            | single | `withVoice`, `WorkersAIFluxSTT`, `WorkersAITTS`, `useVoiceAgent`                                                                             |
+| `storage`          | single | agent state and SQLite, D1, KV                                                                                                               |
+| `ai-gateway`       | single | AI Gateway `cacheTtl`, `aiGatewayLogId`, `getLog`                                                                                            |
+| `research`         | combo  | chat + browser + approval + `scheduleEvery`                                                                                                  |
+| `inbox`            | combo  | email + Vectorize + Workers AI                                                                                                               |
+| `tool-hub`         | combo  | MCP server + Browser Run + Vectorize                                                                                                         |
+| `queue-fiber`      | single | `queue`, `dequeue`, `getQueue`, `startFiber`, `stash`, `onFiberRecovered`, `cancelFiber`                                                     |
+| `observability`    | single | `observability` sink, `genericObservability`, `broadcast`, Workers Logs                                                                      |
+| `mcp-oauth`        | single | `OAuthAuthorizationServer`, `OAuthResourceServer` (`@cloudflare/workers-oauth-provider`), `createMcpHandler`, KV (runs only with `pnpm dev`) |
+| `mcp-elicitation`  | single | `inputRequired`, `inputResponse`, `acceptedContent`, `createRequestStateCodec`                                                               |
+| `x402`             | single | `withX402`, `paidTool` (Base Sepolia testnet, no wallet)                                                                                     |
+| `push`             | single | `web-push` (VAPID), `this.schedule`, `this.sql`, service worker                                                                              |
+| `github-webhook`   | single | `getAgentByName`, HMAC-SHA256 signature check, `this.sql`                                                                                    |
+| `webmcp`           | single | `registerWebMcp` (`agents/experimental/webmcp`), `modelContext.registerTool` (page only, uses `mcp-server`)                                  |
+| `channels`         | single | `ChannelGateway`, `web()`, `Channels.forHarness`, `WebChannel`, `ThinkHarness`, `Lifecycle`, `WebChannelClient` (experimental)               |
+| `structured-input` | single | `AIChatAgent`, tools without `execute`, `addToolOutput`                                                                                      |
+| `dynamic-tools`    | single | `useAgentChat({ tools })`, `createToolsFromClientSchemas`, `onToolCall`                                                                      |
+| `mcp-rpc`          | single | `addMcpServer(name, binding, { props })`, `McpAgent`, RPC transport                                                                          |
+| `capnweb`          | single | `useAgent({ transport: "capnweb" })`, `WebSockets` (`agents/websockets`), `RpcTarget`                                                        |
+| `cross-domain`     | single | `routeAgentRequest(..., { cors: true })`, `useAgent({ host })` (runs only with `pnpm dev`)                                                   |
+| `lifecycle`        | single | `Lifecycle` on a plain `DurableObject`, `Sessions` (branches, FTS5 search), `Streams` (`sseResponse`, cursor replay)                         |
+| `skills`           | single | `Think`, `getSkills`, `skills.manifest` with `resources`, `activate_skill`, `read_skill_resource`                                            |
+| `readonly`         | single | `shouldConnectionBeReadonly`, `setConnectionReadonly`, `isConnectionReadonly`, `onStateUpdateError`                                          |
+| `pi-harness`       | single | `PiHarness`, `Lifecycle`, `createAI` (`agents/models/pi-ai`), `@cloudflare/computer` Workspace, `glm-4.7-flash`                              |
 
 ## Left out
 
