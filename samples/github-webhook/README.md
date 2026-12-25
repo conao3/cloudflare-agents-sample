@@ -1,6 +1,6 @@
 # github-webhook
 
-The site forwards `POST /tools/cloudflare-agents/webhooks/github` to this Worker, which sees `/webhooks/github`. The Worker verifies `X-Hub-Signature-256` (HMAC-SHA256 with WebCrypto, compared with `crypto.subtle.timingSafeEqual`), answers 401 for a wrong signature and 500 when `GITHUB_WEBHOOK_SECRET` is not set, then picks the agent for the repository with `getAgentByName(env.RepoAgent, "<owner>-<repo>")` in lower case and calls its `receive` method over RPC.
+The site forwards `POST /tools/cloudflare-agents/webhooks/github` to this Worker, which sees `/webhooks/github`. The Worker verifies `X-Hub-Signature-256` (HMAC-SHA256 with WebCrypto, compared with `crypto.subtle.timingSafeEqual`), answers 401 for a wrong signature, 400 for a body that is not a JSON event of a repository, and 500 when `GITHUB_WEBHOOK_SECRET` is not set, then picks the agent for the repository with `getAgentByName(env.RepoAgent, "<owner>-<repo>")` in lower case and calls its `receive` method over RPC.
 
 `RepoAgent` keeps the newest 100 events in `this.sql` and puts the repository stats (stars, forks, open issues) and the last update in state, so the [live demo](https://s.conao3.com/tools/cloudflare-agents/samples/github-webhook/) updates as events arrive. It summarizes `ping`, `push`, `pull_request`, `issues`, `issue_comment`, `star`, `fork`, `release`, and `watch`; other events are stored with their name and action.
 

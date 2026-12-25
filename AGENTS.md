@@ -1,7 +1,9 @@
 # AGENTS.md
 
 - Every command runs inside `nix develop`. Use the `wrangler` from the devShell; the npm build of `workerd` does not start on NixOS. Do not add `wrangler` to any `package.json`.
-- `vp run check` runs format, lint, type check, and tests. `vp run build` writes `apps/site/dist/` and checks every page of it. CI runs both.
+- `vp run check` runs format, lint, type check, and tests. `vp run build` writes `apps/site/dist/` and checks every page of it. `scripts/workers.sh bundle` bundles every Worker without uploading it, and needs the build first. CI runs all three and `treefmt --ci`.
+- Tests run in plain Node, so code to test goes into a module that imports neither `agents` nor `cloudflare:workers`.
+- Arguments of a `@callable` method and request bodies come from any client: check them before they reach state, SQL, or a binding.
 - One Worker per sample under `samples/<name>/` (single building block) or `combos/<name>/` (several together), named `cfas-<name>` with `workers_dev: false`. Follow "Adding a sample" in `README.md` to wire it into the site.
 - `apps/site/` is one Worker (`cloudflare-agents-tools`) at `https://s.conao3.com/tools/cloudflare-agents/`: static pages, the demos on them, and the forwarding to the samples. "Layout" in `README.md` describes the routing.
 - `BASE` in `apps/site/src/samples.ts` is the path of the site. In `apps/site/web/`, build every URL with the helpers of `web/base.ts` and pass `prefix: agentsPrefix` to `useAgent`.

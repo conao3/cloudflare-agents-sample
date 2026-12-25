@@ -1,4 +1,5 @@
 import { Agent, callable, routeAgentRequest } from "agents"
+import { checkEntry, checkNote } from "./input.ts"
 import type { GuestbookEntry, KvEntry, StorageState } from "./types.ts"
 
 const kvPrefix = "note:"
@@ -21,6 +22,7 @@ export class StorageAgent extends Agent<Env, StorageState> {
 
   @callable()
   async sign(author: string, message: string): Promise<GuestbookEntry[]> {
+    checkEntry(author, message)
     await this.env.DB.prepare(
       "insert into guestbook (author, message, created_at) values (?, ?, ?)",
     )
@@ -39,9 +41,10 @@ export class StorageAgent extends Agent<Env, StorageState> {
 
   @callable()
   async putNote(key: string, value: string, ttlSeconds: number): Promise<void> {
+    const expirationTtl = checkNote(key, value, ttlSeconds)
     await this.env.KV.put(`${kvPrefix}${key}`, value, {
-      expirationTtl: Math.max(60, ttlSeconds),
-      metadata: { expiresAt: Date.now() + Math.max(60, ttlSeconds) * 1000 },
+      expirationTtl,
+      metadata: { expiresAt: Date.now() + expirationTtl * 1000 },
     })
   }
 

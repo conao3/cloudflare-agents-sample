@@ -1,5 +1,6 @@
 import { Agent, callable, routeAgentRequest } from "agents"
 import { sendNotification, WebPushError } from "web-push"
+import { checkReminder, checkSubscription, serviceOf } from "./input.ts"
 import type { Delivery, PushState, PushSubscriptionJson, Reminder, SendResult } from "./types.ts"
 
 type SubscriptionRow = { endpoint: string; p256dh: string; auth: string }
@@ -57,14 +58,15 @@ export class PushAgent extends Agent<Env, PushState> {
 
   @callable()
   subscribe(subscription: PushSubscriptionJson): number {
+    const { endpoint, keys } = checkSubscription(subscription)
     const now = new Date().toISOString()
     this.ctx.storage.sql.exec(
       `insert into subscriptions (endpoint, p256dh, auth, created_at)
       values (?, ?, ?, ?)
       on conflict (endpoint) do update set p256dh = excluded.p256dh, auth = excluded.auth`,
-      subscription.endpoint,
-      subscription.keys.p256dh,
-      subscription.keys.auth,
+      endpoint,
+      keys.p256dh,
+      keys.auth,
       now,
     )
     return this.refresh()
@@ -83,6 +85,8 @@ export class PushAgent extends Agent<Env, PushState> {
 
   @callable()
   async createReminder(message: string, delaySeconds: number): Promise<Reminder> {
+    checkReminder(message, delaySeconds)
+    this.vapid()
     const id = crypto.randomUUID()
     const schedule = await this.schedule(delaySeconds, "sendReminder", { id })
     const now = new Date()
@@ -138,17 +142,22 @@ export class PushAgent extends Agent<Env, PushState> {
     await this.pushToAll("Reminder", row.message)
   }
 
-  private async pushToAll(title: string, body: string): Promise<SendResult> {
-    const vapid = {
+  /** The VAPID details, or an error that names the secret that is not set. */
+  private vapid() {
+    return {
       subject: required(this.env.VAPID_SUBJECT, "VAPID_SUBJECT"),
       publicKey: required(this.env.VAPID_PUBLIC_KEY, "VAPID_PUBLIC_KEY"),
       privateKey: required(this.env.VAPID_PRIVATE_KEY, "VAPID_PRIVATE_KEY"),
     }
+  }
+
+  private async pushToAll(title: string, body: string): Promise<SendResult> {
+    const vapid = this.vapid()
     const subscriptions = this.sql<SubscriptionRow>`select endpoint, p256dh, auth from subscriptions`
     const payload = JSON.stringify({ title, body, tag: crypto.randomUUID() })
     const deliveries = await Promise.all(
       subscriptions.map(async (sub): Promise<Delivery> => {
-        const service = new URL(sub.endpoint).host
+        const service = serviceOf(sub.endpoint)
         try {
           const response = await sendNotification(
             { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },

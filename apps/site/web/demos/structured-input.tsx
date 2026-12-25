@@ -83,7 +83,7 @@ const RatingForm = ({
   answer: (output: unknown) => void
 }) => {
   const min = input.min ?? 1
-  const max = Math.min(input.max ?? 5, min + 9)
+  const max = Math.min(Math.max(input.max ?? 5, min), min + 9)
   const values = Array.from({ length: max - min + 1 }, (_, i) => min + i)
   return (
     <Form title={input.question}>

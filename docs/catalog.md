@@ -1,6 +1,6 @@
 # Catalog
 
-What the Cloudflare Agents platform offers, and the samples planned for this repository.
+What the Cloudflare Agents platform offers, and which parts the samples of this repository cover.
 
 Sources: <https://agents.cloudflare.com/>, <https://developers.cloudflare.com/agents/>, <https://developers.cloudflare.com/agents/llms.txt>, <https://github.com/cloudflare/agents>, <https://github.com/cloudflare/agents-starter>.
 
@@ -8,36 +8,36 @@ Sources: <https://agents.cloudflare.com/>, <https://developers.cloudflare.com/ag
 
 An agent is a Durable Object: one addressable instance per name (`/agents/<class>/<name>`), with its own SQLite, state, WebSocket connections, and alarms. It sleeps when idle (no duration billing while hibernating) and wakes on an HTTP request, a WebSocket message, an email, or a scheduled task.
 
-Packages: `agents` (core, 0.36.x), `@cloudflare/ai-chat` (`AIChatAgent`, 0.12.x), `@cloudflare/think` (0.25.x), `@cloudflare/codemode`, `@cloudflare/computer` (Workspace), `hono-agents`. The Pi harness uses `@earendil-works/pi-durable`, `pi-ai`, `pi-schema`, and `chord` (optional peer dependencies of `agents`, `~1.9.0`).
+Packages: `agents` (core, 0.37.x), `@cloudflare/ai-chat` (`AIChatAgent`, 0.13.x), `@cloudflare/think` (0.26.x), `@cloudflare/codemode`, `@cloudflare/computer` (Workspace), `hono-agents`. The Pi harness uses `@earendil-works/pi-durable`, `pi-ai`, `pi-schema`, and `chord` (optional peer dependencies of `agents`, `~1.10.0`).
 
 ## Building blocks
 
-| Block | What it does | Main API |
-| ---------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Agent class | Durable Object with lifecycle hooks | `Agent<Env, State>`, `onStart` / `onRequest` / `onConnect` / `onMessage` / `onEmail`, `routeAgentRequest(request, env)`, `getAgentByName()` |
-| State | JSON state synced to every connected client | `initialState`, `this.setState()`, `onStateChanged()`; client `useAgent` (`agents/react`), `AgentClient` |
-| SQL | Embedded SQLite per agent | ``this.sql`select ...` `` |
-| RPC | Methods callable from the client over WebSocket | `@callable()`, `agent.stub.<method>()`, `agent.call()`, `this.broadcast()` |
-| Scheduling | Delayed, dated, cron, and interval tasks | `this.schedule(when, "method", payload)`, `scheduleEvery()`, `listSchedules()` |
-| AI chat | Streaming chat with persisted history, tools, human-in-the-loop approval | `AIChatAgent.onChatMessage()`, `useAgentChat` |
-| Models | Workers AI (no API key) or other providers through AI Gateway | `env.AI.run(model, ...)`, `createAI` (`agents/models/ai-sdk`) |
-| Harnesses | Ready-made durable agent loops | `PiHarness` (`agents/harness/pi`, beta), OpenCode, `Think` |
-| Lifecycle | Composable Durable Object runtime for a plain `DurableObject`: startup, job queue, capabilities | `Lifecycle.install(this).use(...)` (`agents/lifecycle`, stable), `Sessions` (`agents/sessions`), `Streams` (`agents/streams`) |
-| Agent Skills | Instructions and files the model loads only when a task matches | `getSkills()`, `skills.manifest` / `workspace` / `r2` (`agents/skills`), `activate_skill`, `read_skill_resource` |
-| Readonly connections | Clients that receive state but cannot write it | `shouldConnectionBeReadonly`, `setConnectionReadonly`, `isConnectionReadonly` |
-| MCP server | Expose tools to Claude Code and other MCP clients | `createMcpHandler` (stateless). `McpAgent` is deprecated |
-| MCP client | Let the agent use remote MCP servers | `this.addMcpServer()`, `this.mcp.getAITools()` |
-| Workflows | Durable multi-step jobs with retries and approval waits | `this.runWorkflow()`, `waitForApproval()` |
-| Sub-agents / agents as tools | One agent delegating to another | `subAgent()`, `runAgentTool()` |
-| Queue / fibers | Background work that survives eviction | `queue()`, `runFiber()`, `keepAlive()` |
-| Email | Receive mail through Email Routing and reply | `onEmail()`, `replyToEmail()` |
-| Voice | Speech-to-text and text-to-speech over WebSocket | `useVoiceAgent`, `VoiceClient` |
-| Browser Run | Headless Chrome: page reading, screenshots | `agents/browser` |
-| Sandbox / Workspace | Linux sandbox for shell and scripts, durable filesystem | Sandbox SDK (Containers), `@cloudflare/computer` (the filesystem lives in the Durable Object; `exec` needs a Container or a Dynamic Worker) |
-| Code Mode | The model writes TypeScript that calls your tools instead of single tool calls | `createCodeTool()`, `@cloudflare/codemode` |
-| Search / RAG | Vector search and managed RAG | Vectorize, AI Search |
-| Payments | Charge per tool call, or pay from the agent | x402 (`paidTool`, `withX402Client`), MPP |
-| Channels | One agent served to web, email, Slack, and Telegram surfaces | `ChannelGateway`, `Channels.forHarness`, `web()` / `slack()` / `telegram()` (`agents/experimental/channels`) |
+| Block                        | What it does                                                                                    | Main API                                                                                                                                    |
+| ---------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Agent class                  | Durable Object with lifecycle hooks                                                             | `Agent<Env, State>`, `onStart` / `onRequest` / `onConnect` / `onMessage` / `onEmail`, `routeAgentRequest(request, env)`, `getAgentByName()` |
+| State                        | JSON state synced to every connected client                                                     | `initialState`, `this.setState()`, `onStateChanged()`; client `useAgent` (`agents/react`), `AgentClient`                                    |
+| SQL                          | Embedded SQLite per agent                                                                       | ``this.sql`select ...` ``                                                                                                                   |
+| RPC                          | Methods callable from the client over WebSocket                                                 | `@callable()`, `agent.stub.<method>()`, `agent.call()`, `this.broadcast()`                                                                  |
+| Scheduling                   | Delayed, dated, cron, and interval tasks                                                        | `this.schedule(when, "method", payload)`, `scheduleEvery()`, `listSchedules()`                                                              |
+| AI chat                      | Streaming chat with persisted history, tools, human-in-the-loop approval                        | `AIChatAgent.onChatMessage()`, `useAgentChat`                                                                                               |
+| Models                       | Workers AI (no API key) or other providers through AI Gateway                                   | `env.AI.run(model, ...)`, `createAI` (`agents/models/ai-sdk`)                                                                               |
+| Harnesses                    | Ready-made durable agent loops                                                                  | `PiHarness` (`agents/harness/pi`, beta), OpenCode, `Think`                                                                                  |
+| Lifecycle                    | Composable Durable Object runtime for a plain `DurableObject`: startup, job queue, capabilities | `Lifecycle.install(this).use(...)` (`agents/lifecycle`, stable), `Sessions` (`agents/sessions`), `Streams` (`agents/streams`)               |
+| Agent Skills                 | Instructions and files the model loads only when a task matches                                 | `getSkills()`, `skills.manifest` / `workspace` / `r2` (`agents/skills`), `activate_skill`, `read_skill_resource`                            |
+| Readonly connections         | Clients that receive state but cannot write it                                                  | `shouldConnectionBeReadonly`, `setConnectionReadonly`, `isConnectionReadonly`                                                               |
+| MCP server                   | Expose tools to Claude Code and other MCP clients                                               | `createMcpHandler` (stateless). `McpAgent` is deprecated                                                                                    |
+| MCP client                   | Let the agent use remote MCP servers                                                            | `this.addMcpServer()`, `this.mcp.getAITools()`                                                                                              |
+| Workflows                    | Durable multi-step jobs with retries and approval waits                                         | `this.runWorkflow()`, `waitForApproval()`                                                                                                   |
+| Sub-agents / agents as tools | One agent delegating to another                                                                 | `subAgent()`, `runAgentTool()`                                                                                                              |
+| Queue / fibers               | Background work that survives eviction                                                          | `queue()`, `runFiber()`, `keepAlive()`                                                                                                      |
+| Email                        | Receive mail through Email Routing and reply                                                    | `onEmail()`, `replyToEmail()`                                                                                                               |
+| Voice                        | Speech-to-text and text-to-speech over WebSocket                                                | `useVoiceAgent`, `VoiceClient`                                                                                                              |
+| Browser Run                  | Headless Chrome: page reading, screenshots                                                      | `agents/browser`                                                                                                                            |
+| Sandbox / Workspace          | Linux sandbox for shell and scripts, durable filesystem                                         | Sandbox SDK (Containers), `@cloudflare/computer` (the filesystem lives in the Durable Object; `exec` needs a Container or a Dynamic Worker) |
+| Code Mode                    | The model writes TypeScript that calls your tools instead of single tool calls                  | `createCodeTool()`, `@cloudflare/codemode`                                                                                                  |
+| Search / RAG                 | Vector search and managed RAG                                                                   | Vectorize, AI Search                                                                                                                        |
+| Payments                     | Charge per tool call, or pay from the agent                                                     | x402 (`paidTool`, `withX402Client`), MPP                                                                                                    |
+| Channels                     | One agent served to web, email, Slack, and Telegram surfaces                                    | `ChannelGateway`, `Channels.forHarness`, `web()` / `slack()` / `telegram()` (`agents/experimental/channels`)                                |
 
 ## Free plan limits relevant to the samples
 

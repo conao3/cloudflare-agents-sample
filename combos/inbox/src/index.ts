@@ -3,6 +3,7 @@ import { createCatchAllEmailResolver, type AgentEmail } from "agents/email"
 import { generateText } from "ai"
 import PostalMime from "postal-mime"
 import { createWorkersAI } from "workers-ai-provider"
+import { checkMail } from "./simulated.ts"
 import {
   inboxAddress,
   inboxName,
@@ -48,6 +49,7 @@ export class InboxAgent extends Agent<Env, InboxState> {
 
   @callable()
   async simulate(from: string, subject: string, text: string) {
+    checkMail(from, subject, text)
     const messageId = `<${crypto.randomUUID()}@cfas.example>`
     const raw = new TextEncoder().encode(
       [

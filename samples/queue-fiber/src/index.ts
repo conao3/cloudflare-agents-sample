@@ -6,6 +6,7 @@ import {
   type FiberRecoveryContext,
 } from "agents"
 import * as z from "zod"
+import { addJobs, isActive, nextJobNumber } from "./jobs.ts"
 import {
   countStepMs,
   countSteps,
@@ -37,7 +38,6 @@ const checkpointSchema = z.object({
 })
 
 const fiberName = "count"
-const jobLimit = 30
 const recoveryLimit = 5
 const jobMs = 2000
 
@@ -60,10 +60,10 @@ export class QueueFiberAgent extends Agent<Env, QueueFiberState> {
     const n = z.number().int().min(1).max(10).parse(count)
     const mode = z.enum(failureModes).parse(failure)
     const now = new Date().toISOString()
-    const start = this.state.jobs.length
+    const start = nextJobNumber(this.state.jobs)
     const jobs: Job[] = Array.from({ length: n }, (_, i) => ({
       id: crypto.randomUUID(),
-      label: `Job ${start + i + 1}`,
+      label: `Job ${start + i}`,
       failure: mode,
       status: "pending",
       attempts: 0,
@@ -71,7 +71,7 @@ export class QueueFiberAgent extends Agent<Env, QueueFiberState> {
       queuedAt: now,
       updatedAt: now,
     }))
-    this.setState({ ...this.state, jobs: [...this.state.jobs, ...jobs].slice(-jobLimit) })
+    this.setState({ ...this.state, jobs: addJobs(this.state.jobs, jobs) })
     for (const job of jobs) {
       await this.queue("runJob", { jobId: job.id } satisfies JobPayload, { id: job.id })
     }
@@ -138,7 +138,7 @@ export class QueueFiberAgent extends Agent<Env, QueueFiberState> {
   clearJobs() {
     this.setState({
       ...this.state,
-      jobs: this.state.jobs.filter((job) => job.status !== "done" && job.status !== "failed"),
+      jobs: this.state.jobs.filter(isActive),
     })
   }
 

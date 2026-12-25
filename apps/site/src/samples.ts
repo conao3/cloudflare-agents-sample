@@ -333,7 +333,7 @@ export const samples = [
     title: "GitHub webhook",
     summary:
       "A Worker that verifies GitHub webhook signatures and hands each event to an agent per repository, which keeps stats and an event feed.",
-    blocks: ["onRequest", "getAgentByName", "HMAC-SHA256", "this.sql"],
+    blocks: ["getAgentByName", "HMAC-SHA256", "this.sql"],
     cost: "Free",
     binding: "GITHUB_WEBHOOK",
     agents: ["repo-agent"],

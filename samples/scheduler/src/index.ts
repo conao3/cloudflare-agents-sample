@@ -1,4 +1,5 @@
 import { Agent, callable, routeAgentRequest } from "agents"
+import { checkRequest } from "./request.ts"
 import type { FiredTask, SchedulerState, ScheduleRequest } from "./types.ts"
 
 const firedLimit = 30
@@ -8,12 +9,11 @@ export class SchedulerAgent extends Agent<Env, SchedulerState> {
 
   @callable()
   async add(request: ScheduleRequest) {
-    if (request.kind === "delayed") return this.schedule(request.seconds, "fire", request.message)
-    if (request.kind === "scheduled")
-      return this.schedule(new Date(request.at), "fire", request.message)
-    if (request.kind === "cron")
-      return this.schedule(request.cron, "fire", request.message, { idempotent: false })
-    return this.scheduleEvery(request.seconds, "fire", request.message)
+    const r = checkRequest(request)
+    if (r.kind === "delayed") return this.schedule(r.seconds, "fire", r.message)
+    if (r.kind === "scheduled") return this.schedule(new Date(r.at), "fire", r.message)
+    if (r.kind === "cron") return this.schedule(r.cron, "fire", r.message, { idempotent: false })
+    return this.scheduleEvery(r.seconds, "fire", r.message)
   }
 
   @callable()

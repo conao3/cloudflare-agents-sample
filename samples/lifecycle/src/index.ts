@@ -3,6 +3,7 @@ import { routeAgentRequest } from "agents"
 import { Lifecycle } from "agents/lifecycle"
 import { Sessions, type SessionMessage } from "agents/sessions"
 import { sseResponse, Streams } from "agents/streams"
+import { readMessage, textLimit } from "./message.ts"
 import {
   tickerWords,
   type HistoryView,
@@ -73,18 +74,13 @@ export class LifecycleObject extends DurableObject<Env> {
     }
 
     if (method === "POST" && action === "messages") {
-      const body = await request.json<{
-        text?: unknown
-        role?: unknown
-        parentId?: unknown
-      }>()
-      if (typeof body.text !== "string" || body.text.trim() === "" || body.text.length > 2000) {
-        return Response.json({ error: "text must be 1-2000 characters" }, { status: 400 })
+      const message = readMessage(await request.text())
+      if (message === null) {
+        return Response.json({ error: `text must be 1-${textLimit} characters` }, { status: 400 })
       }
-      const role = body.role === "assistant" ? "assistant" : "user"
-      const parentId = typeof body.parentId === "string" ? body.parentId : undefined
+      const { text, role, parentId } = message
       const result = await this.session.appendMessage(
-        { id: crypto.randomUUID(), role, parts: [{ type: "text", text: body.text }] },
+        { id: crypto.randomUUID(), role, parts: [{ type: "text", text }] },
         parentId === undefined ? { source: "client" } : { parentId, source: "client" },
       )
       return Response.json({ id: result.message.id })

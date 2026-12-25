@@ -7,6 +7,6 @@ The Agents SDK Pi Quick Start on the Workers Free plan: one `PiAgent` per name (
 - `Workspace` from `@cloudflare/computer` with no execution backend: a filesystem stored in the same Durable Object (no Containers, no Dynamic Workers). `createPiTools({ workspace })` gives the model `ls`, `read`, `write`, `edit`, `find`, `grep`, and `delete`, registered as a Pi extension.
 - `POST .../prompt` calls `harness.submit()`, which returns once Pi has saved the input. The page polls `GET .../view` for `harness.messages()`, `pending()`, and the files.
 
-The Pi packages (`@earendil-works/pi-durable`, `pi-ai`, `pi-schema`, `chord`) are optional peer dependencies of `agents` at `~1.9.0`.
+The Pi packages (`@earendil-works/pi-durable`, `pi-ai`, `pi-schema`, `chord`) are optional peer dependencies of `agents` at `~1.10.0`.
 
 Try it in the [live demo](https://s.conao3.com/tools/cloudflare-agents/samples/pi-harness/).

@@ -100,7 +100,7 @@ export const QueueFiberPage = () => {
         : undefined
   const tally = (status: Job["status"]) => jobs.filter((j) => j.status === status).length
   const pending = tally("pending")
-  const finished = tally("done") + tally("failed")
+  const finished = tally("done") + tally("failed") + tally("removed")
   const running = count?.status === "running"
   const percent = count === null ? 0 : Math.round((count.step / count.total) * 100)
 

@@ -1,4 +1,5 @@
 import { Agent, callable, routeAgentRequest } from "agents"
+import { checkLimit, nextCount, readCount } from "./input.ts"
 import type { CounterState, HistoryRow } from "./types.ts"
 
 export class CounterAgent extends Agent<Env, CounterState> {
@@ -15,7 +16,7 @@ export class CounterAgent extends Agent<Env, CounterState> {
 
   @callable()
   add(delta: number): number {
-    const count = this.state.count + delta
+    const count = nextCount(this.state.count, delta)
     const at = new Date().toISOString()
     this.ctx.storage.sql.exec(
       "insert into history (delta, count, at) values (?, ?, ?)",
@@ -29,12 +30,12 @@ export class CounterAgent extends Agent<Env, CounterState> {
 
   @callable()
   reset(): number {
-    return this.add(-this.state.count)
+    return this.add(-readCount(this.state.count))
   }
 
   @callable()
   history(limit: number): HistoryRow[] {
-    return this.sql<HistoryRow>`select id, delta, count, at from history order by id desc limit ${limit}`
+    return this.sql<HistoryRow>`select id, delta, count, at from history order by id desc limit ${checkLimit(limit)}`
   }
 }
 

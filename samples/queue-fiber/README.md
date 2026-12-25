@@ -4,7 +4,7 @@
 
 ## Task queue
 
-`enqueue` calls `this.queue("runJob", { jobId }, { id: jobId })` once per job. Each item is a row in SQLite before `queue()` resolves; the alarm loop runs the items one at a time in order and calls `runJob(payload, item)`. Each job waits about 2 s and records its status and attempt count in state. A job set to fail throws, and the queue retries it with backoff (default `{ maxAttempts: 3, baseDelayMs: 100, maxDelayMs: 3000 }`). After the last attempt the item is dropped and `onError` marks the job failed. `dequeue(id)` and `dequeueAll()` remove pending items, and `getQueue(id)` tells the page which jobs are still in the queue.
+`enqueue` calls `this.queue("runJob", { jobId }, { id: jobId })` once per job. Each item is a row in SQLite before `queue()` resolves; the alarm loop runs the items one at a time in order and calls `runJob(payload, item)`. Each job waits about 2 s and records its status and attempt count in state. A job set to fail throws, and the queue retries it with backoff (default `{ maxAttempts: 3, baseDelayMs: 100, maxDelayMs: 3000 }`). After the last attempt the item is dropped and `onError` marks the job failed. `dequeue(id)` and `dequeueAll()` remove pending items, and `getQueue(id)` tells the page which jobs are still in the queue. State holds up to 30 jobs: `enqueue` drops the oldest finished ones to make room and refuses more when 30 jobs are waiting.
 
 ## Durable fiber
 

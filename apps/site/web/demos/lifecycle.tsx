@@ -69,6 +69,29 @@ const Session = ({ name }: { name: string }) => {
     }
   }
 
+  const search = async () => {
+    if (query.trim() === "") return
+    setError(null)
+    try {
+      const url = `${base(name)}/search?q=${encodeURIComponent(query)}`
+      setHits(await getJson(url, z.array(searchHit)))
+    } catch (e) {
+      setError(String(e))
+    }
+  }
+
+  const clear = async () => {
+    setError(null)
+    try {
+      await postJson(`${base(name)}/clear`, {})
+      setLeaf(null)
+      setHits(null)
+      await load(null)
+    } catch (e) {
+      setError(String(e))
+    }
+  }
+
   return (
     <Card title="Sessions: a message tree">
       <ol className="mb-3 flex flex-col gap-1 text-base">
@@ -133,13 +156,7 @@ const Session = ({ name }: { name: string }) => {
         </Button>
         <Button
           tone="danger"
-          onClick={() => {
-            void postJson(`${base(name)}/clear`, {}).then(() => {
-              setLeaf(null)
-              setHits(null)
-              return load(null)
-            })
-          }}
+          onClick={() => void clear()}
           disabled={view.messages.length === 0}
           disabledReason="Nothing to clear"
         >
@@ -150,10 +167,7 @@ const Session = ({ name }: { name: string }) => {
         className="flex gap-2"
         onSubmit={(e) => {
           e.preventDefault()
-          void getJson(
-            `${base(name)}/search?q=${encodeURIComponent(query)}`,
-            z.array(searchHit),
-          ).then(setHits)
+          void search()
         }}
       >
         <input
@@ -164,12 +178,7 @@ const Session = ({ name }: { name: string }) => {
         />
         <Button
           tone="secondary"
-          onClick={() =>
-            void getJson(
-              `${base(name)}/search?q=${encodeURIComponent(query)}`,
-              z.array(searchHit),
-            ).then(setHits)
-          }
+          onClick={() => void search()}
           disabled={query.trim() === ""}
           disabledReason="Type a word"
         >
@@ -346,7 +355,7 @@ export const LifecyclePage = () => {
           className="mb-2 flex items-end gap-2"
           onSubmit={(e) => {
             e.preventDefault()
-            setName(draft.trim())
+            if (draft.trim() !== "") setName(draft.trim())
           }}
         >
           <Field label="Name (each name is a separate Durable Object)">

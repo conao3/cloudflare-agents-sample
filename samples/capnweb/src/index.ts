@@ -2,6 +2,7 @@ import { DurableObject, RpcTarget } from "cloudflare:workers"
 import { routeAgentRequest } from "agents"
 import { Lifecycle } from "agents/lifecycle"
 import { isCapnWebTransportUpgrade, WebSockets } from "agents/websockets"
+import { checkAmount, checkTallyName, checkText, checkTransport, readTally } from "./input.ts"
 import type { Transport } from "./types.ts"
 
 type MemberState = { transport: Transport; joinedAt: string }
@@ -25,7 +26,7 @@ class TallyHandle extends RpcTarget {
   }
 
   increment(by: number): number {
-    return this.#room.addToTally(this.#name, by)
+    return this.#room.addToTally(this.#name, checkAmount(by))
   }
 
   value(): number {
@@ -46,13 +47,14 @@ class RoomCallables extends RpcTarget {
   }
 
   say(from: Transport, text: string): number {
+    const said = { from: checkTransport(from), text: checkText(text) }
     const members = this.#room.members().length
-    this.#room.broadcast({ type: "said", from, text, at: new Date().toISOString() })
+    this.#room.broadcast({ type: "said", ...said, at: new Date().toISOString() })
     return members
   }
 
   tally(name: string): TallyHandle {
-    return new TallyHandle(this.#room, name.trim() === "" ? "default" : name.trim())
+    return new TallyHandle(this.#room, checkTallyName(name))
   }
 }
 
@@ -86,7 +88,7 @@ export class CapnwebRoom extends DurableObject<Env> {
   }
 
   tallyValue(name: string): number {
-    return this.ctx.storage.kv.get<number>(`tally:${name}`) ?? 0
+    return readTally(this.ctx.storage.kv.get(`tally:${name}`))
   }
 
   addToTally(name: string, by: number): number {

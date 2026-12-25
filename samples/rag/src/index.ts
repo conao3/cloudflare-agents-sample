@@ -1,26 +1,13 @@
 import { Agent, callable, routeAgentRequest } from "agents"
 import { generateText } from "ai"
 import { createWorkersAI } from "workers-ai-provider"
+import { chunk, clampTopK } from "./chunk.ts"
 import type { Answer, RagDocument, RagState, SearchHit } from "./types.ts"
 
 const embeddingModel = "@cf/baai/bge-m3"
 const chatModel = "@cf/zai-org/glm-4.7-flash"
-const chunkSize = 600
 
 const str = (value: unknown): string => (typeof value === "string" ? value : "")
-
-const chunk = (text: string): string[] =>
-  text
-    .split(/\n\s*\n/)
-    .map((p) => p.trim())
-    .filter(Boolean)
-    .reduce<string[]>((chunks, paragraph) => {
-      const last = chunks.at(-1)
-      if (last !== undefined && last.length + paragraph.length < chunkSize) {
-        return [...chunks.slice(0, -1), `${last}\n\n${paragraph}`]
-      }
-      return [...chunks, paragraph]
-    }, [])
 
 export class RagAgent extends Agent<Env, RagState> {
   override initialState: RagState = { documents: [] }
@@ -29,6 +16,7 @@ export class RagAgent extends Agent<Env, RagState> {
   async addDocument(title: string, text: string): Promise<RagDocument> {
     const id = crypto.randomUUID()
     const chunks = chunk(text)
+    if (chunks.length === 0) throw new Error("The document has no text")
     const vectors = await this.embed(chunks)
     await this.env.VECTORIZE.upsert(
       chunks.map((part, i) => ({
@@ -53,9 +41,10 @@ export class RagAgent extends Agent<Env, RagState> {
 
   @callable()
   async search(query: string, topK = 4): Promise<SearchHit[]> {
+    const limit = clampTopK(topK)
     const [vector] = await this.embed([query])
     const result = await this.env.VECTORIZE.query(vector ?? [], {
-      topK,
+      topK: limit,
       namespace: this.name,
       returnMetadata: "all",
     })

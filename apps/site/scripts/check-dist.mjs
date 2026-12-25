@@ -2,10 +2,11 @@
 import assert from "node:assert/strict"
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { join } from "node:path"
+import { fileURLToPath } from "node:url"
 
 const origin = "https://s.conao3.com"
 const base = "/tools/cloudflare-agents/"
-const dist = new URL("../dist/", import.meta.url).pathname
+const dist = fileURLToPath(new URL("../dist/", import.meta.url))
 const read = (file) => readFileSync(join(dist, file), "utf8")
 const names = readdirSync(dist, { recursive: true, encoding: "utf8" })
 const pages = names.filter((name) => name.endsWith(".html"))

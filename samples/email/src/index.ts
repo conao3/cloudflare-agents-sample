@@ -1,6 +1,7 @@
 import { Agent, callable, routeAgentEmail, routeAgentRequest } from "agents"
 import { createCatchAllEmailResolver, type AgentEmail } from "agents/email"
 import PostalMime from "postal-mime"
+import { checkMail } from "./simulated.ts"
 import { agentAddress, inboxName, type EmailState, type MailEntry } from "./types.ts"
 
 const mailLimit = 30
@@ -56,6 +57,7 @@ export class EmailAgent extends Agent<Env, EmailState> {
 
   @callable()
   async simulate(from: string, subject: string, text: string) {
+    checkMail(from, subject, text)
     const messageId = `<${crypto.randomUUID()}@cfas.example>`
     const raw = new TextEncoder().encode(rawMessage(from, agentAddress, subject, messageId, text))
     const email: AgentEmail = {

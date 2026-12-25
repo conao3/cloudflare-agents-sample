@@ -1,6 +1,7 @@
 import { Agent, callable, routeAgentRequest } from "agents"
 import { AgentWorkflow, type AgentWorkflowEvent, type AgentWorkflowStep } from "agents/workflows"
 import * as z from "zod"
+import { checkTitle } from "./input.ts"
 import type { Progress, Run, WorkflowState } from "./types.ts"
 
 const progressSchema = z.object({
@@ -19,11 +20,12 @@ export class WorkflowAgent extends Agent<Env, WorkflowState> {
 
   @callable()
   async start(title: string): Promise<string> {
-    const id = await this.runWorkflow("APPROVAL_WORKFLOW", { title } satisfies Params)
+    const params: Params = { title: checkTitle(title) }
+    const id = crypto.randomUUID()
     const now = new Date().toISOString()
     const run: Run = {
       id,
-      title,
+      ...params,
       status: "running",
       step: "queued",
       message: "Queued",
@@ -33,6 +35,12 @@ export class WorkflowAgent extends Agent<Env, WorkflowState> {
       updatedAt: now,
     }
     this.setState({ runs: [run, ...this.state.runs].slice(0, runLimit) })
+    try {
+      await this.runWorkflow("APPROVAL_WORKFLOW", params, { id })
+    } catch (error) {
+      this.setState({ runs: this.state.runs.filter((r) => r.id !== id) })
+      throw error
+    }
     return id
   }
 

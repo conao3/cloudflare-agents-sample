@@ -119,7 +119,7 @@ export const StateCounterPage = () => {
           className="flex items-end gap-2"
           onSubmit={(e) => {
             e.preventDefault()
-            setName(draft.trim())
+            if (draft.trim() !== "") setName(draft.trim())
           }}
         >
           <Field label="Name (each name is a separate Durable Object)">

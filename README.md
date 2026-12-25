@@ -58,7 +58,7 @@ The screenshots in this README show a local `wrangler dev` with sample data.
 | [inbox](combos/inbox)       | email + RAG + Workers AI               |
 | [tool-hub](combos/tool-hub) | MCP server + browser + RAG             |
 
-The samples use `agents` 0.36.x, `@cloudflare/think` 0.25.x, and `@cloudflare/ai-chat` 0.12.x. Models are the free Workers AI ones: the Quick Start defaults (`@cf/deepseek-ai/deepseek-v4.1-flash-1017` and `glm-5.3-flash`) need Workers Paid, so the samples use `@cf/zai-org/glm-4.7-flash`. AI Search is left out: usage beyond its free included usage is billed from 2026-12-01.
+The samples use `agents` 0.37.x, `@cloudflare/think` 0.26.x, and `@cloudflare/ai-chat` 0.13.x. Models are the free Workers AI ones: the Quick Start defaults (`@cf/deepseek-ai/deepseek-v4.1-flash-1017` and `glm-5.3-flash`) need Workers Paid, so the samples use `@cf/zai-org/glm-4.7-flash`. AI Search is left out: usage beyond its free included usage is billed from 2026-12-01.
 
 The platform overview, free-plan limits, and what is left out are in [docs/catalog.md](docs/catalog.md).
 
@@ -77,7 +77,7 @@ combos/<name>/       # one Worker per combined sample
   src/types.ts       # types shared with the demo UI (when the UI needs them)
   wrangler.jsonc
 redirect/            # 301 redirects from cloudflare-agents-sample.conao3.com to the site
-scripts/workers.sh   # dev, deploy, and types over every Worker
+scripts/workers.sh   # dev, bundle, deploy, and types over every Worker
 ```
 
 The site is one Worker, `cloudflare-agents-tools`, mounted at `/tools/cloudflare-agents/`:
@@ -97,10 +97,11 @@ The Worker cuts the mount path off before it forwards a request, so a sample rou
 ```sh
 nix develop
 vp install
-pnpm dev            # build the site and run every Worker on http://localhost:8790/tools/cloudflare-agents/
-vp run check        # format, lint, and type check
-vp run types        # regenerate worker-configuration.d.ts after editing a wrangler.jsonc
-pnpm deploy         # deploy the samples and combos, then the site
+pnpm dev                   # build the site and run every Worker on http://localhost:8790/tools/cloudflare-agents/
+vp run check               # format, lint, type check, and tests
+scripts/workers.sh bundle  # bundle every Worker without uploading it
+vp run types               # regenerate worker-configuration.d.ts after editing a wrangler.jsonc
+pnpm deploy                # deploy the samples and combos, then the site
 ```
 
 `wrangler` comes from the Nix devShell, so its `workerd` runs on NixOS. Samples that use Workers AI, Browser Run, or Vectorize use remote bindings and need `wrangler login`. The RAG samples need the Vectorize index once:

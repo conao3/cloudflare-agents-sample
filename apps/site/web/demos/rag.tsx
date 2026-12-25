@@ -125,7 +125,8 @@ export const RagPage = () => {
             <div>
               <Button
                 onClick={() =>
-                  void act("add", "addDocument", [title.trim(), text]).then(() => {
+                  void act("add", "addDocument", [title.trim(), text]).then((doc) => {
+                    if (doc === undefined) return
                     setTitle("")
                     setText("")
                   })

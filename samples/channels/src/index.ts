@@ -11,6 +11,7 @@ import { Lifecycle } from "agents/lifecycle"
 import { tool } from "ai"
 import { createWorkersAI } from "workers-ai-provider"
 import * as z from "zod"
+import { roomOf } from "./room.ts"
 import { channelsModel } from "./types.ts"
 
 const system = [
@@ -26,13 +27,6 @@ const tools = {
     description: "Get the local time and timezone of the person who sent the message",
     inputSchema: z.object({}),
   }),
-}
-
-const roomPath = /^\/channels\/([^/]+)$/
-
-const room = (request: Request): string | undefined => {
-  const match = roomPath.exec(new URL(request.url).pathname)
-  return match === null ? undefined : decodeURIComponent(match[1] ?? "")
 }
 
 export class ChannelsAgent extends DurableObject<Env> {
@@ -58,12 +52,12 @@ const gateway = (env: Env) =>
     agent: (route) => env.ChannelsAgent.getByName(route),
     channels: {
       web: web({
-        match: (request) => (room(request) === undefined ? undefined : {}),
+        match: (request) => (roomOf(request.url) === undefined ? undefined : {}),
         participant: (request) => {
           const name = new URL(request.url).searchParams.get("as")?.trim() ?? ""
           return name === "" ? null : { id: name, name }
         },
-        route: (request) => room(request) ?? null,
+        route: (request) => roomOf(request.url) ?? null,
       }),
     },
   })

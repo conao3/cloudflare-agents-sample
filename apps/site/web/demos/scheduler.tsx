@@ -39,8 +39,8 @@ const toRequest = (kind: Kind, when: string, message: string): ScheduleRequest =
 
 const whenError = (kind: Kind, when: string): string | null => {
   if (when.trim() === "") return "Enter when to run"
-  if ((kind === "delayed" || kind === "interval") && !(Number(when) > 0))
-    return "Enter a positive number"
+  if (kind === "interval" && !(Number(when) >= 1)) return "Enter an interval of at least 1 second"
+  if (kind === "delayed" && !(Number(when) > 0)) return "Enter a positive number"
   if (kind === "scheduled" && new Date(when).getTime() <= Date.now())
     return "Pick a time in the future"
   return null

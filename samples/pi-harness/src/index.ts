@@ -7,6 +7,7 @@ import { routeAgentRequest } from "agents"
 import { PiHarness } from "agents/harness/pi"
 import { Lifecycle } from "agents/lifecycle"
 import { createAI } from "agents/models/pi-ai"
+import { promptLimit, readPrompt } from "./prompt.ts"
 import { piModel, type PiView, type TranscriptItem } from "./types.ts"
 
 type Part = { type: string; text?: string; name?: string; arguments?: unknown }
@@ -108,9 +109,10 @@ export class PiAgent extends DurableObject<Env> {
   async onRequest(request: Request): Promise<Response> {
     const action = new URL(request.url).pathname.split("/").at(-1)
     if (request.method === "POST" && action === "prompt") {
-      const { prompt } = await request.json<{ prompt?: unknown }>()
-      if (typeof prompt !== "string" || prompt.trim() === "" || prompt.length > 2000) {
-        return Response.json({ error: "prompt must be 1-2000 characters" }, { status: 400 })
+      const prompt = readPrompt(await request.text())
+      if (prompt === null) {
+        const error = `prompt must be 1-${promptLimit} characters`
+        return Response.json({ error }, { status: 400 })
       }
       const receipt = await this.harness.submit(prompt, { operationId: crypto.randomUUID() })
       return Response.json({ operationId: receipt.operationId })
