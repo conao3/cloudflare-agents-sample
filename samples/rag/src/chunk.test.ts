@@ -8,6 +8,14 @@ describe("chunk", () => {
     expect(chunk(`${long}\n\n${long}`)).toEqual([long, long])
   })
 
+  test("counts both newlines when joining at the size limit", () => {
+    const first = "a".repeat(300)
+    const second = "b".repeat(chunkSize - first.length - 2)
+    const exact = `${first}\n\n${second}`
+    expect(chunk(exact)).toEqual([exact])
+    expect(chunk(`${exact}b`)).toEqual([first, `${second}b`])
+  })
+
   test("returns nothing for blank text", () => {
     expect(chunk(" \n\n \n")).toEqual([])
   })

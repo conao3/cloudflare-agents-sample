@@ -24,10 +24,12 @@ export const chunk = (text: string): string[] =>
     .flatMap(cut)
     .reduce<string[]>((chunks, paragraph) => {
       const last = chunks.at(-1)
-      if (last !== undefined && last.length + paragraph.length < chunkSize) {
-        return [...chunks.slice(0, -1), `${last}\n\n${paragraph}`]
+      if (last !== undefined && last.length + 2 + paragraph.length <= chunkSize) {
+        chunks[chunks.length - 1] = `${last}\n\n${paragraph}`
+      } else {
+        chunks.push(paragraph)
       }
-      return [...chunks, paragraph]
+      return chunks
     }, [])
 
 export const clampTopK = (topK: unknown): number => {

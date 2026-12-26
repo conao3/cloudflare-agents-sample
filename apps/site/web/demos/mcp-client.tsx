@@ -10,6 +10,7 @@ import { useCallback, useEffect, useState } from "react"
 import * as z from "zod"
 import { agentsPrefix, isLocal, siteUrl } from "../base.ts"
 import { Button, Card, ConnectionBadge, Field, inputClass } from "../ui.tsx"
+import { parseToolArgs } from "./tool-args.ts"
 
 const emptyState: MCPServersState = { servers: {}, tools: [], prompts: [], resources: [] }
 
@@ -383,14 +384,7 @@ export const McpClientPage = () => {
 
   const servers = Object.entries(mcp.servers)
   const tool = mcp.tools.find((t) => `${t.serverId}:${t.name}` === selected)
-  const argsValid = (() => {
-    try {
-      JSON.parse(args)
-      return true
-    } catch {
-      return false
-    }
-  })()
+  const parsedArgs = parseToolArgs(args)
   const addReason = !connected
     ? "Waiting for the WebSocket connection"
     : busy !== null
@@ -545,21 +539,16 @@ export const McpClientPage = () => {
                 {JSON.stringify(tool.inputSchema, null, 2)}
               </pre>
               <Button
-                onClick={() =>
+                onClick={() => {
+                  if (parsedArgs === undefined) return
                   void run("call", () =>
-                    agent.call(
-                      "callTool",
-                      [
-                        tool.serverId,
-                        tool.name,
-                        z.record(z.string(), z.unknown()).parse(JSON.parse(args)),
-                      ],
-                      { timeout: elicitationTimeoutMs + 60_000 },
-                    ),
+                    agent.call("callTool", [tool.serverId, tool.name, parsedArgs], {
+                      timeout: elicitationTimeoutMs + 60_000,
+                    }),
                   )
-                }
-                disabled={busy !== null || !argsValid}
-                disabledReason={busy !== null ? "Running" : "Arguments must be valid JSON"}
+                }}
+                disabled={busy !== null || parsedArgs === undefined}
+                disabledReason={busy !== null ? "Running" : "Arguments must be a JSON object"}
               >
                 {busy === "call" ? "Calling…" : "Call tool"}
               </Button>

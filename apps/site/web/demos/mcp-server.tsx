@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react"
 import * as z from "zod"
 import { sitePath, siteUrl } from "../base.ts"
 import { Button, Card, Field, inputClass } from "../ui.tsx"
+import { parseToolArgs } from "./tool-args.ts"
 
 const rpcSchema = z.object({
   result: z.unknown().optional(),
@@ -97,23 +98,17 @@ export const McpTester = ({
       setOutput(JSON.stringify(res, null, 2))
     })
 
-  const callTool = () =>
-    run(async () => {
+  const parsedArgs = parseToolArgs(args)
+  const callTool = () => {
+    if (parsedArgs === undefined) return
+    void run(async () => {
       const res = await rpc(endpoint, "tools/call", {
         name: tool,
-        arguments: z.record(z.string(), z.unknown()).parse(JSON.parse(args)),
+        arguments: parsedArgs,
       })
       setOutput(showResult(res))
     })
-
-  const argsValid = (() => {
-    try {
-      JSON.parse(args)
-      return true
-    } catch {
-      return false
-    }
-  })()
+  }
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
@@ -150,9 +145,9 @@ export const McpTester = ({
           </Field>
         </div>
         <Button
-          onClick={() => void callTool()}
-          disabled={busy || !argsValid}
-          disabledReason={busy ? "Running" : "Arguments must be valid JSON"}
+          onClick={callTool}
+          disabled={busy || parsedArgs === undefined}
+          disabledReason={busy ? "Running" : "Arguments must be a JSON object"}
         >
           tools/call
         </Button>
