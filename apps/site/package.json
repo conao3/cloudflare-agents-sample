@@ -6,7 +6,7 @@
     "build": "vp build && node scripts/check-dist.mjs"
   },
   "dependencies": {
-    "@ai-sdk/react": "^4.0.211",
+    "@ai-sdk/react": "^4.0.217",
     "@cfas/ai-gateway": "workspace:*",
     "@cfas/browser": "workspace:*",
     "@cfas/capnweb": "workspace:*",
@@ -35,10 +35,10 @@
     "@cfas/think": "workspace:*",
     "@cfas/workflow": "workspace:*",
     "@cloudflare/ai-chat": "^0.13.0",
-    "@cloudflare/think": "^0.26.0",
+    "@cloudflare/think": "^0.26.1",
     "@modelcontextprotocol/sdk": "1.32.3",
-    "agents": "^0.37.1",
-    "ai": "^7.1.15",
+    "agents": "^0.38.1",
+    "ai": "^7.1.21",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"
@@ -47,7 +47,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "marked": "18.4.4",
     "tailwindcss": "^4.3.5"
   }

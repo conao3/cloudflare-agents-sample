@@ -6,7 +6,7 @@
     "./types": "./src/types.ts"
   },
   "dependencies": {
-    "agents": "^0.37.1",
-    "postal-mime": "^4.2.1"
+    "agents": "^0.38.1",
+    "postal-mime": "^4.3.1"
   }
 }

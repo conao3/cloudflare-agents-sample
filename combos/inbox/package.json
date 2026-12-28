@@ -6,9 +6,9 @@
     "./types": "./src/types.ts"
   },
   "dependencies": {
-    "agents": "^0.37.1",
-    "ai": "^7.1.15",
-    "postal-mime": "^4.2.1",
+    "agents": "^0.38.1",
+    "ai": "^7.1.21",
+    "postal-mime": "^4.3.1",
     "workers-ai-provider": "^4.0.1"
   }
 }

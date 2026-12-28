@@ -6,6 +6,6 @@
     "./types": "./src/types.ts"
   },
   "dependencies": {
-    "agents": "^0.37.1"
+    "agents": "^0.38.1"
   }
 }

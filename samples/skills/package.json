@@ -6,9 +6,9 @@
     "./types": "./src/types.ts"
   },
   "dependencies": {
-    "@cloudflare/think": "^0.26.0",
-    "agents": "^0.37.1",
-    "ai": "^7.1.15",
+    "@cloudflare/think": "^0.26.1",
+    "agents": "^0.38.1",
+    "ai": "^7.1.21",
     "just-bash": "^3.6.5",
     "zod": "^4.6.7"
   }
