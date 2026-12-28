@@ -2,7 +2,7 @@
 
 Learning how Cloudflare Agents components fit together is faster when each capability runs in isolation and can be inspected in a browser. `cloudflare-agents-sample` collects 32 self-contained [Cloudflare Agents](https://agents.cloudflare.com/) samples (`agents` 0.37.x, `@cloudflare/think`, `@cloudflare/ai-chat`) alongside an interactive site at <https://s.conao3.com/tools/cloudflare-agents/>.
 
-[images/site.png]
+![Site](images/site.png)
 
 ## Quick start
 
