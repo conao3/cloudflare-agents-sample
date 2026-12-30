@@ -150,6 +150,8 @@ export function renderHead(page: Page): string {
     named("twitter:card", "summary_large_image"),
     named("twitter:site", "@conao_3"),
     named("twitter:creator", "@conao_3"),
+    named("google-adsense-account", "ca-pub-6967466971667895"),
+    `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6967466971667895" crossorigin="anonymous"></script>`,
     `<script type="application/ld+json">${JSON.stringify(structuredData(page)).replaceAll("<", "\\u003c")}</script>`,
   ].join("\n    ")
 }

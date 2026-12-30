@@ -82,10 +82,41 @@ const Footer = () => (
               Cloudflare Agents documentation
             </a>
           </li>
+          <li>
+            <a href="https://s.conao3.com/en/privacy/" className={link}>
+              Privacy Policy
+            </a>
+          </li>
         </ul>
       </div>
     </div>
   </footer>
+)
+
+const AdSlot = () => (
+  <aside className="mt-12 rounded-lg border border-zinc-200 bg-white p-4">
+    <p className="text-sm text-zinc-600">Advertisements</p>
+    <div
+      className="mt-2"
+      style={{ minHeight: 250, overflow: "hidden" }}
+      data-ad-slot="cloudflare-agents-bottom"
+    >
+      <ins
+        className="adsbygoogle"
+        style={{ display: "block" }}
+        data-ad-client="ca-pub-6967466971667895"
+        data-ad-slot="5216583791"
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
+    </div>
+    <script
+      dangerouslySetInnerHTML={{
+        __html:
+          '(() => { const ins = document.currentScript?.previousElementSibling?.querySelector("ins.adsbygoogle"); if (!ins || ins.dataset.adsbygooglePushed === "true") return; ins.dataset.adsbygooglePushed = "true"; (window.adsbygoogle = window.adsbygoogle || []).push({}); })();',
+      }}
+    />
+  </aside>
 )
 
 const Shell = ({ page, children }: { page: Page; children: ReactNode }) => (
@@ -117,7 +148,10 @@ const Shell = ({ page, children }: { page: Page; children: ReactNode }) => (
         </nav>
       </div>
     </header>
-    <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-14">{children}</main>
+    <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-14">
+      {children}
+      <AdSlot />
+    </main>
     <Footer />
   </div>
 )

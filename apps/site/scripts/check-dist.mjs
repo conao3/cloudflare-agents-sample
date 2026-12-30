@@ -40,6 +40,8 @@ for (const file of pages) {
   }
   if (file === "404.html") {
     assert.match(html, /<meta name="robots" content="noindex" \/>/)
+    assert.equal([...html.matchAll(/<script\b/g)].length, 0, "404.html has scripts")
+    assert.doesNotMatch(html, /ca-pub-|adsbygoogle|google-adsense-account/)
     continue
   }
   const url = origin + base + file.replace(/index\.html$/, "")
@@ -68,8 +70,19 @@ for (const file of pages) {
     html,
     /<footer[\s\S]*https:\/\/s\.conao3\.com\/blog\/2026\/300455[\s\S]*940f0e[\s\S]*<\/footer>/,
   )
+  assert.ok(
+    head.includes('<meta name="google-adsense-account" content="ca-pub-6967466971667895" />'),
+  )
+  assert.ok(
+    head.includes(
+      '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6967466971667895" crossorigin="anonymous"></script>',
+    ),
+  )
   const scripts = [...html.matchAll(/<script(?! type="application\/ld\+json")/g)].length
-  assert.equal(scripts, file === "index.html" ? 0 : 1, `${file} has ${scripts} scripts`)
+  assert.equal(scripts, file === "index.html" ? 2 : 3, `${file} has ${scripts} scripts`)
+  assert.ok(html.includes("5216583791"), `${file} misses the ad slot`)
+  assert.ok(html.includes('<p class="text-sm text-zinc-600">Advertisements</p>'))
+  assert.ok(html.includes('href="https://s.conao3.com/en/privacy/"'))
   assert.doesNotMatch(html, /cloudflare-agents-sample\.conao3\.com/, `${file} names another host`)
   if (file !== "index.html")
     assert.match(
